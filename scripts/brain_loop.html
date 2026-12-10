@@ -1,0 +1,1054 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IBM-1 · Implicit to Materialized Loop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/site.css">
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: #07090f;
+  }
+  .hero {
+    height: 100vh;
+    min-height: 0;
+    width: 100vw;
+  }
+  /* video mode: hide interactive UI chrome and drive all transitions deterministically */
+  .sel-close, .hero-down, .ring {
+    display: none !important;
+  }
+  .wordmark, .selected, .ann, .ann-svg, .leader, .imp-head {
+    transition: none !important;
+    animation: none !important;
+  }
+  .selected {
+    visibility: visible !important;
+    opacity: 0;
+  }
+  .sel-head {
+    top: 34px;
+    left: 42px;
+    max-width: min(46ch, 42vw);
+  }
+  .sel-eyebrow {
+    display: block;
+    margin-bottom: 8px;
+    font: 500 0.64rem/1 var(--mono);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--on-ink-muted);
+  }
+  .imp-head {
+    position: absolute;
+    top: 34px;
+    left: 42px;
+    max-width: min(46ch, 42vw);
+    pointer-events: none;
+    z-index: 3;
+  }
+  .imp-title {
+    margin: 0 0 8px;
+    font-family: var(--display);
+    font-weight: 400;
+    font-variation-settings: "opsz" 60;
+    font-size: clamp(32px, 3.6vw, 52px);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    color: var(--on-ink);
+    opacity: 0.92;
+  }
+  .imp-doc {
+    margin: 0;
+    font-size: 0.96rem;
+    line-height: 1.45;
+    color: var(--on-ink-muted);
+    max-width: 40ch;
+  }
+  .ann-col-in { left: 42px; }
+  .ann-col-out { right: 42px; }
+  .ann-col-title { font-size: 0.66rem; }
+  .ann-label { font-size: 1.12rem; }
+  .ann-id { font-size: 0.66rem; }
+</style>
+</head>
+<body>
+<canvas id="bg" class="bg" aria-hidden="true"></canvas>
+
+<section id="hero" class="hero ready" aria-label="IBM-1 implicit and materialized brain animation">
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+  <svg id="hero-leaders" class="leaders" aria-hidden="true"></svg>
+
+  <h1 id="wordmark" class="wordmark" aria-label="IBM-1"><span>IBM</span><span class="wm-dash">-</span><span>1</span></h1>
+
+  <header id="imp-head" class="imp-head">
+    <span class="sel-eyebrow">implicit representation</span>
+    <h2 class="imp-title">whole-brain substrate</h2>
+    <p class="imp-doc">one set of fields, anatomy, topologies and processes declared once.</p>
+  </header>
+
+  <aside id="selected" class="selected">
+    <div class="sel-head">
+      <span class="sel-eyebrow" id="sel-eyebrow">materialized mapping</span>
+      <h2 id="sel-title" class="sel-title"></h2>
+      <p id="sel-doc" class="sel-doc"></p>
+    </div>
+    <div class="ann-col ann-col-in"><span class="ann-col-title">inputs</span><div id="inputs"></div></div>
+    <div class="ann-col ann-col-out"><span class="ann-col-title">outputs</span><div id="outputs"></div></div>
+  </aside>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="/data/graph.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  const G = window.IBM_GRAPH;
+  if (!G || !window.THREE) {
+    window.__LOOP_ERROR = 'Missing IBM_GRAPH or THREE';
+    return;
+  }
+
+  // ---------------------------------------------------------------- helpers ----
+  const clamp = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const smoothstep = (e0, e1, x) => {
+    const t = clamp((x - e0) / (e1 - e0), 0, 1);
+    return t * t * (3 - 2 * t);
+  };
+  const smootherstep = (e0, e1, x) => {
+    const t = clamp((x - e0) / (e1 - e0), 0, 1);
+    return t * t * t * (t * (t * 6 - 15) + 10);
+  };
+  const easeOutCubic = (u) => 1 - Math.pow(1 - u, 3);
+  const easeBack = (u) => {
+    const c = 1.7;
+    return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2);
+  };
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  // ------------------------------------------------- looping nebula backdrop ----
+  // Same 3-plane domain-warped FBM ink field as site/background.js, driven along
+  // a closed circular orbit in noise space so phase = 0 and phase = 1 match bit-for-bit.
+  const bgCanvas = document.getElementById('bg');
+  const bgRenderer = new THREE.WebGLRenderer({ canvas: bgCanvas, antialias: false, alpha: true, preserveDrawingBuffer: true });
+  bgRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  bgRenderer.setClearColor(0x000000, 0);
+  const bgScene = new THREE.Scene();
+  const bgCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  const bgU = {
+    phase: { value: 0 },
+    res: { value: new THREE.Vector2(1, 1) },
+    zoom: { value: 1 },
+  };
+  const bgMat = new THREE.ShaderMaterial({
+    uniforms: bgU,
+    vertexShader: 'void main(){ gl_Position = vec4(position.xy, 0.0, 1.0); }',
+    fragmentShader: `
+      precision highp float;
+      uniform float phase, zoom;
+      uniform vec2 res;
+      float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+      float noise(vec2 p){
+        vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+        return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
+      }
+      float fbm(vec2 p){
+        float v = 0.0, a = 0.5; mat2 r = mat2(0.8, 0.6, -0.6, 0.8);
+        for (int i = 0; i < 4; i++) { v += a * noise(p); p = r * p * 2.03 + 1.7; a *= 0.5; }
+        return v;
+      }
+      vec3 pal(float t, vec3 a, vec3 b, vec3 c, vec3 d){ return a + b * cos(6.2831853 * (c * t + d)); }
+      vec4 plane(vec2 uv, float d, float seed){
+        float s = pow(zoom, 1.0 / d);
+        vec2 p = (uv - 0.5) * vec2(res.x / res.y, 1.0) * s * (1.1 + 0.6 * d);
+        float ang = phase * 6.28318530718;
+        vec2 o1 = vec2(cos(ang + seed), sin(ang + seed)) * 0.24;
+        vec2 o2 = vec2(cos(-ang + seed * 1.7), sin(-ang + seed * 1.7)) * 0.18;
+        vec2 q = vec2(fbm(p + o1 + seed), fbm(p + vec2(5.2, 1.3) + o2 + seed));
+        vec2 r = vec2(fbm(p + 4.0 * q + vec2(1.7, 9.2) + o1 * 0.6), fbm(p + 4.0 * q + vec2(8.3, 2.8) + o2 * 0.45));
+        float f = fbm(p + 3.0 * r);
+        float hue = f * 0.9 + seed * 0.13 + 0.05 * sin(ang + seed);
+        vec3 col = pal(hue, vec3(0.5), vec3(0.5), vec3(1.0, 0.9, 0.8), vec3(0.62, 0.45, 0.25));
+        float ridge = smoothstep(0.35, 0.75, f) * (1.0 - smoothstep(0.75, 0.95, f));
+        float a = (0.35 + 0.65 * ridge) / (0.6 + d * 0.5);
+        return vec4(col, a);
+      }
+      void main(){
+        vec2 uv = gl_FragCoord.xy / res;
+        vec4 acc = vec4(0.0);
+        vec4 c3 = plane(uv, 3.4, 2.0); acc = mix(acc, vec4(c3.rgb, 1.0), c3.a * 0.7);
+        vec4 c2 = plane(uv, 1.9, 1.0); acc = mix(acc, vec4(c2.rgb, 1.0), c2.a * 0.6);
+        vec4 c1 = plane(uv, 1.0, 0.0); acc = mix(acc, vec4(c1.rgb, 1.0), c1.a * 0.5);
+        vec3 dark = mix(vec3(0.03, 0.035, 0.06), acc.rgb * 0.55, 0.9);
+        gl_FragColor = vec4(dark, 1.0);
+      }`,
+    depthTest: false,
+    depthWrite: false,
+  });
+  bgScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), bgMat));
+
+  // ------------------------------------------------------------- graph data ----
+  // Identical coordinate transform, sizing, resting weights, and shaders as site/brain.js
+  const N = G.nodes.length;
+  const cx = G.center;
+  const toWorld = (p) => [-(p[0] - cx[0]), p[2] - cx[2], p[1] - cx[1]];
+  const hex = (h) => [
+    parseInt(h.slice(1, 3), 16) / 255,
+    parseInt(h.slice(3, 5), 16) / 255,
+    parseInt(h.slice(5, 7), 16) / 255,
+  ];
+  const GROUP_SIZE = {
+    cortex: 2.4, thalamus: 3.0, basal_ganglia: 3.0, hippocampus: 3.0, amygdala: 3.0,
+    brainstem: 3.4, cerebellum: 3.2, spinal: 3.4, retina: 2.4, cochlea: 2.4, eeg: 4.2, meg: 3.2,
+  };
+  const REST = {
+    cortex: 0.74, thalamus: 0.8, basal_ganglia: 0.8, hippocampus: 0.8, amygdala: 0.8,
+    brainstem: 0.8, cerebellum: 0.7, spinal: 0.55, retina: 0.5, cochlea: 0.5, eeg: 0.32, meg: 0.18,
+  };
+  const pos = new Float32Array(N * 3);
+  const col = new Float32Array(N * 3);
+  const size = new Float32Array(N);
+  const rest = new Float32Array(N);
+  const group = new Array(N);
+  for (let i = 0; i < N; i++) {
+    const n = G.nodes[i], w = toWorld(n.p), c = hex(n.c);
+    pos.set(w, 3 * i);
+    col.set(c, 3 * i);
+    size[i] = GROUP_SIZE[n.g] || 2.6;
+    rest[i] = REST[n.g] || 0.6;
+    group[i] = n.g;
+  }
+
+  const E = G.edges.length;
+  const epos = new Float32Array(E * 6);
+  const ecol = new Float32Array(E * 6);
+  const ADJ = Array.from({ length: N }, () => []);
+  const EDGE_IDX = new Map();
+  for (let e = 0; e < E; e++) {
+    const [a, b] = G.edges[e];
+    for (let k = 0; k < 3; k++) {
+      epos[6 * e + k] = pos[3 * a + k];
+      epos[6 * e + 3 + k] = pos[3 * b + k];
+      ecol[6 * e + k] = col[3 * a + k];
+      ecol[6 * e + 3 + k] = col[3 * b + k];
+    }
+    ADJ[a].push(b);
+    ADJ[b].push(a);
+    EDGE_IDX.set((a < b ? a : b) * N + (a < b ? b : a), e);
+  }
+
+  function bfsPath(src, dst, within) {
+    if (src === dst) return [src];
+    const prev = new Int32Array(N).fill(-1);
+    const seen = new Uint8Array(N);
+    seen[src] = 1;
+    const q = [src];
+    for (let qi = 0; qi < q.length && !seen[dst]; qi++) {
+      const nb = ADJ[q[qi]];
+      for (let i = 0; i < nb.length; i++) {
+        const v = nb[i];
+        if (seen[v] || (within && !within.has(v))) continue;
+        seen[v] = 1;
+        prev[v] = q[qi];
+        if (v === dst) break;
+        q.push(v);
+      }
+    }
+    if (!seen[dst]) return null;
+    const path = [dst];
+    for (let u = dst; u !== src; ) { u = prev[u]; path.push(u); }
+    return path.reverse();
+  }
+
+  const cortexIndex = new Uint16Array(G.cortex_faces.flat());
+  const hullNode = [];
+  G.hulls.forEach((h) => h.faces.forEach((f) => hullNode.push(f[0], f[1], f[2])));
+  const HV = hullNode.length;
+  const hpos = new Float32Array(HV * 3);
+  const hcol = new Float32Array(HV * 3);
+  for (let v = 0; v < HV; v++) {
+    const i = hullNode[v];
+    hpos.set(pos.subarray(3 * i, 3 * i + 3), 3 * v);
+    hcol.set(col.subarray(3 * i, 3 * i + 3), 3 * v);
+  }
+
+  const spos = new Float32Array(G.scalp.xyz.length * 3);
+  const scol = new Float32Array(G.scalp.xyz.length * 3);
+  G.scalp.xyz.forEach((p, i) => {
+    const w = toWorld(p);
+    spos.set(w, 3 * i);
+    const k = Math.max(0, Math.min(1, (w[1] + 110) / 70));
+    scol.set([0.56 * k, 0.59 * k, 0.68 * k], 3 * i);
+  });
+  const sidx = new Uint16Array(G.scalp.faces.filter((f) => f.some((v) => spos[3 * v + 1] > -100)).flat());
+
+  const MATS = G.materializations;
+  const byId = Object.fromEntries(MATS.map((m) => [m.id, m]));
+  const expand = (ranges) => {
+    const out = [];
+    for (const [a, b] of ranges) for (let i = a; i < b; i++) out.push(i);
+    return out;
+  };
+  MATS.forEach((m) => {
+    m._hot = expand(m.hot);
+    m._inv = expand(m.involved);
+    if (!m._hot.length) m._hot = m._inv;
+    m.inputs.forEach((x) => { x._nodes = expand(x.nodes); });
+    m.outputs.forEach((x) => { x._nodes = expand(x.nodes); });
+  });
+
+  function weightsFor(m) {
+    const w = new Float32Array(N);
+    for (let i = 0; i < N; i++) w[i] = 0.1 * (group[i] === 'meg' ? 0.6 : 1);
+    m._inv.forEach((i) => { w[i] = 0.4; });
+    m._hot.forEach((i) => { w[i] = 1; });
+    return w;
+  }
+
+  function distNormFor(origin) {
+    const d = new Float32Array(N);
+    let maxD = 1;
+    for (let i = 0; i < N; i++) {
+      const p = G.nodes[i].p;
+      d[i] = Math.hypot(p[0] - origin[0], p[1] - origin[1], p[2] - origin[2]);
+      if (d[i] > maxD) maxD = d[i];
+    }
+    for (let i = 0; i < N; i++) d[i] /= maxD;
+    return d;
+  }
+
+  // ---------------------------------------------------------------- shaders ----
+  const TRACE = { in: '#f5424d', out: '#a159fa' };
+  const glsl3 = (h) => `vec3(${hex(h).map((v) => v.toFixed(3)).join(', ')})`;
+  const TRACE_A = glsl3(TRACE.in), TRACE_B = glsl3(TRACE.out);
+  document.documentElement.style.setProperty('--trace-in', TRACE.in);
+  document.documentElement.style.setProperty('--trace-out', TRACE.out);
+
+  const MONO_FN = `
+    uniform float mono;
+    vec3 flatten(vec3 c){
+      float mx = max(c.r, max(c.g, c.b)), mn = min(c.r, min(c.g, c.b));
+      float y = mix(0.5 * (mx + mn), mx, 0.35);
+      return mix(c, vec3(y * 0.94, y * 0.96, y * 1.06), mono);
+    }`;
+  const POINT_VS = `
+    attribute float size; attribute float w; attribute vec3 color; attribute float f; attribute float u;
+    varying vec3 vC; varying float vW; varying float vD; varying float vF; varying float vU; uniform float pr;
+    void main(){
+      vC = color; vW = w; vF = f; vU = u;
+      vec4 mv = modelViewMatrix * vec4(position, 1.0);
+      vD = clamp((-mv.z - 260.0) / 260.0, 0.0, 1.0);
+      gl_PointSize = size * (0.7 + 1.1 * w) * (420.0 / -mv.z) * pr;
+      gl_Position = projectionMatrix * mv;
+    }`;
+  const POINT_FS = `
+    varying vec3 vC; varying float vW; varying float vD; varying float vF; varying float vU;
+    ${MONO_FN}
+    vec3 traced(float u){ return mix(${TRACE_A}, ${TRACE_B}, clamp(u, 0.0, 1.0)); }
+    void main(){
+      vec2 q = gl_PointCoord - 0.5; float d = length(q);
+      if (d > 0.5) discard;
+      float w = clamp(vW, 0.0, 1.0);
+      float a = smoothstep(0.5, 0.3, d);
+      float lum = mix(0.28, 1.0, w);
+      vec3 base = flatten(vC);
+      vec3 c = mix(base * lum, vec3(1.0), 0.14 * w * (1.0 - smoothstep(0.0, 0.25, d)));
+      float alpha = a * mix(0.10, 1.0, w) * mix(1.0, mix(0.45, 0.8, w), vD);
+      alpha *= mix(1.0, mix(0.58, 1.0, w), mono);
+      float g = clamp(vF, 0.0, 1.0);
+      c = mix(c, traced(vU), clamp(g * 2.2, 0.0, 1.0));
+      alpha = max(alpha, a * clamp(g * 1.7, 0.0, 1.0) * 0.95);
+      gl_FragColor = vec4(c, alpha);
+    }`;
+  const LINE_VS = `
+    attribute float w; attribute vec3 color; attribute float f; attribute float u;
+    varying vec3 vC; varying float vW; varying float vD; varying float vF; varying float vU;
+    void main(){
+      vC = color; vW = clamp(w, 0.0, 1.0); vF = f; vU = u;
+      vec4 mv = modelViewMatrix * vec4(position, 1.0);
+      vD = clamp((-mv.z - 260.0) / 260.0, 0.0, 1.0);
+      gl_Position = projectionMatrix * mv;
+    }`;
+  const LINE_FS = `
+    varying vec3 vC; varying float vW; varying float vD; varying float vF; varying float vU;
+    ${MONO_FN}
+    void main(){
+      float alpha = mix(0.03, 0.42, vW) * mix(1.0, 0.4, vD);
+      alpha *= mix(1.0, mix(0.55, 1.0, vW), mono);
+      vec3 base = flatten(vC);
+      vec3 c = mix(base, vec3(1.0), 0.15 * vW);
+      float g = clamp(vF, 0.0, 1.0);
+      c = mix(c, mix(${TRACE_A}, ${TRACE_B}, clamp(vU, 0.0, 1.0)), clamp(g * 2.2, 0.0, 1.0));
+      alpha = max(alpha, clamp(g * 1.7, 0.0, 1.0) * mix(0.9, 0.5, vD));
+      gl_FragColor = vec4(c, alpha);
+    }`;
+  const SHEET_VS = `
+    attribute float w; attribute vec3 color; varying vec3 vC; varying float vW; varying float vD;
+    void main(){
+      vC = color; vW = clamp(w, 0.0, 1.0);
+      vec4 mv = modelViewMatrix * vec4(position, 1.0);
+      vD = clamp((-mv.z - 260.0) / 260.0, 0.0, 1.0);
+      gl_Position = projectionMatrix * mv;
+    }`;
+  const SHEET_FS = `
+    varying vec3 vC; varying float vW; varying float vD; uniform float base;
+    ${MONO_FN}
+    void main(){
+      float alpha = base * mix(0.25, 1.0, vW) * mix(1.0, 0.5, vD);
+      alpha *= mix(1.0, mix(0.82, 1.0, vW), mono);
+      vec3 b = flatten(vC);
+      vec3 c = mix(b, vec3(0.5, 0.55, 0.7), 0.25);
+      gl_FragColor = vec4(c, alpha);
+    }`;
+
+  // ------------------------------------------------------------------ scene ----
+  const hero = document.getElementById('hero');
+  const canvas = document.getElementById('hero-canvas');
+  const svg = document.getElementById('hero-leaders');
+  const wordmark = document.getElementById('wordmark');
+  const impHead = document.getElementById('imp-head');
+  const selectedEl = document.getElementById('selected');
+  const selEyebrow = document.getElementById('sel-eyebrow');
+  const selTitle = document.getElementById('sel-title');
+  const selDoc = document.getElementById('sel-doc');
+  const inCol = document.getElementById('inputs');
+  const outCol = document.getElementById('outputs');
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  const scene = new THREE.Scene();
+  const pivot = new THREE.Group();
+  scene.add(pivot);
+  const camera = new THREE.PerspectiveCamera(32, 1, 10, 3000);
+
+  const monoU = { value: 0 };
+  const prU = { value: 1 };
+  const wCur = new Float32Array(N);
+  const ew = new Float32Array(E * 2);
+  const hw = new Float32Array(HV);
+  const wGlow = new Float32Array(N);
+  const ewGlow = new Float32Array(E * 2);
+  const fGlow = new Float32Array(N);
+  const uGlow = new Float32Array(N);
+  const efGlow = new Float32Array(E * 2);
+  const euGlow = new Float32Array(E * 2);
+
+  const pgeo = new THREE.BufferGeometry();
+  pgeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  pgeo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  pgeo.setAttribute('size', new THREE.BufferAttribute(size, 1));
+  pgeo.setAttribute('w', new THREE.BufferAttribute(wGlow, 1));
+  pgeo.setAttribute('f', new THREE.BufferAttribute(fGlow, 1));
+  pgeo.setAttribute('u', new THREE.BufferAttribute(uGlow, 1));
+  const points = new THREE.Points(pgeo, new THREE.ShaderMaterial({
+    uniforms: { pr: prU, mono: monoU },
+    vertexShader: POINT_VS,
+    fragmentShader: POINT_FS,
+    transparent: true,
+    depthWrite: false,
+  }));
+  points.renderOrder = 5;
+
+  const lgeo = new THREE.BufferGeometry();
+  lgeo.setAttribute('position', new THREE.BufferAttribute(epos, 3));
+  lgeo.setAttribute('color', new THREE.BufferAttribute(ecol, 3));
+  lgeo.setAttribute('w', new THREE.BufferAttribute(ewGlow, 1));
+  lgeo.setAttribute('f', new THREE.BufferAttribute(efGlow, 1));
+  lgeo.setAttribute('u', new THREE.BufferAttribute(euGlow, 1));
+  const lines = new THREE.LineSegments(lgeo, new THREE.ShaderMaterial({
+    uniforms: { mono: monoU },
+    vertexShader: LINE_VS,
+    fragmentShader: LINE_FS,
+    transparent: true,
+    depthWrite: false,
+  }));
+  lines.renderOrder = 4;
+
+  const cgeo = new THREE.BufferGeometry();
+  cgeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  cgeo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  cgeo.setAttribute('w', new THREE.BufferAttribute(wCur, 1));
+  cgeo.setIndex(new THREE.BufferAttribute(cortexIndex, 1));
+  const sheet = new THREE.Mesh(cgeo, new THREE.ShaderMaterial({
+    uniforms: { base: { value: 0.13 }, mono: monoU },
+    vertexShader: SHEET_VS,
+    fragmentShader: SHEET_FS,
+    transparent: true,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+  }));
+  sheet.renderOrder = 2;
+
+  const hgeo = new THREE.BufferGeometry();
+  hgeo.setAttribute('position', new THREE.BufferAttribute(hpos, 3));
+  hgeo.setAttribute('color', new THREE.BufferAttribute(hcol, 3));
+  hgeo.setAttribute('w', new THREE.BufferAttribute(hw, 1));
+  const hulls = new THREE.Mesh(hgeo, new THREE.ShaderMaterial({
+    uniforms: { base: { value: 0.2 }, mono: monoU },
+    vertexShader: SHEET_VS,
+    fragmentShader: SHEET_FS,
+    transparent: true,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+  }));
+  hulls.renderOrder = 3;
+
+  const sgeo = new THREE.BufferGeometry();
+  sgeo.setAttribute('position', new THREE.BufferAttribute(spos, 3));
+  sgeo.setAttribute('color', new THREE.BufferAttribute(scol, 3));
+  sgeo.setIndex(new THREE.BufferAttribute(sidx, 1));
+  const scalp = new THREE.Mesh(sgeo, new THREE.MeshBasicMaterial({
+    vertexColors: true, transparent: true, opacity: 0.05, depthWrite: false, side: THREE.BackSide,
+  }));
+  const scalpWire = new THREE.Mesh(sgeo, new THREE.MeshBasicMaterial({
+    vertexColors: true, transparent: true, opacity: 0.07, depthWrite: false, wireframe: true,
+  }));
+  scalp.renderOrder = 0;
+  scalpWire.renderOrder = 1;
+  pivot.add(scalp, scalpWire, sheet, hulls, lines, points);
+
+  function syncBuffers(nodeLit, edgeLit, nodeU, edgeU) {
+    for (let e = 0; e < E; e++) {
+      const [a, b] = G.edges[e];
+      const v = Math.min(wCur[a], wCur[b]);
+      ew[2 * e] = v;
+      ew[2 * e + 1] = v;
+    }
+    for (let v = 0; v < HV; v++) hw[v] = wCur[hullNode[v]];
+    for (let i = 0; i < N; i++) {
+      const f = nodeLit[i];
+      const v = wCur[i] + f;
+      wGlow[i] = v > 1 ? 1 : v;
+      fGlow[i] = f;
+      uGlow[i] = nodeU[i];
+    }
+    for (let e = 0; e < E; e++) {
+      const f = edgeLit[e];
+      efGlow[2 * e] = efGlow[2 * e + 1] = f;
+      euGlow[2 * e] = euGlow[2 * e + 1] = edgeU[e];
+      if (f <= 0) {
+        ewGlow[2 * e] = ew[2 * e];
+        ewGlow[2 * e + 1] = ew[2 * e + 1];
+      } else {
+        const v0 = ew[2 * e] + f, v1 = ew[2 * e + 1] + f;
+        ewGlow[2 * e] = v0 > 1 ? 1 : v0;
+        ewGlow[2 * e + 1] = v1 > 1 ? 1 : v1;
+      }
+    }
+    pgeo.attributes.w.needsUpdate = true;
+    pgeo.attributes.f.needsUpdate = true;
+    pgeo.attributes.u.needsUpdate = true;
+    lgeo.attributes.w.needsUpdate = true;
+    lgeo.attributes.f.needsUpdate = true;
+    lgeo.attributes.u.needsUpdate = true;
+    cgeo.attributes.w.needsUpdate = true;
+    hgeo.attributes.w.needsUpdate = true;
+  }
+
+  // ------------------------------------------------------------ annotations ----
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  svg.insertAdjacentHTML('afterbegin', `<defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L7,4 L0,7.2" fill="none" stroke="currentColor" stroke-width="1.1"/></marker>
+    <marker id="arrow-small" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0.8 L7,4 L0,7.2" fill="none" stroke="currentColor" stroke-width="1.3"/></marker>
+  </defs>`);
+
+  function tipKind(nodes) {
+    if (!nodes || nodes.length <= 1) return 'point';
+    const g = group[nodes[0]];
+    if (g === 'eeg' || g === 'meg' || g === 'spinal' || g === 'retina' || g === 'cochlea') return 'fan';
+    if (nodes.length <= 10) return 'fan';
+    return 'lasso';
+  }
+  const BOW_TIE = 0.06, BOW_FLIP = 0.12;
+  function bowSign(nx, ny, mx, my, L, away, state) {
+    if (!away) return 1;
+    const p = (nx * (mx - away[0]) + ny * (my - away[1])) / L;
+    if (!state) return Math.abs(p) > BOW_TIE ? Math.sign(p) : 1;
+    if (!state._bow) state._bow = Math.abs(p) > BOW_TIE ? Math.sign(p) : 1;
+    else if (p * state._bow < -BOW_FLIP) state._bow = -state._bow;
+    return state._bow;
+  }
+  function curve(x0, y0, x1, y1, bulge, away, state) {
+    const dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy) || 1;
+    const nx = -dy / L, ny = dx / L;
+    const cx0 = (x0 + x1) / 2, cy0 = (y0 + y1) / 2;
+    const sgn = bowSign(nx, ny, cx0, cy0, L, away, state);
+    const mx = cx0 + nx * bulge * L * sgn, my = cy0 + ny * bulge * L * sgn;
+    return `M${x0.toFixed(1)},${y0.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${x1.toFixed(1)},${y1.toFixed(1)}`;
+  }
+  function hull2d(pts) {
+    if (pts.length < 3) return pts.slice();
+    const p = pts.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const lower = [], upper = [];
+    for (const q of p) { while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], q) <= 0) lower.pop(); lower.push(q); }
+    for (let i = p.length - 1; i >= 0; i--) { const q = p[i]; while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], q) <= 0) upper.pop(); upper.push(q); }
+    upper.pop(); lower.pop();
+    return lower.concat(upper);
+  }
+  function lassoPath(pts, pad) {
+    const h = hull2d(pts);
+    if (h.length < 3) return '';
+    const c = h.reduce((a, q) => [a[0] + q[0] / h.length, a[1] + q[1] / h.length], [0, 0]);
+    const ex = h.map((q) => {
+      const d = Math.hypot(q[0] - c[0], q[1] - c[1]) || 1;
+      return [q[0] + (q[0] - c[0]) / d * pad, q[1] + (q[1] - c[1]) / d * pad];
+    });
+    const n = ex.length;
+    let d = `M${ex[0][0].toFixed(1)},${ex[0][1].toFixed(1)}`;
+    for (let i = 0; i < n; i++) {
+      const p0 = ex[(i - 1 + n) % n], p1 = ex[i], p2 = ex[(i + 1) % n], p3 = ex[(i + 2) % n];
+      const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+      const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+      d += ` C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;
+    }
+    return d + 'Z';
+  }
+  function makeAnnotationSVG(cls) {
+    const g = document.createElementNS(SVG_NS, 'g');
+    g.setAttribute('class', 'ann-svg ' + cls);
+    const trunk = document.createElementNS(SVG_NS, 'path'); trunk.setAttribute('class', 'leader trunk');
+    const branches = document.createElementNS(SVG_NS, 'path'); branches.setAttribute('class', 'leader branches');
+    const loop = document.createElementNS(SVG_NS, 'path'); loop.setAttribute('class', 'leader loop');
+    const dot = document.createElementNS(SVG_NS, 'circle'); dot.setAttribute('class', 'leader-dot'); dot.setAttribute('r', '2.2');
+    g.append(loop, branches, trunk, dot);
+    svg.appendChild(g);
+    return { g, trunk, branches, loop, dot, remove() { g.remove(); } };
+  }
+  function drawAnnotation(a, labelPt, side, ctx) {
+    const nodes = a._nodes || [];
+    const kind = a.tip || tipKind(nodes);
+    const away = ctx.centre;
+    const pts = nodes.map((i) => { const q = ctx.project(G.nodes[i].p); return [q[0], q[1], q[2], i]; }).filter((q) => q[2] < 1);
+    const bulge = 0.18;
+    a.svg.trunk.setAttribute('marker-end', kind === 'point' ? 'url(#arrow)' : '');
+    a.svg.branches.setAttribute('d', '');
+    a.svg.loop.setAttribute('d', '');
+    a.svg.dot.setAttribute('r', '0');
+    if (kind === 'point' || pts.length === 0) {
+      const q = ctx.project(a.anchor);
+      const tx = clamp(q[0], 8, ctx.w - 8), ty = clamp(q[1], 8, ctx.h - 8);
+      a.svg.trunk.setAttribute('d', curve(labelPt[0], labelPt[1], tx, ty, bulge, away, a));
+      a.svg.trunk.setAttribute('marker-end', 'url(#arrow)');
+      return;
+    }
+    const c = pts.reduce((s, q) => [s[0] + q[0] / pts.length, s[1] + q[1] / pts.length], [0, 0]);
+    if (kind === 'fan') {
+      let targets = pts;
+      if (targets.length > 14) {
+        targets = pts.slice().sort((p, q) => Math.hypot(p[0] - labelPt[0], p[1] - labelPt[1]) - Math.hypot(q[0] - labelPt[0], q[1] - labelPt[1])).slice(0, 14);
+      }
+      const tc = targets.reduce((s, q) => [s[0] + q[0] / targets.length, s[1] + q[1] / targets.length], [0, 0]);
+      const r = Math.max(...targets.map((q) => Math.hypot(q[0] - tc[0], q[1] - tc[1])));
+      const dx = labelPt[0] - tc[0], dy = labelPt[1] - tc[1], L = Math.hypot(dx, dy) || 1;
+      const hub = [tc[0] + dx / L * (r * 0.6 + 30), tc[1] + dy / L * (r * 0.6 + 30)];
+      const off = 26;
+      if (side === 'l') hub[0] = Math.max(hub[0], labelPt[0] + off);
+      else if (side === 'r') hub[0] = Math.min(hub[0], labelPt[0] - off);
+      a.svg.trunk.setAttribute('d', curve(labelPt[0], labelPt[1], hub[0], hub[1], bulge, away, a));
+      a.svg.branches.setAttribute('d', targets.map((q) => curve(hub[0], hub[1], q[0], q[1], 0.12, away)).join(' '));
+      a.svg.branches.setAttribute('marker-end', 'url(#arrow-small)');
+      a.svg.dot.setAttribute('r', '2.2');
+      a.svg.dot.setAttribute('cx', hub[0].toFixed(1));
+      a.svg.dot.setAttribute('cy', hub[1].toFixed(1));
+      return;
+    }
+    const loop = lassoPath(pts.map((q) => [q[0], q[1]]), 9);
+    a.svg.loop.setAttribute('d', loop);
+    const h = hull2d(pts.map((q) => [q[0], q[1]]));
+    let best = h[0], bd = Infinity;
+    h.forEach((q) => { const d = Math.hypot(q[0] - labelPt[0], q[1] - labelPt[1]); if (d < bd) { bd = d; best = q; } });
+    const dx = best[0] - c[0], dy = best[1] - c[1], L = Math.hypot(dx, dy) || 1;
+    const end = [best[0] + dx / L * 11, best[1] + dy / L * 11];
+    a.svg.trunk.setAttribute('d', curve(labelPt[0], labelPt[1], end[0], end[1], bulge, away, a));
+    a.svg.dot.setAttribute('r', '2.4');
+    a.svg.dot.setAttribute('cx', end[0].toFixed(1));
+    a.svg.dot.setAttribute('cy', end[1].toFixed(1));
+  }
+
+  // ------------------------------------------- deterministic pulse schedule ----
+  function buildPulsesFor(m, seed, startMs, stopSpawnMs) {
+    const rng = mulberry32(seed);
+    const pick = (arr) => arr[Math.floor(rng() * arr.length)];
+    const set_ = new Set();
+    m._inv.forEach((i) => { if (ADJ[i].length) set_.add(i); });
+    if (set_.size < 8) m._hot.forEach((i) => { if (ADJ[i].length) set_.add(i); });
+    const travArr = Array.from(set_);
+    const ins = m.inputs.filter((x) => (x._nodes && x._nodes.length) || x.anchor);
+    const outs = m.outputs.filter((x) => (x._nodes && x._nodes.length) || x.anchor);
+    if (!travArr.length || !ins.length || !outs.length) return [];
+
+    function nearestOn(anchor) {
+      let best = travArr[0], bd = Infinity;
+      for (let i = 0; i < travArr.length; i++) {
+        const p = G.nodes[travArr[i]].p;
+        const d = (p[0] - anchor[0]) ** 2 + (p[1] - anchor[1]) ** 2 + (p[2] - anchor[2]) ** 2;
+        if (d < bd) { bd = d; best = travArr[i]; }
+      }
+      return best;
+    }
+    function endpoint(x) {
+      const onMesh = (x._nodes || []).filter((i) => set_.has(i));
+      if (onMesh.length) return { lead: null, node: pick(onMesh) };
+      return { lead: x.anchor, node: nearestOn(x.anchor) };
+    }
+
+    const list = [];
+    let t = startMs;
+    let count = 0;
+    while (t < stopSpawnMs && count < 44) {
+      const from = endpoint(ins[count % ins.length]);
+      const to = endpoint(outs[Math.floor(count / ins.length) % outs.length]);
+      let path = bfsPath(from.node, to.node, set_) || bfsPath(from.node, to.node, null) || [from.node, to.node];
+      if (path.length > 44) {
+        const keep = [path[0]], step = (path.length - 1) / 43;
+        for (let k = 1; k < 43; k++) keep.push(path[Math.round(k * step)]);
+        keep.push(path[path.length - 1]);
+        path = keep;
+      }
+      const nodeAt = [];
+      if (from.lead) nodeAt.push(-1);
+      path.forEach((i) => nodeAt.push(i));
+      if (to.lead) nodeAt.push(-1);
+      if (nodeAt.length >= 2) {
+        const pts = nodeAt.map((i, k) => i >= 0 ? G.nodes[i].p : (k === 0 ? from.lead : to.lead));
+        const segLen = [], segEdge = [];
+        let total = 0;
+        for (let k = 0; k < pts.length - 1; k++) {
+          const a = pts[k], b = pts[k + 1];
+          segLen.push(Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) || 0.001);
+          total += segLen[k];
+          const ai = nodeAt[k], bi = nodeAt[k + 1];
+          segEdge.push(ai >= 0 && bi >= 0 ? EDGE_IDX.get((ai < bi ? ai : bi) * N + (ai < bi ? bi : ai)) : undefined);
+        }
+        const dur = clamp(total / 0.145, 750, 2600);
+        list.push({ t0: t, dur, segLen, total, nodeAt, segEdge });
+      }
+      t += 95 + rng() * 115;
+      count++;
+    }
+    return list;
+  }
+
+  // Pure-function pulse evaluation at local cycle time tMs (no frame-rate dependence!)
+  const nodeLit = new Float32Array(N);
+  const edgeLit = new Float32Array(E);
+  const nodeU = new Float32Array(N);
+  const edgeU = new Float32Array(E);
+
+  function evaluatePulses(pulses, tMs, fadeOut) {
+    nodeLit.fill(0);
+    edgeLit.fill(0);
+    if (fadeOut <= 0.0001 || !pulses.length) return;
+    const TRAIL_BASE = 0.58;
+    const TRAIL_HALF_MS = 2600; // exponential undertone decay
+    for (let pi = 0; pi < pulses.length; pi++) {
+      const p = pulses[pi];
+      if (tMs < p.t0) continue;
+      const age = tMs - p.t0;
+      const trailAmp = TRAIL_BASE * Math.exp(-age / TRAIL_HALF_MS) * fadeOut;
+      const last = p.nodeAt.length - 1;
+      if (trailAmp > 0.01) {
+        const revealed = Math.min(1, age / (p.dur * 0.35));
+        const maxK = Math.min(last, Math.ceil(revealed * last));
+        for (let k = 0; k <= maxK; k++) {
+          const i = p.nodeAt[k], u = last ? k / last : 0;
+          if (i >= 0 && trailAmp > nodeLit[i]) { nodeLit[i] = trailAmp; nodeU[i] = u; }
+          if (k < maxK) {
+            const e = p.segEdge[k];
+            if (e != null && trailAmp > edgeLit[e]) { edgeLit[e] = trailAmp; edgeU[e] = u; }
+          }
+        }
+      }
+      if (age <= p.dur) {
+        const target = (age / p.dur) * p.total;
+        let acc = 0;
+        for (let k = 0; k < p.segLen.length; k++) {
+          const d = p.segLen[k];
+          if (acc + d < target && k < p.segLen.length - 1) { acc += d; continue; }
+          const t = d > 0 ? clamp((target - acc) / d, 0, 1) : 1;
+          const a = p.nodeAt[k], b = p.nodeAt[k + 1];
+          const fa = (1 - t) * fadeOut, fb = t * fadeOut;
+          if (a >= 0 && fa > nodeLit[a]) { nodeLit[a] = fa; nodeU[a] = last ? k / last : 0; }
+          if (b >= 0 && fb > nodeLit[b]) { nodeLit[b] = fb; nodeU[b] = last ? (k + 1) / last : 1; }
+          const eidx = p.segEdge[k];
+          if (eidx != null) {
+            const fe = (1 - Math.abs(t - 0.5) * 2) * fadeOut;
+            if (fe > edgeLit[eidx]) { edgeLit[eidx] = fe; edgeU[eidx] = last ? k / last : 0; }
+          }
+          break;
+        }
+      }
+    }
+  }
+
+  // ------------------------------------------------------------- choreography ----
+  const DEFAULT_MODELS = ['meg_to_text', 'speech_envelope', 'eeg_to_image', 'sleep_dynamics'];
+  const params = new URLSearchParams(location.search);
+  const modelIds = (params.get('models') ? params.get('models').split(',') : DEFAULT_MODELS)
+    .map((s) => s.trim())
+    .filter((id) => byId[id]);
+  if (!modelIds.length) modelIds.push(...DEFAULT_MODELS);
+
+  const cycleSec = parseFloat(params.get('cycleSec')) || 6.0;
+  const az0Deg = params.has('az0') ? parseFloat(params.get('az0')) : -25;
+  const AZ0 = az0Deg * Math.PI / 180;
+  const K = modelIds.length;
+  const CYCLE_MS = cycleSec * 1000;
+  const MONO_ON = 0.86;
+
+  // Cycle phase landmarks (s in [0, 1)):
+  //   [0.00, 0.13) : implicit rotation (half 2 of the bridge)
+  //   [0.13, 0.35) : materializing bloom + mono drain + UI reveal + pulse start
+  //   [0.35, 0.70) : materialized showcase with slow 3D drift & signal flow
+  //   [0.70, 0.87) : dematerializing back to implicit representation
+  //   [0.87, 1.00) : implicit rotation (half 1 of the bridge)
+  // Notice: at s = 0 and s = 1, everything is identically pure implicit mode!
+  const S_MAT0 = 0.13;
+  const S_DEM0 = 0.70;
+  const S_DEM1 = 0.87;
+
+  function matEnvelope(s) {
+    return smootherstep(0.13, 0.30, s) * (1 - smootherstep(0.70, 0.86, s));
+  }
+
+  // Pre-integrate smooth angular velocity per cycle so Δaz(0)=0, Δaz(1)=2π/K,
+  // and velocity is continuous across every cycle and across the 360° loop seam.
+  const AZ_SAMPLES = 2048;
+  const azCum = new Float64Array(AZ_SAMPLES + 1);
+  for (let i = 1; i <= AZ_SAMPLES; i++) {
+    const s = (i - 0.5) / AZ_SAMPLES;
+    const speed = lerp(1.0, 0.22, matEnvelope(s));
+    azCum[i] = azCum[i - 1] + speed;
+  }
+  const azTotal = azCum[AZ_SAMPLES];
+  for (let i = 0; i <= AZ_SAMPLES; i++) azCum[i] /= azTotal;
+
+  function cycleAzFraction(s) {
+    const x = clamp(s, 0, 1) * AZ_SAMPLES;
+    const i = Math.min(AZ_SAMPLES - 1, Math.floor(x));
+    return lerp(azCum[i], azCum[i + 1], x - i);
+  }
+
+  const cycles = modelIds.map((id, idx) => {
+    const m = byId[id];
+    return {
+      id,
+      m,
+      wTarget: weightsFor(m),
+      distNorm: distNormFor(m.focus_anchor || cx),
+      pulses: buildPulsesFor(m, 1337 + idx * 97, 0.20 * CYCLE_MS, 0.66 * CYCLE_MS),
+    };
+  });
+
+  // ------------------------------------------------------------- DOM & sizing ----
+  let W = 1, H = 1, project = () => [0, 0, 0];
+  let activeCycleIdx = -1;
+  let annItems = [];
+
+  function resize() {
+    W = hero.clientWidth || window.innerWidth;
+    H = hero.clientHeight || window.innerHeight;
+    renderer.setSize(W, H, false);
+    bgRenderer.setSize(W, H, false);
+    bgU.res.value.set(bgCanvas.width, bgCanvas.height);
+    prU.value = renderer.getPixelRatio() * (H / 960);
+    camera.aspect = W / H;
+    camera.updateProjectionMatrix();
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const v = new THREE.Vector3();
+    project = (p) => {
+      const q = toWorld(p);
+      v.set(q[0], q[1], q[2]).project(camera);
+      return [(v.x * 0.5 + 0.5) * W, (-v.y * 0.5 + 0.5) * H, v.z];
+    };
+  }
+
+  function mountCycleDOM(idx) {
+    if (activeCycleIdx === idx) return;
+    activeCycleIdx = idx;
+    annItems.forEach((a) => { a.el.remove(); a.svg.remove(); });
+    annItems = [];
+    inCol.innerHTML = '';
+    outCol.innerHTML = '';
+    const m = cycles[idx].m;
+    selEyebrow.textContent = `materialized · ${m.group_title || m.group}`;
+    selTitle.textContent = m.id.replace(/_/g, ' ');
+    selDoc.textContent = m.doc;
+    const make = (colEl, item, kind) => {
+      const el = document.createElement('div');
+      el.className = 'ann ann-' + kind + (item.kind === 'intervention' ? ' ann-int' : '');
+      el.innerHTML = `<span class="ann-label">${item.label}</span><span class="ann-id">${item.id}</span>`;
+      colEl.appendChild(el);
+      annItems.push({
+        el,
+        svg: makeAnnotationSVG('ann-' + kind),
+        anchor: item.anchor,
+        _nodes: item._nodes,
+        kind,
+        side: kind === 'in' ? 'l' : 'r',
+      });
+    };
+    m.inputs.forEach((x) => make(inCol, x, 'in'));
+    m.outputs.forEach((x) => make(outCol, x, 'out'));
+  }
+
+  function edgePoint(el, side) {
+    const r = el.getBoundingClientRect();
+    const h = hero.getBoundingClientRect();
+    const y = r.top - h.top + r.height / 2;
+    if (side === 'l') return [r.right - h.left + 6, y];
+    return [r.left - h.left - 6, y];
+  }
+
+  function placeCamera(az, el, dist) {
+    const lookY = -10;
+    camera.position.set(
+      dist * Math.cos(el) * Math.sin(az),
+      lookY + dist * Math.sin(el),
+      dist * Math.cos(el) * Math.cos(az)
+    );
+    camera.lookAt(0, lookY, 0);
+    camera.updateMatrixWorld();
+  }
+
+  function computeWeights(c, s) {
+    if (s <= S_MAT0 || s >= S_DEM1) {
+      wCur.set(rest);
+      return;
+    }
+    if (s < S_DEM0) {
+      const tau = (s - S_MAT0) * CYCLE_MS;
+      const wT = c.wTarget;
+      const dn = c.distNorm;
+      for (let i = 0; i < N; i++) {
+        const r0 = rest[i], t1 = wT[i];
+        if (t1 > r0 + 0.05) {
+          const delay = 200 + 620 * dn[i];
+          const u = clamp((tau - delay) / 480, 0, 1);
+          const k = t1 >= 0.99 ? easeBack(u) : easeOutCubic(u);
+          wCur[i] = r0 + (t1 - r0) * k;
+        } else {
+          const u = clamp(tau / 520, 0, 1);
+          wCur[i] = r0 + (t1 - r0) * easeOutCubic(u);
+        }
+      }
+      return;
+    }
+    const tau = (s - S_DEM0) * CYCLE_MS;
+    const wT = c.wTarget;
+    const dn = c.distNorm;
+    for (let i = 0; i < N; i++) {
+      const from = wT[i], to = rest[i];
+      if (to > from + 0.05) {
+        const delay = 70 + 440 * dn[i];
+        const u = clamp((tau - delay) / 440, 0, 1);
+        wCur[i] = from + (to - from) * easeOutCubic(u);
+      } else {
+        const u = clamp(tau / 460, 0, 1);
+        wCur[i] = from + (to - from) * easeOutCubic(u);
+      }
+    }
+  }
+
+  // ----------------------------------------------------------- frame driver ----
+  function renderAtPhase(uRaw) {
+    const u = ((uRaw % 1) + 1) % 1;
+    const scaled = u * K;
+    const cycleIdx = Math.min(K - 1, Math.floor(scaled));
+    const s = scaled - cycleIdx;
+    const c = cycles[cycleIdx];
+    const env = matEnvelope(s);
+
+    mountCycleDOM(cycleIdx);
+
+    // Camera: continuous 360° orbit + gentle breathing elevation + subtle zoom
+    const az = AZ0 + (2 * Math.PI / K) * (cycleIdx + cycleAzFraction(s));
+    const el = 0.24 + 0.045 * Math.sin(2 * Math.PI * u);
+    const fit = Math.max(1, 1.12 / Math.min(1, W / H));
+    const dist = lerp(436, 486, env) * fit;
+    placeCamera(az, el, dist);
+    pivot.updateMatrixWorld();
+
+    // Seamless looping nebula background
+    bgU.phase.value = u;
+    bgU.zoom.value = (436 * fit) / dist;
+    bgRenderer.render(bgScene, bgCam);
+
+    // Brain weights, monochrome drain, and deterministic pulses
+    computeWeights(c, s);
+    monoU.value = MONO_ON * env;
+    const pulseFade = smoothstep(0.19, 0.25, s) * (1 - smoothstep(0.68, 0.80, s));
+    evaluatePulses(c.pulses, s * CYCLE_MS, pulseFade);
+    syncBuffers(nodeLit, edgeLit, nodeU, edgeU);
+    renderer.render(scene, camera);
+
+    // Non-overlapping typography & SVG leader crossfades
+    const uiAlpha = smootherstep(0.21, 0.29, s) * (1 - smootherstep(0.69, 0.76, s));
+    const impAlpha = clamp(1 - smootherstep(0.13, 0.20, s) + smootherstep(0.77, 0.85, s), 0, 1);
+
+    wordmark.style.opacity = lerp(0.92, 0.10, env).toFixed(4);
+    wordmark.style.transform = `translate(-50%, -50%) scale(${lerp(1.0, 0.94, env).toFixed(4)})`;
+
+    impHead.style.opacity = impAlpha.toFixed(4);
+    impHead.style.transform = `translateY(${((1 - impAlpha) * -6).toFixed(2)}px)`;
+
+    selectedEl.style.opacity = uiAlpha.toFixed(4);
+    selectedEl.style.transform = `translateY(${((1 - uiAlpha) * 8).toFixed(2)}px)`;
+
+    if (uiAlpha > 0.002) {
+      const ctx = { project, w: W, h: H, centre: [W / 2, H / 2] };
+      annItems.forEach((a) => {
+        a.svg.g.style.display = '';
+        a.svg.g.style.opacity = uiAlpha.toFixed(4);
+        drawAnnotation(a, edgePoint(a.el, a.side), a.side, ctx);
+      });
+    } else {
+      annItems.forEach((a) => { a.svg.g.style.display = 'none'; });
+    }
+  }
+
+  window.addEventListener('resize', resize);
+  resize();
+  renderAtPhase(0);
+
+  window.__LOOP = {
+    renderAtPhase,
+    resize,
+    models: modelIds,
+    cycleSec,
+    totalSec: cycleSec * K,
+  };
+
+  // Live preview mode when opened manually in a browser (unless ?manual=1)
+  if (!params.has('manual')) {
+    const t0 = performance.now();
+    const totalMs = cycleSec * K * 1000;
+    function previewLoop(now) {
+      renderAtPhase(((now - t0) % totalMs) / totalMs);
+      requestAnimationFrame(previewLoop);
+    }
+    requestAnimationFrame(previewLoop);
+  }
+})();
+</script>
+</body>
+</html>
