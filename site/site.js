@@ -13,10 +13,17 @@
   // materialization is added and nobody notices which of the two lists is authoritative.
   // ACRONYMS are the whole reason a naive title-case will not do -- "Eeg-To-Image".
   const ACRONYM = new Set(['av', 'eeg', 'meg', 'ecog', 'ieeg', 'lfp', 'csd', 'bci', 'tms',
-    'tes', 'bold', 'fmri', 'emg', 'mep', 'ecg', 'qsm', 'dbs', 'ai']);
+    'tes', 'bold', 'fmri', 'fnirs', 'emg', 'mep', 'ecg', 'qsm', 'dbs', 'ai']);
+  const SPECIAL_CASE = {
+    ieeg: 'iEEG',
+    fmri: 'fMRI',
+    fnirs: 'fNIRS',
+    neuralbench: 'NeuralBench',
+  };
   const JOINER = new Set(['to', 'in', 'of', 'and', 'from', 'via']);
   window.IBM_MODEL_NAME = (id) => 'IBM-1-' + String(id).split(/[_-]/).map((w, i) =>
-    ACRONYM.has(w) ? w.toUpperCase()
+    SPECIAL_CASE[w] ? SPECIAL_CASE[w]
+      : ACRONYM.has(w) ? w.toUpperCase()
       : (i > 0 && JOINER.has(w)) ? w
       : w.charAt(0).toUpperCase() + w.slice(1)).join('-');
 

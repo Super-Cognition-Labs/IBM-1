@@ -1364,3 +1364,142 @@ a.lin-ann-body:hover .lin-label { color: var(--accent); }
 @media (prefers-reduced-motion: reduce) {
   .rzt-chip, .rzt-name { transition: none; }
 }
+
+/* ================================================== NeuralBench comparison */
+.nb-bench { margin-top: 20px; display: flex; flex-direction: column; gap: 24px; }
+.nb-kpis {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 14px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  padding: 16px 0;
+}
+.nb-kpi { display: flex; flex-direction: column; gap: 4px; }
+.nb-kpi b {
+  font-family: var(--display); font-weight: 600; font-size: clamp(1.8rem, 3vw, 2.4rem);
+  line-height: 1; font-variant-numeric: tabular-nums;
+}
+.nb-kpi span { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.04em; color: var(--text); }
+.nb-kpi small { color: var(--muted); font-size: 0.62rem; }
+.nb-num-ibm { color: var(--accent); }
+
+.nb-chart-wrap {
+  background: var(--paper-2); border: 1px solid var(--rule); border-radius: 6px;
+  padding: 18px 20px 14px;
+}
+.nb-legend {
+  display: flex; flex-wrap: wrap; gap: 10px 18px; margin-bottom: 12px;
+  font-family: var(--mono); font-size: 0.66rem; color: var(--muted);
+}
+.nb-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.nb-sw { display: inline-block; width: 12px; height: 8px; border-radius: 2px; }
+.nb-sw-ibm { background: var(--accent); }
+.nb-sw-ubm { background: var(--text); opacity: 0.78; }
+.nb-sw-classic { background: var(--muted); opacity: 0.45; }
+.nb-sw-nodyn { width: 2px; height: 12px; background: var(--fail); }
+.nb-sw-large { width: 8px; height: 8px; transform: rotate(45deg); background: none; border: 1.8px solid var(--fig-out); border-radius: 0; }
+
+.nb-svg { width: 100%; height: auto; display: block; overflow: visible; }
+.nb-grid { stroke: var(--rule); stroke-width: 1; stroke-dasharray: 2 3; }
+.nb-row-sep { stroke: var(--rule); stroke-width: 0.8; opacity: 0.65; }
+.nb-axis { font-family: var(--mono); font-size: 10px; fill: var(--muted); }
+.nb-axis-title { font-family: var(--mono); font-size: 10.5px; fill: var(--muted); letter-spacing: 0.04em; }
+.nb-mod-lbl { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: 0.06em; }
+.nb-mod-sub { font-family: var(--mono); font-size: 9.5px; fill: var(--muted); }
+.nb-bar-ibm { fill: var(--accent); }
+.nb-bar-ubm { fill: var(--text); opacity: 0.78; }
+.nb-bar-classic { fill: var(--muted); opacity: 0.4; }
+.nb-tick-nodyn { stroke: var(--fail); stroke-width: 2; }
+.nb-ref-large { fill: var(--paper-2); stroke: var(--fig-out); stroke-width: 2; }
+.nb-val { font-family: var(--mono); font-size: 10.5px; font-variant-numeric: tabular-nums; }
+.nb-val-ibm { fill: var(--accent); font-weight: 500; }
+.nb-val-ubm { fill: var(--text); }
+.nb-val-classic { fill: var(--muted); font-size: 9.5px; }
+.nb-val-tag { opacity: 0.75; }
+
+.nb-cards {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+.nb-card {
+  background: var(--paper-2); border: 1px solid var(--rule); border-radius: 6px;
+  padding: 14px 15px; cursor: pointer; transition: border-color 0.2s, transform 0.15s;
+}
+.nb-card:hover, .nb-card.is-active { border-color: var(--accent); }
+.nb-card-head { display: flex; align-items: center; gap: 7px; margin-bottom: 6px; flex-wrap: wrap; }
+.nb-card-head h4 { margin: 0; font-family: var(--mono); font-size: 0.85rem; letter-spacing: 0.05em; }
+.nb-dot-mod { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.nb-mat-id { margin-left: auto; font-size: 0.62rem; color: var(--muted); }
+.nb-card-spec { margin: 0 0 10px; font-family: var(--mono); font-size: 0.62rem; color: var(--muted); line-height: 1.4; }
+.nb-card-nums {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; margin: 0 0 8px;
+}
+.nb-card-nums dt { font-family: var(--mono); font-size: 0.58rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.nb-card-nums dd { margin: 0; font-family: var(--mono); font-size: 0.88rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+.nb-pos { color: var(--moved); }
+.nb-neg { color: var(--fail); }
+.nb-card-ref { margin: 0; padding-top: 7px; border-top: 1px solid var(--rule); font-family: var(--mono); font-size: 0.62rem; color: var(--muted); }
+
+.nb-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.nb-tab {
+  appearance: none; background: var(--paper-2); color: var(--muted);
+  border: 1px solid var(--rule); border-radius: 4px; padding: 6px 11px;
+  font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.04em; cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+.nb-tab:hover { color: var(--text); border-color: var(--muted); }
+.nb-tab.is-active { background: var(--accent-soft); color: var(--text); border-color: var(--accent); font-weight: 500; }
+
+.nb-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.nb-table {
+  width: 100%; border-collapse: collapse; font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}
+.nb-table th, .nb-table td {
+  padding: 8px 9px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top;
+}
+.nb-table th {
+  font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.05em; text-transform: uppercase;
+  color: var(--muted); white-space: nowrap;
+}
+.nb-th-sub { display: block; font-size: 0.56rem; font-weight: 400; text-transform: none; opacity: 0.8; margin-top: 2px; }
+.nb-td-num { font-family: var(--mono); font-size: 0.72rem; text-align: right; white-space: nowrap; }
+.nb-td-metric { font-family: var(--mono); font-size: 0.64rem; color: var(--muted); }
+.nb-sub { display: block; font-size: 0.6rem; color: var(--muted); margin-top: 1px; }
+.nb-col-ibm { background: var(--accent-soft); }
+.nb-col-ubm { background: rgba(128, 128, 140, 0.08); }
+.nb-pill {
+  display: inline-block; padding: 1px 6px; border: 1px solid; border-radius: 3px;
+  font-family: var(--mono); font-size: 0.62rem; font-weight: 500; letter-spacing: 0.05em;
+}
+.nb-cat { display: block; font-size: 0.68rem; color: var(--muted); margin-top: 2px; }
+.nb-table-note { margin: 8px 0 0; font-size: 0.76rem; color: var(--muted); line-height: 1.45; }
+
+.nb-paradigm h3, .nb-frontier h3 { margin: 6px 0 10px; font-size: 1.15rem; font-weight: 600; }
+.nb-table-cmp td { font-size: 0.84rem; line-height: 1.45; }
+.nb-table-cmp td:first-child { font-family: var(--mono); font-size: 0.7rem; color: var(--muted); white-space: nowrap; }
+
+.nb-fr-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px; margin-top: 12px;
+}
+.nb-fr-col {
+  background: var(--paper-2); border: 1px solid var(--rule); border-radius: 6px;
+  padding: 12px 13px; display: flex; flex-direction: column; gap: 10px;
+}
+.nb-fr-head { display: flex; align-items: center; gap: 7px; border-bottom: 1px solid var(--rule); padding-bottom: 7px; }
+.nb-fr-head b { font-family: var(--mono); font-size: 0.82rem; letter-spacing: 0.04em; }
+.nb-fr-sub { margin-left: auto; font-family: var(--mono); font-size: 0.58rem; color: var(--muted); }
+.nb-fr-lbl { font-family: var(--mono); font-size: 0.58rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 4px; }
+.nb-mini-tbl { width: 100%; border-collapse: collapse; font-size: 0.7rem; font-variant-numeric: tabular-nums; }
+.nb-mini-tbl td { padding: 3px 4px; border-bottom: 1px solid var(--rule); }
+.nb-mini-tbl tr:last-child td { border-bottom: none; }
+.nb-rk { font-family: var(--mono); color: var(--muted); font-size: 0.62rem; margin-right: 3px; }
+.nb-mode-tag { font-family: var(--mono); font-size: 0.56rem; color: var(--muted); margin-left: 3px; }
+.nb-hl-ibm td { background: var(--accent-soft); font-weight: 500; }
+.nb-hl-ubm td { background: rgba(128, 128, 140, 0.1); }
+.nb-pdf-bar { margin: 6px 0 0; text-align: right; }
+.nb-pdf-link {
+  display: inline-block; font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.03em;
+  color: var(--accent); border: 1px solid var(--accent); border-radius: 4px;
+  padding: 7px 14px; text-decoration: none; transition: background 0.15s;
+}
+.nb-pdf-link:hover { background: var(--accent-soft); }

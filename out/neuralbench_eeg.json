@@ -1,0 +1,593 @@
+{
+  "device": "eeg",
+  "tasks": [
+    "mental_arithmetic",
+    "dementia_diagnosis"
+  ],
+  "ibm1_parameters": {
+    "shared_substrate": 17061012,
+    "proj_eeg": 1428533,
+    "proj_meg": 1428533,
+    "proj_ieeg": 1429110,
+    "proj_fmri": 143625,
+    "proj_fnirs": 1266133,
+    "total_all_5_modalities": 22756946
+  },
+  "elapsed_s": 45104.9,
+  "records": [
+    {
+      "device": "eeg",
+      "task": "mental_arithmetic",
+      "category": "Executive function",
+      "model": "Dummy",
+      "mode": "baseline",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 50.0,
+      "std": 0.0,
+      "sem": 0.0,
+      "seeds": [
+        50.0
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 0.0
+    },
+    {
+      "device": "eeg",
+      "task": "mental_arithmetic",
+      "category": "Executive function",
+      "model": "EEGNet",
+      "mode": "task_specific",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 50.09587605794271,
+      "std": 5.089294085899759,
+      "sem": 2.9383053104793966,
+      "seeds": [
+        44.38743591308594,
+        54.15889620780945,
+        51.74129605293274
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 0.19
+    },
+    {
+      "device": "eeg",
+      "task": "mental_arithmetic",
+      "category": "Executive function",
+      "model": "SimpleConv",
+      "mode": "task_specific",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 56.32514556248983,
+      "std": 4.141245576715661,
+      "sem": 2.390949248497134,
+      "seeds": [
+        52.49533653259277,
+        60.71983575820923,
+        55.76026439666748
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 12.65
+    },
+    {
+      "device": "eeg",
+      "task": "mental_arithmetic",
+      "category": "Executive function",
+      "model": "EEGConformer",
+      "mode": "task_specific",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 59.14179086685181,
+      "std": 1.8363550846144938,
+      "sem": 1.060220102429916,
+      "seeds": [
+        60.92972755432129,
+        59.23507213592529,
+        57.26057291030884
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 18.28
+    },
+    {
+      "device": "eeg",
+      "task": "mental_arithmetic",
+      "category": "Executive function",
+      "model": "CBraMod",
+      "mode": "AP-FT",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 67.57359107335408,
+      "std": 5.49922602203083,
+      "sem": 3.1749796241540946,
+      "seeds": [
+        73.22760820388794,
+        62.243473529815674,
+        67.24969148635864
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 35.15
+    },
+    {
+      "device": "eeg",
+      "task": "mental_arithmetic",
+      "category": "Executive function",
+      "model": "LaBraM",
+      "mode": "AP-FT",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 65.88412125905354,
+      "std": 10.06117957096584,
+      "sem": 5.808824733662291,
+      "seeds": [
+        71.29197716712952,
+        72.08489179611206,
+        54.27549481391907
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 31.77
+    },
+    {
+      "device": "eeg",
+      "task": "mental_arithmetic",
+      "category": "Executive function",
+      "model": "UniversalBrain-Base",
+      "mode": "AP-FT",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 68.13588341077168,
+      "std": 9.697167504923206,
+      "sem": 5.598662269344305,
+      "seeds": [
+        57.79695510864258,
+        77.02891826629639,
+        69.5817768573761
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 36.27
+    },
+    {
+      "device": "eeg",
+      "task": "mental_arithmetic",
+      "category": "Executive function",
+      "model": "UniversalBrain-Base",
+      "mode": "Frozen-AP",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 72.1678078174591,
+      "std": 1.0490149336234003,
+      "sem": 0.6056490543114076,
+      "seeds": [
+        73.33644032478333,
+        71.30752801895142,
+        71.85945510864258
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 44.34
+    },
+    {
+      "device": "eeg",
+      "task": "mental_arithmetic",
+      "category": "Executive function",
+      "model": "IBM-1 (Shared)",
+      "mode": "AP-FT",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 73.61111044883728,
+      "std": 1.7264512017767968,
+      "sem": 0.9967670660885866,
+      "seeds": [
+        73.5541045665741,
+        75.36535859107971,
+        71.91386818885803
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 47.22
+    },
+    {
+      "device": "eeg",
+      "task": "mental_arithmetic",
+      "category": "Executive function",
+      "model": "IBM-1 (Shared)",
+      "mode": "Frozen-AP",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 73.1602390607198,
+      "std": 5.55427043392524,
+      "sem": 3.206759530178717,
+      "seeds": [
+        69.465172290802,
+        79.5475721359253,
+        70.46797275543213
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 46.32
+    },
+    {
+      "device": "eeg",
+      "task": "mental_arithmetic",
+      "category": "Executive function",
+      "model": "IBM-1 (No-Dynamics)",
+      "mode": "AP-FT",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 73.17578792572021,
+      "std": 0.6327904813222167,
+      "sem": 0.3653417547320147,
+      "seeds": [
+        73.10323715209961,
+        73.84172677993774,
+        72.58239984512329
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 46.35
+    },
+    {
+      "device": "eeg",
+      "task": "mental_arithmetic",
+      "category": "Executive function",
+      "model": "IBM-1 (Scratch)",
+      "mode": "AP-FT",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 70.65972288449605,
+      "std": 0.9362716904190069,
+      "sem": 0.5405567124980396,
+      "seeds": [
+        71.72729969024658,
+        70.27363181114197,
+        69.97823715209961
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 41.32
+    },
+    {
+      "device": "eeg",
+      "task": "dementia_diagnosis",
+      "category": "Clinical",
+      "model": "Dummy",
+      "mode": "baseline",
+      "metric": "test/full/bal_acc",
+      "perfect": 100.0,
+      "mean": 33.33333432674408,
+      "std": 0.0,
+      "sem": 0.0,
+      "seeds": [
+        33.33333432674408
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 0.0
+    },
+    {
+      "device": "eeg",
+      "task": "dementia_diagnosis",
+      "category": "Clinical",
+      "model": "EEGNet",
+      "mode": "task_specific",
+      "metric": "test/full/bal_acc",
+      "perfect": 100.0,
+      "mean": 50.582010547320046,
+      "std": 1.0327629699739092,
+      "sem": 0.5962659787235138,
+      "seeds": [
+        49.52380955219269,
+        51.58730149269104,
+        50.634920597076416
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 25.87
+    },
+    {
+      "device": "eeg",
+      "task": "dementia_diagnosis",
+      "category": "Clinical",
+      "model": "SimpleConv",
+      "mode": "task_specific",
+      "metric": "test/full/bal_acc",
+      "perfect": 100.0,
+      "mean": 60.8994722366333,
+      "std": 0.6415019815010721,
+      "sem": 0.3703713417053223,
+      "seeds": [
+        61.26984357833862,
+        60.158729553222656,
+        61.26984357833862
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 41.35
+    },
+    {
+      "device": "eeg",
+      "task": "dementia_diagnosis",
+      "category": "Clinical",
+      "model": "EEGConformer",
+      "mode": "task_specific",
+      "metric": "test/full/bal_acc",
+      "perfect": 100.0,
+      "mean": 38.04232875506083,
+      "std": 5.406930770132574,
+      "sem": 3.1216929356257124,
+      "seeds": [
+        34.92063581943512,
+        44.285714626312256,
+        34.92063581943512
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 7.06
+    },
+    {
+      "device": "eeg",
+      "task": "dementia_diagnosis",
+      "category": "Clinical",
+      "model": "CBraMod",
+      "mode": "AP-FT",
+      "metric": "test/full/bal_acc",
+      "perfect": 100.0,
+      "mean": 40.21164079507192,
+      "std": 3.2075013043159335,
+      "sem": 1.8518517414728801,
+      "seeds": [
+        42.0634925365448,
+        42.0634925365448,
+        36.50793731212616
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 10.32
+    },
+    {
+      "device": "eeg",
+      "task": "dementia_diagnosis",
+      "category": "Clinical",
+      "model": "LaBraM",
+      "mode": "AP-FT",
+      "metric": "test/full/bal_acc",
+      "perfect": 100.0,
+      "mean": 38.730159401893616,
+      "std": 3.8490015651791203,
+      "sem": 2.222222089767456,
+      "seeds": [
+        36.50793731212616,
+        36.50793731212616,
+        43.17460358142853
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 8.1
+    },
+    {
+      "device": "eeg",
+      "task": "dementia_diagnosis",
+      "category": "Clinical",
+      "model": "UniversalBrain-Base",
+      "mode": "AP-FT",
+      "metric": "test/full/bal_acc",
+      "perfect": 100.0,
+      "mean": 52.01058288415273,
+      "std": 3.536276898500572,
+      "sem": 2.0416704192783603,
+      "seeds": [
+        54.28571701049805,
+        47.93650805950165,
+        53.809523582458496
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 28.02
+    },
+    {
+      "device": "eeg",
+      "task": "dementia_diagnosis",
+      "category": "Clinical",
+      "model": "UniversalBrain-Base",
+      "mode": "Frozen-AP",
+      "metric": "test/full/bal_acc",
+      "perfect": 100.0,
+      "mean": 56.7724883556366,
+      "std": 5.503918565570755,
+      "sem": 3.1776888654300546,
+      "seeds": [
+        58.41270089149475,
+        50.634920597076416,
+        61.26984357833862
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 35.16
+    },
+    {
+      "device": "eeg",
+      "task": "dementia_diagnosis",
+      "category": "Clinical",
+      "model": "IBM-1 (Shared)",
+      "mode": "AP-FT",
+      "metric": "test/full/bal_acc",
+      "perfect": 100.0,
+      "mean": 46.50793870290121,
+      "std": 10.89009306980366,
+      "sem": 6.287398165351221,
+      "seeds": [
+        34.1269850730896,
+        50.79365372657776,
+        54.603177309036255
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 19.76
+    },
+    {
+      "device": "eeg",
+      "task": "dementia_diagnosis",
+      "category": "Clinical",
+      "model": "IBM-1 (Shared)",
+      "mode": "Frozen-AP",
+      "metric": "test/full/bal_acc",
+      "perfect": 100.0,
+      "mean": 47.93650805950165,
+      "std": 0.0,
+      "sem": 0.0,
+      "seeds": [
+        47.93650805950165,
+        47.93650805950165,
+        47.93650805950165
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 21.9
+    },
+    {
+      "device": "eeg",
+      "task": "dementia_diagnosis",
+      "category": "Clinical",
+      "model": "IBM-1 (No-Dynamics)",
+      "mode": "AP-FT",
+      "metric": "test/full/bal_acc",
+      "perfect": 100.0,
+      "mean": 50.42328238487244,
+      "std": 3.921417845332453,
+      "sem": 2.264031648607694,
+      "seeds": [
+        46.82539701461792,
+        49.841272830963135,
+        54.603177309036255
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 25.63
+    },
+    {
+      "device": "eeg",
+      "task": "dementia_diagnosis",
+      "category": "Clinical",
+      "model": "IBM-1 (Scratch)",
+      "mode": "AP-FT",
+      "metric": "test/full/bal_acc",
+      "perfect": 100.0,
+      "mean": 53.80952556927999,
+      "std": 3.9299721768039597,
+      "sem": 2.268970494185506,
+      "seeds": [
+        50.79365372657776,
+        58.25396776199341,
+        52.3809552192688
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 30.71
+    }
+  ],
+  "leaderboard": [
+    {
+      "model": "UniversalBrain-Base",
+      "mode": "Frozen-AP",
+      "neuralbench_score": 39.75,
+      "by_category": {
+        "Executive function": 44.34,
+        "Clinical": 35.16
+      },
+      "n_tasks": 2
+    },
+    {
+      "model": "IBM-1 (Scratch)",
+      "mode": "AP-FT",
+      "neuralbench_score": 36.02,
+      "by_category": {
+        "Executive function": 41.32,
+        "Clinical": 30.71
+      },
+      "n_tasks": 2
+    },
+    {
+      "model": "IBM-1 (No-Dynamics)",
+      "mode": "AP-FT",
+      "neuralbench_score": 35.99,
+      "by_category": {
+        "Executive function": 46.35,
+        "Clinical": 25.63
+      },
+      "n_tasks": 2
+    },
+    {
+      "model": "IBM-1 (Shared)",
+      "mode": "Frozen-AP",
+      "neuralbench_score": 34.11,
+      "by_category": {
+        "Executive function": 46.32,
+        "Clinical": 21.9
+      },
+      "n_tasks": 2
+    },
+    {
+      "model": "IBM-1 (Shared)",
+      "mode": "AP-FT",
+      "neuralbench_score": 33.49,
+      "by_category": {
+        "Executive function": 47.22,
+        "Clinical": 19.76
+      },
+      "n_tasks": 2
+    },
+    {
+      "model": "UniversalBrain-Base",
+      "mode": "AP-FT",
+      "neuralbench_score": 32.15,
+      "by_category": {
+        "Executive function": 36.27,
+        "Clinical": 28.02
+      },
+      "n_tasks": 2
+    },
+    {
+      "model": "SimpleConv",
+      "mode": "task_specific",
+      "neuralbench_score": 27.0,
+      "by_category": {
+        "Executive function": 12.65,
+        "Clinical": 41.35
+      },
+      "n_tasks": 2
+    },
+    {
+      "model": "CBraMod",
+      "mode": "AP-FT",
+      "neuralbench_score": 22.73,
+      "by_category": {
+        "Executive function": 35.15,
+        "Clinical": 10.32
+      },
+      "n_tasks": 2
+    },
+    {
+      "model": "LaBraM",
+      "mode": "AP-FT",
+      "neuralbench_score": 19.93,
+      "by_category": {
+        "Executive function": 31.77,
+        "Clinical": 8.1
+      },
+      "n_tasks": 2
+    },
+    {
+      "model": "EEGNet",
+      "mode": "task_specific",
+      "neuralbench_score": 13.03,
+      "by_category": {
+        "Executive function": 0.19,
+        "Clinical": 25.87
+      },
+      "n_tasks": 2
+    },
+    {
+      "model": "EEGConformer",
+      "mode": "task_specific",
+      "neuralbench_score": 12.67,
+      "by_category": {
+        "Executive function": 18.28,
+        "Clinical": 7.06
+      },
+      "n_tasks": 2
+    },
+    {
+      "model": "Dummy",
+      "mode": "baseline",
+      "neuralbench_score": 0.0,
+      "by_category": {
+        "Executive function": 0.0,
+        "Clinical": 0.0
+      },
+      "n_tasks": 2
+    }
+  ]
+}

@@ -319,6 +319,7 @@ from ibm.materialize.library import (  # noqa: E402,F401
     decoding,
     electrophysiology,
     hemodynamic,
+    neuralbench,
     slow,
     state,
     stimulation,

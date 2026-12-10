@@ -1,0 +1,987 @@
+{
+  "device": "fnirs",
+  "tasks_requested": [
+    "audiovisual_stimulus",
+    "auditory_stimulus",
+    "motor_execution",
+    "stroke_diagnosis"
+  ],
+  "elapsed_s": 1132.9,
+  "ibm1_parameters": {
+    "shared_substrate": 17061012,
+    "proj_eeg": 1428533,
+    "proj_meg": 1428533,
+    "proj_ieeg": 1429110,
+    "proj_fmri": 143625,
+    "proj_fnirs": 1266133,
+    "total_all_5_modalities": 22756946
+  },
+  "meta_published_frontier": {
+    "suite": "NeuralBench-fNIRS v1.0",
+    "n_tasks_full": 20,
+    "ubm_large": 36.1,
+    "runner_up": {
+      "name": "GeoNIRS",
+      "score": 30.3
+    },
+    "best_task_specific": {
+      "name": "fNIRS-T",
+      "score": 25.6
+    },
+    "n_models": 12,
+    "pretrain_hours": 1500
+  },
+  "leaderboard": [
+    {
+      "model": "fNIRS-T",
+      "mode": "task_specific",
+      "neuralbench_score": 27.16,
+      "n_tasks": 4,
+      "categories": {
+        "Audition & language": 19.33,
+        "Clinical": 37.31,
+        "Motor": 24.84
+      }
+    },
+    {
+      "model": "UniversalBrain-Base",
+      "mode": "AP-FT",
+      "neuralbench_score": 25.66,
+      "n_tasks": 4,
+      "categories": {
+        "Audition & language": 22.28,
+        "Clinical": 34.26,
+        "Motor": 20.45
+      }
+    },
+    {
+      "model": "UniversalBrain-Base",
+      "mode": "Frozen-AP",
+      "neuralbench_score": 21.23,
+      "n_tasks": 4,
+      "categories": {
+        "Audition & language": 21.07,
+        "Clinical": 25.83,
+        "Motor": 16.78
+      }
+    },
+    {
+      "model": "fNIRS-CNN1D",
+      "mode": "task_specific",
+      "neuralbench_score": 15.92,
+      "n_tasks": 4,
+      "categories": {
+        "Audition & language": 8.14,
+        "Clinical": 15.0,
+        "Motor": 24.61
+      }
+    },
+    {
+      "model": "IBM-1 (No-Dynamics)",
+      "mode": "AP-FT",
+      "neuralbench_score": 15.02,
+      "n_tasks": 4,
+      "categories": {
+        "Audition & language": 16.47,
+        "Clinical": 25.65,
+        "Motor": 2.95
+      }
+    },
+    {
+      "model": "fNIRSNet",
+      "mode": "task_specific",
+      "neuralbench_score": 13.24,
+      "n_tasks": 4,
+      "categories": {
+        "Audition & language": 12.25,
+        "Clinical": -1.02,
+        "Motor": 28.48
+      }
+    },
+    {
+      "model": "GeoNIRS",
+      "mode": "AP-FT",
+      "neuralbench_score": 12.78,
+      "n_tasks": 4,
+      "categories": {
+        "Audition & language": 6.8,
+        "Clinical": 28.52,
+        "Motor": 3.01
+      }
+    },
+    {
+      "model": "IBM-1 (Shared)",
+      "mode": "AP-FT",
+      "neuralbench_score": 11.94,
+      "n_tasks": 4,
+      "categories": {
+        "Audition & language": 16.91,
+        "Clinical": 16.11,
+        "Motor": 2.79
+      }
+    },
+    {
+      "model": "IBM-1 (Shared)",
+      "mode": "Frozen-AP",
+      "neuralbench_score": 5.45,
+      "n_tasks": 4,
+      "categories": {
+        "Audition & language": 8.73,
+        "Clinical": 5.56,
+        "Motor": 2.07
+      }
+    },
+    {
+      "model": "IBM-1 (Scratch)",
+      "mode": "AP-FT",
+      "neuralbench_score": 3.26,
+      "n_tasks": 4,
+      "categories": {
+        "Audition & language": 9.54,
+        "Clinical": 1.02,
+        "Motor": -0.77
+      }
+    },
+    {
+      "model": "Dummy",
+      "mode": "baseline",
+      "neuralbench_score": 0.0,
+      "n_tasks": 4,
+      "categories": {
+        "Audition & language": 0.0,
+        "Clinical": 0.0,
+        "Motor": 0.0
+      }
+    }
+  ],
+  "records": [
+    {
+      "device": "fnirs",
+      "task": "audiovisual_stimulus",
+      "category": "Audition & language",
+      "model": "Dummy",
+      "mode": "baseline",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 33.33333432674408,
+      "std": 0.0,
+      "sem": 0.0,
+      "seeds": [
+        33.33333432674408
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 0.0
+    },
+    {
+      "device": "fnirs",
+      "task": "audiovisual_stimulus",
+      "category": "Audition & language",
+      "model": "fNIRSNet",
+      "mode": "task_specific",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 36.48148079713186,
+      "std": 3.880059607124666,
+      "sem": 2.2401534586452194,
+      "seeds": [
+        32.22222328186035,
+        37.40740418434143,
+        39.81481492519379
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 4.72
+    },
+    {
+      "device": "fnirs",
+      "task": "audiovisual_stimulus",
+      "category": "Audition & language",
+      "model": "fNIRS-T",
+      "mode": "task_specific",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 50.49382746219635,
+      "std": 6.6803711114192135,
+      "sem": 3.8569140594644824,
+      "seeds": [
+        57.40740895271301,
+        50.0,
+        44.07407343387604
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 25.74
+    },
+    {
+      "device": "fnirs",
+      "task": "audiovisual_stimulus",
+      "category": "Audition & language",
+      "model": "fNIRS-CNN1D",
+      "mode": "task_specific",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 40.30864139397939,
+      "std": 2.048230468433124,
+      "sem": 1.1825464123122575,
+      "seeds": [
+        40.55555462837219,
+        38.148146867752075,
+        42.222222685813904
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 10.46
+    },
+    {
+      "device": "fnirs",
+      "task": "audiovisual_stimulus",
+      "category": "Audition & language",
+      "model": "GeoNIRS",
+      "mode": "AP-FT",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 42.40740636984507,
+      "std": 3.5331078907377065,
+      "sem": 2.039840791793406,
+      "seeds": [
+        44.62962746620178,
+        44.2592591047287,
+        38.333332538604736
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 13.61
+    },
+    {
+      "device": "fnirs",
+      "task": "audiovisual_stimulus",
+      "category": "Audition & language",
+      "model": "UniversalBrain-Base",
+      "mode": "AP-FT",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 50.67901015281677,
+      "std": 5.845321931304952,
+      "sem": 3.3747981905389373,
+      "seeds": [
+        46.85184955596924,
+        57.407402992248535,
+        47.777777910232544
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 26.02
+    },
+    {
+      "device": "fnirs",
+      "task": "audiovisual_stimulus",
+      "category": "Audition & language",
+      "model": "UniversalBrain-Base",
+      "mode": "Frozen-AP",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 49.07407363255819,
+      "std": 2.0869296473435575,
+      "sem": 1.2048893936736138,
+      "seeds": [
+        51.48147940635681,
+        47.962963581085205,
+        47.777777910232544
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 23.61
+    },
+    {
+      "device": "fnirs",
+      "task": "auditory_stimulus",
+      "category": "Audition & language",
+      "model": "Dummy",
+      "mode": "baseline",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 33.33333432674408,
+      "std": 0.0,
+      "sem": 0.0,
+      "seeds": [
+        33.33333432674408
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 0.0
+    },
+    {
+      "device": "fnirs",
+      "task": "auditory_stimulus",
+      "category": "Audition & language",
+      "model": "fNIRSNet",
+      "mode": "task_specific",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 46.527777115503945,
+      "std": 3.543709153524962,
+      "sem": 2.0459614337173777,
+      "seeds": [
+        47.91666865348816,
+        42.49999821186066,
+        49.166664481163025
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 19.79
+    },
+    {
+      "device": "fnirs",
+      "task": "auditory_stimulus",
+      "category": "Audition & language",
+      "model": "fNIRS-T",
+      "mode": "task_specific",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 41.944445172945656,
+      "std": 0.24056410338184464,
+      "sem": 0.13888974984486896,
+      "seeds": [
+        42.08333492279053,
+        41.66666567325592,
+        42.08333492279053
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 12.92
+    },
+    {
+      "device": "fnirs",
+      "task": "auditory_stimulus",
+      "category": "Audition & language",
+      "model": "fNIRS-CNN1D",
+      "mode": "task_specific",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 37.2222234805425,
+      "std": 3.1823444493884185,
+      "sem": 1.837327424508515,
+      "seeds": [
+        40.00000059604645,
+        37.91666924953461,
+        33.75000059604645
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 5.83
+    },
+    {
+      "device": "fnirs",
+      "task": "auditory_stimulus",
+      "category": "Audition & language",
+      "model": "GeoNIRS",
+      "mode": "AP-FT",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 33.333333333333336,
+      "std": 2.6020833583271523,
+      "sem": 1.502313527384027,
+      "seeds": [
+        32.499998807907104,
+        36.250001192092896,
+        31.25
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": -0.0
+    },
+    {
+      "device": "fnirs",
+      "task": "auditory_stimulus",
+      "category": "Audition & language",
+      "model": "UniversalBrain-Base",
+      "mode": "AP-FT",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 45.69444557030996,
+      "std": 3.4694428870391727,
+      "sem": 2.003083784770099,
+      "seeds": [
+        44.583335518836975,
+        49.58333373069763,
+        42.916667461395264
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 18.54
+    },
+    {
+      "device": "fnirs",
+      "task": "auditory_stimulus",
+      "category": "Audition & language",
+      "model": "UniversalBrain-Base",
+      "mode": "Frozen-AP",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 45.69444457689921,
+      "std": 2.405625548077479,
+      "sem": 1.3888885577519736,
+      "seeds": [
+        42.916667461395264,
+        47.083333134651184,
+        47.083333134651184
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 18.54
+    },
+    {
+      "device": "fnirs",
+      "task": "motor_execution",
+      "category": "Motor",
+      "model": "Dummy",
+      "mode": "baseline",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 50.0,
+      "std": 0.0,
+      "sem": 0.0,
+      "seeds": [
+        50.0
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 0.0
+    },
+    {
+      "device": "fnirs",
+      "task": "motor_execution",
+      "category": "Motor",
+      "model": "fNIRSNet",
+      "mode": "task_specific",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 64.24137949943542,
+      "std": 1.4391895404208344,
+      "sem": 0.8309164685768625,
+      "seeds": [
+        65.88170528411865,
+        63.19042444229126,
+        63.65200877189636
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 28.48
+    },
+    {
+      "device": "fnirs",
+      "task": "motor_execution",
+      "category": "Motor",
+      "model": "fNIRS-T",
+      "mode": "task_specific",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 62.41850654284159,
+      "std": 4.250987396969855,
+      "sem": 2.454308717962252,
+      "seeds": [
+        66.94570779800415,
+        61.797839403152466,
+        58.511972427368164
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 24.84
+    },
+    {
+      "device": "fnirs",
+      "task": "motor_execution",
+      "category": "Motor",
+      "model": "fNIRS-CNN1D",
+      "mode": "task_specific",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 62.306368350982666,
+      "std": 1.6828192339744774,
+      "sem": 0.9715761377326444,
+      "seeds": [
+        64.20748233795166,
+        61.70395612716675,
+        61.00766658782959
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 24.61
+    },
+    {
+      "device": "fnirs",
+      "task": "motor_execution",
+      "category": "Motor",
+      "model": "GeoNIRS",
+      "mode": "AP-FT",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 51.507327953974404,
+      "std": 1.7659691832161755,
+      "sem": 1.0195827833104425,
+      "seeds": [
+        53.31716537475586,
+        51.416051387786865,
+        49.78876709938049
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 3.01
+    },
+    {
+      "device": "fnirs",
+      "task": "motor_execution",
+      "category": "Motor",
+      "model": "UniversalBrain-Base",
+      "mode": "AP-FT",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 60.222707192103066,
+      "std": 2.2709893431650547,
+      "sem": 1.311156308603116,
+      "seeds": [
+        60.765135288238525,
+        57.72961974143982,
+        62.17336654663086
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 20.45
+    },
+    {
+      "device": "fnirs",
+      "task": "motor_execution",
+      "category": "Motor",
+      "model": "UniversalBrain-Base",
+      "mode": "Frozen-AP",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 58.389403422673546,
+      "std": 2.4725788722390107,
+      "sem": 1.4275440774797743,
+      "seeds": [
+        60.585200786590576,
+        55.711156129837036,
+        58.87185335159302
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 16.78
+    },
+    {
+      "device": "fnirs",
+      "task": "stroke_diagnosis",
+      "category": "Clinical",
+      "model": "Dummy",
+      "mode": "baseline",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 50.0,
+      "std": 0.0,
+      "sem": 0.0,
+      "seeds": [
+        50.0
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 0.0
+    },
+    {
+      "device": "fnirs",
+      "task": "stroke_diagnosis",
+      "category": "Clinical",
+      "model": "fNIRSNet",
+      "mode": "task_specific",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 49.4907408952713,
+      "std": 0.7897566761966748,
+      "sem": 0.45596622959645433,
+      "seeds": [
+        49.72222149372101,
+        50.138890743255615,
+        48.61111044883728
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": -1.02
+    },
+    {
+      "device": "fnirs",
+      "task": "stroke_diagnosis",
+      "category": "Clinical",
+      "model": "fNIRS-T",
+      "mode": "task_specific",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 68.65740815798442,
+      "std": 2.5809931353880295,
+      "sem": 1.4901370814928552,
+      "seeds": [
+        66.52777791023254,
+        71.52777910232544,
+        67.91666746139526
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 37.31
+    },
+    {
+      "device": "fnirs",
+      "task": "stroke_diagnosis",
+      "category": "Clinical",
+      "model": "fNIRS-CNN1D",
+      "mode": "task_specific",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 57.49999980131785,
+      "std": 9.17928297686143,
+      "sem": 5.299661497658696,
+      "seeds": [
+        58.05555582046509,
+        66.38888716697693,
+        48.055556416511536
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 15.0
+    },
+    {
+      "device": "fnirs",
+      "task": "stroke_diagnosis",
+      "category": "Clinical",
+      "model": "GeoNIRS",
+      "mode": "AP-FT",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 64.25925691922505,
+      "std": 0.5258229459318228,
+      "sem": 0.30358401937981994,
+      "seeds": [
+        64.8611068725586,
+        63.88888955116272,
+        64.02777433395386
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 28.52
+    },
+    {
+      "device": "fnirs",
+      "task": "stroke_diagnosis",
+      "category": "Clinical",
+      "model": "UniversalBrain-Base",
+      "mode": "AP-FT",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 67.12962985038757,
+      "std": 12.233527876002812,
+      "sem": 7.0630306123490145,
+      "seeds": [
+        81.25,
+        60.41666865348816,
+        59.72222089767456
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 34.26
+    },
+    {
+      "device": "fnirs",
+      "task": "stroke_diagnosis",
+      "category": "Clinical",
+      "model": "UniversalBrain-Base",
+      "mode": "Frozen-AP",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 62.91666626930237,
+      "std": 7.744226381424159,
+      "sem": 4.47113118598064,
+      "seeds": [
+        71.66666984558105,
+        56.94444179534912,
+        60.13888716697693
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 25.83
+    },
+    {
+      "device": "fnirs",
+      "task": "audiovisual_stimulus",
+      "category": "Audition & language",
+      "model": "IBM-1 (Shared)",
+      "mode": "AP-FT",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 49.07407363255819,
+      "std": 4.061429732182875,
+      "sem": 2.3448675491705324,
+      "seeds": [
+        52.59259343147278,
+        44.62962746620178,
+        50.0
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 23.61
+    },
+    {
+      "device": "fnirs",
+      "task": "audiovisual_stimulus",
+      "category": "Audition & language",
+      "model": "IBM-1 (Shared)",
+      "mode": "Frozen-AP",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 39.691357811292015,
+      "std": 1.1905749726626584,
+      "sem": 0.6873787809572173,
+      "seeds": [
+        40.18518328666687,
+        38.333332538604736,
+        40.55555760860443
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 9.54
+    },
+    {
+      "device": "fnirs",
+      "task": "audiovisual_stimulus",
+      "category": "Audition & language",
+      "model": "IBM-1 (Scratch)",
+      "mode": "AP-FT",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 40.493827064832054,
+      "std": 3.525012011281428,
+      "sem": 2.0351666336099967,
+      "seeds": [
+        43.888890743255615,
+        40.74074029922485,
+        36.851850152015686
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 10.74
+    },
+    {
+      "device": "fnirs",
+      "task": "auditory_stimulus",
+      "category": "Audition & language",
+      "model": "IBM-1 (Shared)",
+      "mode": "AP-FT",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 40.13888736565908,
+      "std": 2.1381668728095913,
+      "sem": 1.234471219588958,
+      "seeds": [
+        39.58333134651184,
+        42.49999821186066,
+        38.333332538604736
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 10.21
+    },
+    {
+      "device": "fnirs",
+      "task": "auditory_stimulus",
+      "category": "Audition & language",
+      "model": "IBM-1 (Shared)",
+      "mode": "Frozen-AP",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 38.61111104488373,
+      "std": 0.24056066210607405,
+      "sem": 0.13888776302337646,
+      "seeds": [
+        38.749998807907104,
+        38.333335518836975,
+        38.749998807907104
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 7.92
+    },
+    {
+      "device": "fnirs",
+      "task": "auditory_stimulus",
+      "category": "Audition & language",
+      "model": "IBM-1 (Scratch)",
+      "mode": "AP-FT",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 38.88888955116272,
+      "std": 1.6839382769430158,
+      "sem": 0.9722222174917649,
+      "seeds": [
+        40.416666865348816,
+        39.16666805744171,
+        37.08333373069763
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 8.33
+    },
+    {
+      "device": "fnirs",
+      "task": "motor_execution",
+      "category": "Motor",
+      "model": "IBM-1 (Shared)",
+      "mode": "AP-FT",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 51.39519174893697,
+      "std": 2.9631776365185885,
+      "sem": 1.7107914061006861,
+      "seeds": [
+        53.082460165023804,
+        47.973716259002686,
+        53.129398822784424
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 2.79
+    },
+    {
+      "device": "fnirs",
+      "task": "motor_execution",
+      "category": "Motor",
+      "model": "IBM-1 (Shared)",
+      "mode": "Frozen-AP",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 51.03270411491394,
+      "std": 3.5609564061707775,
+      "sem": 2.055919139675221,
+      "seeds": [
+        48.40400815010071,
+        49.608826637268066,
+        55.08527755737305
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 2.07
+    },
+    {
+      "device": "fnirs",
+      "task": "motor_execution",
+      "category": "Motor",
+      "model": "IBM-1 (Scratch)",
+      "mode": "AP-FT",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 49.61404005686442,
+      "std": 1.182625989220145,
+      "sem": 0.6827894332268982,
+      "seeds": [
+        48.28665256500244,
+        50.55546760559082,
+        50.0
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": -0.77
+    },
+    {
+      "device": "fnirs",
+      "task": "stroke_diagnosis",
+      "category": "Clinical",
+      "model": "IBM-1 (Shared)",
+      "mode": "AP-FT",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 58.05555383364359,
+      "std": 1.9592709611375099,
+      "sem": 1.1311856168281582,
+      "seeds": [
+        55.97221851348877,
+        59.861111640930176,
+        58.33333134651184
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 16.11
+    },
+    {
+      "device": "fnirs",
+      "task": "stroke_diagnosis",
+      "category": "Clinical",
+      "model": "IBM-1 (Shared)",
+      "mode": "Frozen-AP",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 52.777778108914696,
+      "std": 3.007835015314851,
+      "sem": 1.7365743557700115,
+      "seeds": [
+        54.44444417953491,
+        54.58333492279053,
+        49.30555522441864
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 5.56
+    },
+    {
+      "device": "fnirs",
+      "task": "stroke_diagnosis",
+      "category": "Clinical",
+      "model": "IBM-1 (Scratch)",
+      "mode": "AP-FT",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 50.5092591047287,
+      "std": 1.004745685001948,
+      "sem": 0.5800901917029897,
+      "seeds": [
+        50.0,
+        49.86111223697662,
+        51.66666507720947
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 1.02
+    },
+    {
+      "device": "fnirs",
+      "task": "audiovisual_stimulus",
+      "category": "Audition & language",
+      "model": "IBM-1 (No-Dynamics)",
+      "mode": "AP-FT",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 49.32098686695099,
+      "std": 2.16225627875247,
+      "sem": 1.2483792445946973,
+      "seeds": [
+        47.40740656852722,
+        51.66666507720947,
+        48.88888895511627
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 23.98
+    },
+    {
+      "device": "fnirs",
+      "task": "auditory_stimulus",
+      "category": "Audition & language",
+      "model": "IBM-1 (No-Dynamics)",
+      "mode": "AP-FT",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 39.30555582046509,
+      "std": 3.3935544720151802,
+      "sem": 1.9592695879276227,
+      "seeds": [
+        35.41666567325592,
+        41.66666865348816,
+        40.833333134651184
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 8.96
+    },
+    {
+      "device": "fnirs",
+      "task": "motor_execution",
+      "category": "Motor",
+      "model": "IBM-1 (No-Dynamics)",
+      "mode": "AP-FT",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 51.476033528645836,
+      "std": 3.1473660194599797,
+      "sem": 1.8171326185735004,
+      "seeds": [
+        52.5739312171936,
+        47.92677164077759,
+        53.92739772796631
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 2.95
+    },
+    {
+      "device": "fnirs",
+      "task": "stroke_diagnosis",
+      "category": "Clinical",
+      "model": "IBM-1 (No-Dynamics)",
+      "mode": "AP-FT",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 62.82407442728678,
+      "std": 2.4467043796980223,
+      "sem": 1.4126054322460897,
+      "seeds": [
+        65.55555462837219,
+        62.08333373069763,
+        60.83333492279053
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 25.65
+    }
+  ]
+}

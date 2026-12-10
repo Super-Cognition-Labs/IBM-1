@@ -1,0 +1,345 @@
+{
+  "config": {
+    "d_model": 384,
+    "n_layers": 6,
+    "n_heads": 6,
+    "steps": 1200,
+    "batch_size": 32,
+    "lr": 0.0004,
+    "mask_ratio": 0.6,
+    "seed": 0,
+    "modality_tasks": {
+      "eeg": [
+        "mental_arithmetic"
+      ],
+      "fmri": [
+        "ds005165+adhd200_fslr32k"
+      ],
+      "fnirs": [
+        "audiovisual_stimulus",
+        "auditory_stimulus",
+        "motor_execution",
+        "stroke_diagnosis"
+      ],
+      "ieeg": [
+        "attention_direction"
+      ],
+      "meg": [
+        "go_nogo",
+        "p3"
+      ]
+    }
+  },
+  "parameter_summary": {
+    "shared_substrate": 17061012,
+    "proj_eeg": 1428533,
+    "proj_meg": 1428533,
+    "proj_ieeg": 1429110,
+    "proj_fmri": 143625,
+    "proj_fnirs": 1266133,
+    "total_all_5_modalities": 22756946
+  },
+  "history": [
+    {
+      "step": 1,
+      "elapsed_s": 3.4,
+      "lr": 7e-06,
+      "losses": {
+        "eeg": 2.0855,
+        "fmri": 0.8588,
+        "fnirs": 1.4057,
+        "ieeg": 0.2494,
+        "meg": 1.8192
+      }
+    },
+    {
+      "step": 50,
+      "elapsed_s": 80.2,
+      "lr": 0.00017,
+      "losses": {
+        "eeg": 0.6605,
+        "fmri": 0.4505,
+        "fnirs": 0.639,
+        "ieeg": 0.1298,
+        "meg": 0.6382
+      }
+    },
+    {
+      "step": 100,
+      "elapsed_s": 158.4,
+      "lr": 0.000337,
+      "losses": {
+        "eeg": 0.3388,
+        "fmri": 0.323,
+        "fnirs": 0.4149,
+        "ieeg": 0.0899,
+        "meg": 0.333
+      }
+    },
+    {
+      "step": 150,
+      "elapsed_s": 236.4,
+      "lr": 0.000399,
+      "losses": {
+        "eeg": 0.2767,
+        "fmri": 0.3075,
+        "fnirs": 0.3459,
+        "ieeg": 0.0752,
+        "meg": 0.2942
+      }
+    },
+    {
+      "step": 200,
+      "elapsed_s": 314.5,
+      "lr": 0.000395,
+      "losses": {
+        "eeg": 0.2566,
+        "fmri": 0.282,
+        "fnirs": 0.3315,
+        "ieeg": 0.0726,
+        "meg": 0.2389
+      }
+    },
+    {
+      "step": 250,
+      "elapsed_s": 392.5,
+      "lr": 0.000387,
+      "losses": {
+        "eeg": 0.2429,
+        "fmri": 0.2794,
+        "fnirs": 0.3243,
+        "ieeg": 0.071,
+        "meg": 0.2165
+      }
+    },
+    {
+      "step": 300,
+      "elapsed_s": 470.5,
+      "lr": 0.000375,
+      "losses": {
+        "eeg": 0.2375,
+        "fmri": 0.2708,
+        "fnirs": 0.3183,
+        "ieeg": 0.0715,
+        "meg": 0.2012
+      }
+    },
+    {
+      "step": 350,
+      "elapsed_s": 548.7,
+      "lr": 0.000359,
+      "losses": {
+        "eeg": 0.2362,
+        "fmri": 0.2645,
+        "fnirs": 0.3215,
+        "ieeg": 0.0713,
+        "meg": 0.1965
+      }
+    },
+    {
+      "step": 400,
+      "elapsed_s": 627.3,
+      "lr": 0.00034,
+      "losses": {
+        "eeg": 0.2303,
+        "fmri": 0.2628,
+        "fnirs": 0.3189,
+        "ieeg": 0.0704,
+        "meg": 0.1894
+      }
+    },
+    {
+      "step": 450,
+      "elapsed_s": 706.0,
+      "lr": 0.000319,
+      "losses": {
+        "eeg": 0.2292,
+        "fmri": 0.2526,
+        "fnirs": 0.32,
+        "ieeg": 0.0706,
+        "meg": 0.1835
+      }
+    },
+    {
+      "step": 500,
+      "elapsed_s": 784.6,
+      "lr": 0.000295,
+      "losses": {
+        "eeg": 0.2265,
+        "fmri": 0.2514,
+        "fnirs": 0.313,
+        "ieeg": 0.0702,
+        "meg": 0.1893
+      }
+    },
+    {
+      "step": 550,
+      "elapsed_s": 862.7,
+      "lr": 0.00027,
+      "losses": {
+        "eeg": 0.2213,
+        "fmri": 0.2506,
+        "fnirs": 0.3159,
+        "ieeg": 0.0696,
+        "meg": 0.1753
+      }
+    },
+    {
+      "step": 600,
+      "elapsed_s": 941.1,
+      "lr": 0.000243,
+      "losses": {
+        "eeg": 0.2232,
+        "fmri": 0.2464,
+        "fnirs": 0.309,
+        "ieeg": 0.0694,
+        "meg": 0.1745
+      }
+    },
+    {
+      "step": 650,
+      "elapsed_s": 1018.7,
+      "lr": 0.000216,
+      "losses": {
+        "eeg": 0.2194,
+        "fmri": 0.2405,
+        "fnirs": 0.3125,
+        "ieeg": 0.0704,
+        "meg": 0.1749
+      }
+    },
+    {
+      "step": 700,
+      "elapsed_s": 1097.6,
+      "lr": 0.000188,
+      "losses": {
+        "eeg": 0.2171,
+        "fmri": 0.2411,
+        "fnirs": 0.3112,
+        "ieeg": 0.0691,
+        "meg": 0.1707
+      }
+    },
+    {
+      "step": 750,
+      "elapsed_s": 1175.6,
+      "lr": 0.000161,
+      "losses": {
+        "eeg": 0.2156,
+        "fmri": 0.2346,
+        "fnirs": 0.3116,
+        "ieeg": 0.069,
+        "meg": 0.1664
+      }
+    },
+    {
+      "step": 800,
+      "elapsed_s": 1253.5,
+      "lr": 0.000135,
+      "losses": {
+        "eeg": 0.2144,
+        "fmri": 0.2347,
+        "fnirs": 0.3072,
+        "ieeg": 0.0687,
+        "meg": 0.1673
+      }
+    },
+    {
+      "step": 850,
+      "elapsed_s": 1331.7,
+      "lr": 0.00011,
+      "losses": {
+        "eeg": 0.2128,
+        "fmri": 0.2329,
+        "fnirs": 0.305,
+        "ieeg": 0.0693,
+        "meg": 0.1631
+      }
+    },
+    {
+      "step": 900,
+      "elapsed_s": 1409.5,
+      "lr": 8.8e-05,
+      "losses": {
+        "eeg": 0.2127,
+        "fmri": 0.2327,
+        "fnirs": 0.3043,
+        "ieeg": 0.0677,
+        "meg": 0.1628
+      }
+    },
+    {
+      "step": 950,
+      "elapsed_s": 1487.5,
+      "lr": 6.8e-05,
+      "losses": {
+        "eeg": 0.2099,
+        "fmri": 0.2334,
+        "fnirs": 0.3026,
+        "ieeg": 0.0684,
+        "meg": 0.1619
+      }
+    },
+    {
+      "step": 1000,
+      "elapsed_s": 1565.2,
+      "lr": 5.1e-05,
+      "losses": {
+        "eeg": 0.2113,
+        "fmri": 0.2256,
+        "fnirs": 0.3025,
+        "ieeg": 0.0679,
+        "meg": 0.1602
+      }
+    },
+    {
+      "step": 1050,
+      "elapsed_s": 1643.1,
+      "lr": 3.8e-05,
+      "losses": {
+        "eeg": 0.2105,
+        "fmri": 0.2281,
+        "fnirs": 0.3009,
+        "ieeg": 0.0683,
+        "meg": 0.1604
+      }
+    },
+    {
+      "step": 1100,
+      "elapsed_s": 1720.8,
+      "lr": 2.8e-05,
+      "losses": {
+        "eeg": 0.2112,
+        "fmri": 0.2222,
+        "fnirs": 0.3004,
+        "ieeg": 0.0678,
+        "meg": 0.1598
+      }
+    },
+    {
+      "step": 1150,
+      "elapsed_s": 1798.5,
+      "lr": 2.2e-05,
+      "losses": {
+        "eeg": 0.2093,
+        "fmri": 0.2259,
+        "fnirs": 0.3013,
+        "ieeg": 0.0681,
+        "meg": 0.1592
+      }
+    },
+    {
+      "step": 1200,
+      "elapsed_s": 1876.1,
+      "lr": 2e-05,
+      "losses": {
+        "eeg": 0.2105,
+        "fmri": 0.2196,
+        "fnirs": 0.2985,
+        "ieeg": 0.0671,
+        "meg": 0.1601
+      }
+    }
+  ],
+  "checkpoint": "out/ibm1_neuralbench_shared.pt"
+}

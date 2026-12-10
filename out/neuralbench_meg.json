@@ -1,0 +1,502 @@
+{
+  "device": "meg",
+  "tasks_requested": [
+    "go_nogo",
+    "p3"
+  ],
+  "elapsed_s": 672.2,
+  "ibm1_parameters": {
+    "shared_substrate": 17061012,
+    "proj_eeg": 1428533,
+    "proj_meg": 1428533,
+    "proj_ieeg": 1429110,
+    "proj_fmri": 143625,
+    "proj_fnirs": 1266133,
+    "total_all_5_modalities": 22756946
+  },
+  "meta_published_frontier": {
+    "suite": "NeuralBench-MEG v1.0",
+    "n_tasks_full": 24,
+    "ubm_large": 38.5,
+    "runner_up": {
+      "name": "REVE",
+      "score": 36.7
+    },
+    "best_task_specific": {
+      "name": "CTNet",
+      "score": 28.1
+    },
+    "n_models": 17,
+    "pretrain_hours": 1600
+  },
+  "leaderboard": [
+    {
+      "model": "UniversalBrain-Base",
+      "mode": "AP-FT",
+      "neuralbench_score": 36.97,
+      "n_tasks": 2,
+      "categories": {
+        "Executive function": 36.97
+      }
+    },
+    {
+      "model": "REVE",
+      "mode": "AP-FT",
+      "neuralbench_score": 23.04,
+      "n_tasks": 2,
+      "categories": {
+        "Executive function": 23.04
+      }
+    },
+    {
+      "model": "UniversalBrain-Base",
+      "mode": "Frozen-AP",
+      "neuralbench_score": 16.33,
+      "n_tasks": 2,
+      "categories": {
+        "Executive function": 16.33
+      }
+    },
+    {
+      "model": "EEGNet",
+      "mode": "task_specific",
+      "neuralbench_score": 15.16,
+      "n_tasks": 2,
+      "categories": {
+        "Executive function": 15.16
+      }
+    },
+    {
+      "model": "IBM-1 (Shared)",
+      "mode": "AP-FT",
+      "neuralbench_score": 12.94,
+      "n_tasks": 2,
+      "categories": {
+        "Executive function": 12.94
+      }
+    },
+    {
+      "model": "IBM-1 (No-Dynamics)",
+      "mode": "AP-FT",
+      "neuralbench_score": 12.37,
+      "n_tasks": 2,
+      "categories": {
+        "Executive function": 12.37
+      }
+    },
+    {
+      "model": "EEGConformer",
+      "mode": "task_specific",
+      "neuralbench_score": 8.25,
+      "n_tasks": 2,
+      "categories": {
+        "Executive function": 8.25
+      }
+    },
+    {
+      "model": "IBM-1 (Scratch)",
+      "mode": "AP-FT",
+      "neuralbench_score": 7.54,
+      "n_tasks": 2,
+      "categories": {
+        "Executive function": 7.54
+      }
+    },
+    {
+      "model": "IBM-1 (Shared)",
+      "mode": "Frozen-AP",
+      "neuralbench_score": 6.35,
+      "n_tasks": 2,
+      "categories": {
+        "Executive function": 6.35
+      }
+    },
+    {
+      "model": "Dummy",
+      "mode": "baseline",
+      "neuralbench_score": 0.0,
+      "n_tasks": 2,
+      "categories": {
+        "Executive function": 0.0
+      }
+    }
+  ],
+  "records": [
+    {
+      "device": "meg",
+      "task": "go_nogo",
+      "category": "Executive function",
+      "model": "Dummy",
+      "mode": "baseline",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 50.0,
+      "std": 0.0,
+      "sem": 0.0,
+      "seeds": [
+        50.0
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 0.0
+    },
+    {
+      "device": "meg",
+      "task": "go_nogo",
+      "category": "Executive function",
+      "model": "EEGNet",
+      "mode": "task_specific",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 52.11868087450663,
+      "std": 2.22416139465831,
+      "sem": 1.2841201799271489,
+      "seeds": [
+        50.099509954452515,
+        54.502713680267334,
+        51.75381898880005
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 4.24
+    },
+    {
+      "device": "meg",
+      "task": "go_nogo",
+      "category": "Executive function",
+      "model": "EEGConformer",
+      "mode": "task_specific",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 50.894737243652344,
+      "std": 4.064782125298548,
+      "sem": 2.3468030542382956,
+      "seeds": [
+        47.65411019325256,
+        49.574607610702515,
+        55.45549392700195
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 1.79
+    },
+    {
+      "device": "meg",
+      "task": "go_nogo",
+      "category": "Executive function",
+      "model": "REVE",
+      "mode": "AP-FT",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 60.20448605219523,
+      "std": 3.769407242601528,
+      "sem": 2.176268286201317,
+      "seeds": [
+        57.221752405166626,
+        58.95069241523743,
+        64.44101333618164
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 20.41
+    },
+    {
+      "device": "meg",
+      "task": "go_nogo",
+      "category": "Executive function",
+      "model": "UniversalBrain-Base",
+      "mode": "AP-FT",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 62.70793080329895,
+      "std": 2.56001020299799,
+      "sem": 1.4780225798290783,
+      "seeds": [
+        60.66719889640808,
+        65.58037996292114,
+        61.87621355056763
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 25.42
+    },
+    {
+      "device": "meg",
+      "task": "go_nogo",
+      "category": "Executive function",
+      "model": "UniversalBrain-Base",
+      "mode": "Frozen-AP",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 52.518367767333984,
+      "std": 1.8405347539583252,
+      "sem": 1.0626332356507007,
+      "seeds": [
+        53.83601188659668,
+        50.41544437408447,
+        53.3036470413208
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 5.04
+    },
+    {
+      "device": "meg",
+      "task": "go_nogo",
+      "category": "Executive function",
+      "model": "IBM-1 (Shared)",
+      "mode": "AP-FT",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 49.76366957028707,
+      "std": 0.4351871752261476,
+      "sem": 0.25125543276468915,
+      "seeds": [
+        49.26115870475769,
+        50.01492500305176,
+        50.01492500305176
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": -0.47
+    },
+    {
+      "device": "meg",
+      "task": "go_nogo",
+      "category": "Executive function",
+      "model": "IBM-1 (Shared)",
+      "mode": "Frozen-AP",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 50.184918443361916,
+      "std": 0.5452191100632853,
+      "sem": 0.31478239996236596,
+      "seeds": [
+        49.756208062171936,
+        50.79854726791382,
+        50.0
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 0.37
+    },
+    {
+      "device": "meg",
+      "task": "go_nogo",
+      "category": "Executive function",
+      "model": "IBM-1 (Scratch)",
+      "mode": "AP-FT",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 51.555633544921875,
+      "std": 1.5317578817282176,
+      "sem": 0.8843608253491174,
+      "seeds": [
+        51.604557037353516,
+        53.06234359741211,
+        50.0
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 3.11
+    },
+    {
+      "device": "meg",
+      "task": "p3",
+      "category": "Executive function",
+      "model": "Dummy",
+      "mode": "baseline",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 50.0,
+      "std": 0.0,
+      "sem": 0.0,
+      "seeds": [
+        50.0
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 0.0
+    },
+    {
+      "device": "meg",
+      "task": "p3",
+      "category": "Executive function",
+      "model": "EEGNet",
+      "mode": "task_specific",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 63.042330741882324,
+      "std": 0.8411691582223084,
+      "sem": 0.4856492399336607,
+      "seeds": [
+        62.142860889434814,
+        63.17460536956787,
+        63.80952596664429
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 26.08
+    },
+    {
+      "device": "meg",
+      "task": "p3",
+      "category": "Executive function",
+      "model": "EEGConformer",
+      "mode": "task_specific",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 57.35449989636739,
+      "std": 0.940178874930294,
+      "sem": 0.5428125265274047,
+      "seeds": [
+        57.93651342391968,
+        57.85714387893677,
+        56.26984238624573
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 14.71
+    },
+    {
+      "device": "meg",
+      "task": "p3",
+      "category": "Executive function",
+      "model": "REVE",
+      "mode": "AP-FT",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 62.83068656921387,
+      "std": 1.4555081288806484,
+      "sem": 0.8403380100169309,
+      "seeds": [
+        63.96825313568115,
+        63.333332538604736,
+        61.19047403335571
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 25.66
+    },
+    {
+      "device": "meg",
+      "task": "p3",
+      "category": "Executive function",
+      "model": "UniversalBrain-Base",
+      "mode": "AP-FT",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 74.25925930341084,
+      "std": 4.567692069103206,
+      "sem": 2.6371582456720546,
+      "seeds": [
+        71.90476059913635,
+        79.52381372451782,
+        71.34920358657837
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 48.52
+    },
+    {
+      "device": "meg",
+      "task": "p3",
+      "category": "Executive function",
+      "model": "UniversalBrain-Base",
+      "mode": "Frozen-AP",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 63.80952397982279,
+      "std": 2.7458461350195162,
+      "sem": 1.5853150052068112,
+      "seeds": [
+        66.90475940704346,
+        62.85714507102966,
+        61.666667461395264
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 27.62
+    },
+    {
+      "device": "meg",
+      "task": "p3",
+      "category": "Executive function",
+      "model": "IBM-1 (Shared)",
+      "mode": "AP-FT",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 63.17460536956787,
+      "std": 3.85227522288313,
+      "sem": 2.224112136924101,
+      "seeds": [
+        58.888888359069824,
+        64.28571939468384,
+        66.34920835494995
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 26.35
+    },
+    {
+      "device": "meg",
+      "task": "p3",
+      "category": "Executive function",
+      "model": "IBM-1 (Shared)",
+      "mode": "Frozen-AP",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 56.16402427355448,
+      "std": 3.6164133841164525,
+      "sem": 2.0879372408205996,
+      "seeds": [
+        60.238099098205566,
+        54.92063760757446,
+        53.33333611488342
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 12.33
+    },
+    {
+      "device": "meg",
+      "task": "p3",
+      "category": "Executive function",
+      "model": "IBM-1 (Scratch)",
+      "mode": "AP-FT",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 55.97883860270182,
+      "std": 0.8706092628056178,
+      "sem": 0.5026464922398051,
+      "seeds": [
+        56.666672229766846,
+        55.000001192092896,
+        56.26984238624573
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 11.96
+    },
+    {
+      "device": "meg",
+      "task": "go_nogo",
+      "category": "Executive function",
+      "model": "IBM-1 (No-Dynamics)",
+      "mode": "AP-FT",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 50.01243750254313,
+      "std": 0.8725382877655472,
+      "sem": 0.5037602153196938,
+      "seeds": [
+        49.504950642585754,
+        49.51241314411163,
+        51.01994872093201
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 0.02
+    },
+    {
+      "device": "meg",
+      "task": "p3",
+      "category": "Executive function",
+      "model": "IBM-1 (No-Dynamics)",
+      "mode": "AP-FT",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 62.354499101638794,
+      "std": 0.7626215421642686,
+      "sem": 0.44029975265834803,
+      "seeds": [
+        62.22222447395325,
+        61.666667461395264,
+        63.17460536956787
+      ],
+      "n_folds_per_seed": 3,
+      "norm_score": 24.71
+    }
+  ]
+}

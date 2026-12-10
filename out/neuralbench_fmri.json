@@ -1,0 +1,918 @@
+{
+  "device": "fmri",
+  "tasks_requested": [
+    "visual_category",
+    "face_perception",
+    "task_rest",
+    "adhd_diagnosis",
+    "sex"
+  ],
+  "elapsed_s": 1555.3,
+  "ibm1_parameters": {
+    "shared_substrate": 17061012,
+    "proj_eeg": 1428533,
+    "proj_meg": 1428533,
+    "proj_ieeg": 1429110,
+    "proj_fmri": 143625,
+    "proj_fnirs": 1266133,
+    "total_all_5_modalities": 22756946
+  },
+  "meta_published_frontier": {
+    "suite": "NeuralBench-fMRI v1.0",
+    "n_tasks_full": 26,
+    "ubm_large": 52.9,
+    "runner_up": {
+      "name": "CortexMAE-F",
+      "score": 50.5
+    },
+    "best_task_specific": {
+      "name": "MS-SiT",
+      "score": 45.2
+    },
+    "n_models": 21,
+    "pretrain_hours": 6500
+  },
+  "leaderboard": [
+    {
+      "model": "UniversalBrain-Base",
+      "mode": "AP-FT",
+      "neuralbench_score": 49.42,
+      "n_tasks": 5,
+      "categories": {
+        "Clinical": 6.67,
+        "States": 50.89,
+        "Vision": 90.69
+      }
+    },
+    {
+      "model": "IBM-1 (No-Dynamics)",
+      "mode": "AP-FT",
+      "neuralbench_score": 45.6,
+      "n_tasks": 5,
+      "categories": {
+        "Clinical": 0.0,
+        "States": 54.91,
+        "Vision": 81.88
+      }
+    },
+    {
+      "model": "IBM-1 (Shared)",
+      "mode": "Frozen-AP",
+      "neuralbench_score": 44.59,
+      "n_tasks": 5,
+      "categories": {
+        "Clinical": 6.67,
+        "States": 48.64,
+        "Vision": 78.47
+      }
+    },
+    {
+      "model": "IBM-1 (Scratch)",
+      "mode": "AP-FT",
+      "neuralbench_score": 43.63,
+      "n_tasks": 5,
+      "categories": {
+        "Clinical": 0.0,
+        "States": 48.5,
+        "Vision": 82.4
+      }
+    },
+    {
+      "model": "UniversalBrain-Base",
+      "mode": "Frozen-AP",
+      "neuralbench_score": 41.2,
+      "n_tasks": 5,
+      "categories": {
+        "Clinical": -13.33,
+        "States": 47.22,
+        "Vision": 89.72
+      }
+    },
+    {
+      "model": "IBM-1 (Shared)",
+      "mode": "AP-FT",
+      "neuralbench_score": 40.99,
+      "n_tasks": 5,
+      "categories": {
+        "Clinical": -6.67,
+        "States": 48.16,
+        "Vision": 81.49
+      }
+    },
+    {
+      "model": "FmriMlp",
+      "mode": "task_specific",
+      "neuralbench_score": 39.47,
+      "n_tasks": 5,
+      "categories": {
+        "Clinical": -6.67,
+        "States": 39.66,
+        "Vision": 85.41
+      }
+    },
+    {
+      "model": "FmriLinear",
+      "mode": "task_specific",
+      "neuralbench_score": 38.71,
+      "n_tasks": 5,
+      "categories": {
+        "Clinical": -13.33,
+        "States": 45.77,
+        "Vision": 83.68
+      }
+    },
+    {
+      "model": "Dummy",
+      "mode": "baseline",
+      "neuralbench_score": 0.0,
+      "n_tasks": 5,
+      "categories": {
+        "Clinical": 0.0,
+        "States": 0.0,
+        "Vision": 0.0
+      }
+    }
+  ],
+  "records": [
+    {
+      "device": "fmri",
+      "task": "visual_category",
+      "category": "Vision",
+      "model": "Dummy",
+      "mode": "baseline",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 20.0,
+      "std": 0.0,
+      "sem": 0.0,
+      "seeds": [
+        20.0
+      ],
+      "norm_score": 0.0
+    },
+    {
+      "device": "fmri",
+      "task": "visual_category",
+      "category": "Vision",
+      "model": "FmriMlp",
+      "mode": "task_specific",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 84.5,
+      "std": 0.6009252125773467,
+      "sem": 0.3469443332443642,
+      "seeds": [
+        84.33333333333334,
+        83.99999999999999,
+        85.16666666666669
+      ],
+      "norm_score": 80.62
+    },
+    {
+      "device": "fmri",
+      "task": "visual_category",
+      "category": "Vision",
+      "model": "FmriLinear",
+      "mode": "task_specific",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 84.11111111111111,
+      "std": 0.09622504486493216,
+      "sem": 0.0555555555555524,
+      "seeds": [
+        84.16666666666669,
+        84.00000000000001,
+        84.16666666666666
+      ],
+      "norm_score": 80.14
+    },
+    {
+      "device": "fmri",
+      "task": "visual_category",
+      "category": "Vision",
+      "model": "UniversalBrain-Base",
+      "mode": "Frozen-AP",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 89.83333333333333,
+      "std": 0.7264831572567784,
+      "sem": 0.41943524640393026,
+      "seeds": [
+        89.49999999999999,
+        89.33333333333333,
+        90.66666666666666
+      ],
+      "norm_score": 87.29
+    },
+    {
+      "device": "fmri",
+      "task": "visual_category",
+      "category": "Vision",
+      "model": "UniversalBrain-Base",
+      "mode": "AP-FT",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 90.88888888888887,
+      "std": 2.168802366215901,
+      "sem": 1.2521586299538479,
+      "seeds": [
+        88.66666666666667,
+        90.99999999999999,
+        93.0
+      ],
+      "norm_score": 88.61
+    },
+    {
+      "device": "fmri",
+      "task": "face_perception",
+      "category": "Vision",
+      "model": "Dummy",
+      "mode": "baseline",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 50.0,
+      "std": 0.0,
+      "sem": 0.0,
+      "seeds": [
+        50.0
+      ],
+      "norm_score": 0.0
+    },
+    {
+      "device": "fmri",
+      "task": "face_perception",
+      "category": "Vision",
+      "model": "FmriMlp",
+      "mode": "task_specific",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 95.10416666666667,
+      "std": 0.6336210969060524,
+      "sem": 0.36582131086293534,
+      "seeds": [
+        95.41666666666666,
+        95.52083333333333,
+        94.37500000000001
+      ],
+      "norm_score": 90.21
+    },
+    {
+      "device": "fmri",
+      "task": "face_perception",
+      "category": "Vision",
+      "model": "FmriLinear",
+      "mode": "task_specific",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 93.61111111111113,
+      "std": 1.4219163353779967,
+      "sem": 0.8209437789956127,
+      "seeds": [
+        93.85416666666666,
+        94.89583333333333,
+        92.08333333333334
+      ],
+      "norm_score": 87.22
+    },
+    {
+      "device": "fmri",
+      "task": "face_perception",
+      "category": "Vision",
+      "model": "UniversalBrain-Base",
+      "mode": "Frozen-AP",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 96.07638888888887,
+      "std": 0.7887372702500332,
+      "sem": 0.4553776752987473,
+      "seeds": [
+        95.72916666666667,
+        96.97916666666666,
+        95.52083333333333
+      ],
+      "norm_score": 92.15
+    },
+    {
+      "device": "fmri",
+      "task": "face_perception",
+      "category": "Vision",
+      "model": "UniversalBrain-Base",
+      "mode": "AP-FT",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 96.38888888888887,
+      "std": 0.8355006538552776,
+      "sem": 0.48237652741145287,
+      "seeds": [
+        95.52083333333333,
+        96.45833333333333,
+        97.1875
+      ],
+      "norm_score": 92.78
+    },
+    {
+      "device": "fmri",
+      "task": "task_rest",
+      "category": "States",
+      "model": "Dummy",
+      "mode": "baseline",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 50.0,
+      "std": 0.0,
+      "sem": 0.0,
+      "seeds": [
+        50.0
+      ],
+      "norm_score": 0.0
+    },
+    {
+      "device": "fmri",
+      "task": "task_rest",
+      "category": "States",
+      "model": "FmriMlp",
+      "mode": "task_specific",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 98.0,
+      "std": 0.0,
+      "sem": 0.0,
+      "seeds": [
+        98.0,
+        98.0,
+        98.0
+      ],
+      "norm_score": 96.0
+    },
+    {
+      "device": "fmri",
+      "task": "task_rest",
+      "category": "States",
+      "model": "FmriLinear",
+      "mode": "task_specific",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 97.8611111111111,
+      "std": 0.2926570486903588,
+      "sem": 0.1689656258416201,
+      "seeds": [
+        98.16666666666667,
+        97.83333333333333,
+        97.58333333333333
+      ],
+      "norm_score": 95.72
+    },
+    {
+      "device": "fmri",
+      "task": "task_rest",
+      "category": "States",
+      "model": "UniversalBrain-Base",
+      "mode": "Frozen-AP",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 97.22222222222221,
+      "std": 0.42763345328723956,
+      "sem": 0.24689428936987703,
+      "seeds": [
+        96.75,
+        97.58333333333333,
+        97.33333333333334
+      ],
+      "norm_score": 94.44
+    },
+    {
+      "device": "fmri",
+      "task": "task_rest",
+      "category": "States",
+      "model": "UniversalBrain-Base",
+      "mode": "AP-FT",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 98.80555555555556,
+      "std": 0.5548606765399471,
+      "sem": 0.32034896096307636,
+      "seeds": [
+        98.16666666666667,
+        99.16666666666667,
+        99.08333333333333
+      ],
+      "norm_score": 97.61
+    },
+    {
+      "device": "fmri",
+      "task": "adhd_diagnosis",
+      "category": "Clinical",
+      "model": "Dummy",
+      "mode": "baseline",
+      "metric": "test/full/bal_acc",
+      "perfect": 100.0,
+      "mean": 50.0,
+      "std": 0.0,
+      "sem": 0.0,
+      "seeds": [
+        50.0
+      ],
+      "norm_score": 0.0
+    },
+    {
+      "device": "fmri",
+      "task": "adhd_diagnosis",
+      "category": "Clinical",
+      "model": "FmriMlp",
+      "mode": "task_specific",
+      "metric": "test/full/bal_acc",
+      "perfect": 100.0,
+      "mean": 46.666666666666664,
+      "std": 5.773502691896258,
+      "sem": 3.333333333333334,
+      "seeds": [
+        40.0,
+        50.0,
+        50.0
+      ],
+      "norm_score": -6.67
+    },
+    {
+      "device": "fmri",
+      "task": "adhd_diagnosis",
+      "category": "Clinical",
+      "model": "FmriLinear",
+      "mode": "task_specific",
+      "metric": "test/full/bal_acc",
+      "perfect": 100.0,
+      "mean": 43.333333333333336,
+      "std": 15.275252316519467,
+      "sem": 8.819171036881968,
+      "seeds": [
+        60.0,
+        30.0,
+        40.0
+      ],
+      "norm_score": -13.33
+    },
+    {
+      "device": "fmri",
+      "task": "adhd_diagnosis",
+      "category": "Clinical",
+      "model": "UniversalBrain-Base",
+      "mode": "Frozen-AP",
+      "metric": "test/full/bal_acc",
+      "perfect": 100.0,
+      "mean": 43.333333333333336,
+      "std": 11.547005383792513,
+      "sem": 6.666666666666666,
+      "seeds": [
+        50.0,
+        50.0,
+        30.000000000000004
+      ],
+      "norm_score": -13.33
+    },
+    {
+      "device": "fmri",
+      "task": "adhd_diagnosis",
+      "category": "Clinical",
+      "model": "UniversalBrain-Base",
+      "mode": "AP-FT",
+      "metric": "test/full/bal_acc",
+      "perfect": 100.0,
+      "mean": 53.333333333333336,
+      "std": 5.773502691896258,
+      "sem": 3.333333333333334,
+      "seeds": [
+        50.0,
+        50.0,
+        60.0
+      ],
+      "norm_score": 6.67
+    },
+    {
+      "device": "fmri",
+      "task": "sex",
+      "category": "States",
+      "model": "Dummy",
+      "mode": "baseline",
+      "metric": "test/full/bal_acc",
+      "perfect": 100.0,
+      "mean": 50.0,
+      "std": 0.0,
+      "sem": 0.0,
+      "seeds": [
+        50.0
+      ],
+      "norm_score": 0.0
+    },
+    {
+      "device": "fmri",
+      "task": "sex",
+      "category": "States",
+      "model": "FmriMlp",
+      "mode": "task_specific",
+      "metric": "test/full/bal_acc",
+      "perfect": 100.0,
+      "mean": 41.666666666666664,
+      "std": 7.216878364870322,
+      "sem": 4.166666666666667,
+      "seeds": [
+        50.0,
+        37.5,
+        37.5
+      ],
+      "norm_score": -16.67
+    },
+    {
+      "device": "fmri",
+      "task": "sex",
+      "category": "States",
+      "model": "FmriLinear",
+      "mode": "task_specific",
+      "metric": "test/full/bal_acc",
+      "perfect": 100.0,
+      "mean": 47.916666666666664,
+      "std": 13.01041249666333,
+      "sem": 7.511565157216645,
+      "seeds": [
+        62.5,
+        37.5,
+        43.75
+      ],
+      "norm_score": -4.17
+    },
+    {
+      "device": "fmri",
+      "task": "sex",
+      "category": "States",
+      "model": "UniversalBrain-Base",
+      "mode": "Frozen-AP",
+      "metric": "test/full/bal_acc",
+      "perfect": 100.0,
+      "mean": 50.0,
+      "std": 6.25,
+      "sem": 3.6084391824351614,
+      "seeds": [
+        56.25,
+        43.75,
+        50.0
+      ],
+      "norm_score": 0.0
+    },
+    {
+      "device": "fmri",
+      "task": "sex",
+      "category": "States",
+      "model": "UniversalBrain-Base",
+      "mode": "AP-FT",
+      "metric": "test/full/bal_acc",
+      "perfect": 100.0,
+      "mean": 52.083333333333336,
+      "std": 9.547032697824667,
+      "sem": 5.511981898051231,
+      "seeds": [
+        62.5,
+        43.75,
+        50.0
+      ],
+      "norm_score": 4.17
+    },
+    {
+      "device": "fmri",
+      "task": "visual_category",
+      "category": "Vision",
+      "model": "IBM-1 (Shared)",
+      "mode": "Frozen-AP",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 76.83333333333333,
+      "std": 3.2188679859713245,
+      "sem": 1.858414298186413,
+      "seeds": [
+        74.0,
+        80.33333333333333,
+        76.16666666666667
+      ],
+      "norm_score": 71.04
+    },
+    {
+      "device": "fmri",
+      "task": "visual_category",
+      "category": "Vision",
+      "model": "IBM-1 (Shared)",
+      "mode": "AP-FT",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 82.83333333333333,
+      "std": 3.004626062886662,
+      "sem": 1.73472166622178,
+      "seeds": [
+        82.0,
+        80.33333333333333,
+        86.16666666666667
+      ],
+      "norm_score": 78.54
+    },
+    {
+      "device": "fmri",
+      "task": "visual_category",
+      "category": "Vision",
+      "model": "IBM-1 (No-Dynamics)",
+      "mode": "AP-FT",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 83.5,
+      "std": 0.0,
+      "sem": 0.0,
+      "seeds": [
+        83.5
+      ],
+      "norm_score": 79.38
+    },
+    {
+      "device": "fmri",
+      "task": "visual_category",
+      "category": "Vision",
+      "model": "IBM-1 (Scratch)",
+      "mode": "AP-FT",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 79.33333333333333,
+      "std": 0.0,
+      "sem": 0.0,
+      "seeds": [
+        79.33333333333333
+      ],
+      "norm_score": 74.17
+    },
+    {
+      "device": "fmri",
+      "task": "face_perception",
+      "category": "Vision",
+      "model": "IBM-1 (Shared)",
+      "mode": "Frozen-AP",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 92.95138888888887,
+      "std": 1.043401333424774,
+      "sem": 0.6024080407256078,
+      "seeds": [
+        91.77083333333333,
+        93.75,
+        93.33333333333333
+      ],
+      "norm_score": 85.9
+    },
+    {
+      "device": "fmri",
+      "task": "face_perception",
+      "category": "Vision",
+      "model": "IBM-1 (Shared)",
+      "mode": "AP-FT",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 92.22222222222223,
+      "std": 1.359498052114719,
+      "sem": 0.784906566351205,
+      "seeds": [
+        93.64583333333334,
+        90.9375,
+        92.08333333333334
+      ],
+      "norm_score": 84.44
+    },
+    {
+      "device": "fmri",
+      "task": "face_perception",
+      "category": "Vision",
+      "model": "IBM-1 (No-Dynamics)",
+      "mode": "AP-FT",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 92.1875,
+      "std": 0.0,
+      "sem": 0.0,
+      "seeds": [
+        92.1875
+      ],
+      "norm_score": 84.38
+    },
+    {
+      "device": "fmri",
+      "task": "face_perception",
+      "category": "Vision",
+      "model": "IBM-1 (Scratch)",
+      "mode": "AP-FT",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 95.3125,
+      "std": 0.0,
+      "sem": 0.0,
+      "seeds": [
+        95.3125
+      ],
+      "norm_score": 90.62
+    },
+    {
+      "device": "fmri",
+      "task": "task_rest",
+      "category": "States",
+      "model": "IBM-1 (Shared)",
+      "mode": "Frozen-AP",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 98.63888888888887,
+      "std": 0.12729376930432784,
+      "sem": 0.07349309197401581,
+      "seeds": [
+        98.5,
+        98.66666666666666,
+        98.75
+      ],
+      "norm_score": 97.28
+    },
+    {
+      "device": "fmri",
+      "task": "task_rest",
+      "category": "States",
+      "model": "IBM-1 (Shared)",
+      "mode": "AP-FT",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 98.16666666666667,
+      "std": 0.22047927592204475,
+      "sem": 0.12729376930432632,
+      "seeds": [
+        98.0,
+        98.41666666666666,
+        98.08333333333333
+      ],
+      "norm_score": 96.33
+    },
+    {
+      "device": "fmri",
+      "task": "task_rest",
+      "category": "States",
+      "model": "IBM-1 (No-Dynamics)",
+      "mode": "AP-FT",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 98.66666666666666,
+      "std": 0.0,
+      "sem": 0.0,
+      "seeds": [
+        98.66666666666666
+      ],
+      "norm_score": 97.33
+    },
+    {
+      "device": "fmri",
+      "task": "task_rest",
+      "category": "States",
+      "model": "IBM-1 (Scratch)",
+      "mode": "AP-FT",
+      "metric": "test/bal_acc",
+      "perfect": 100.0,
+      "mean": 98.5,
+      "std": 0.0,
+      "sem": 0.0,
+      "seeds": [
+        98.5
+      ],
+      "norm_score": 97.0
+    },
+    {
+      "device": "fmri",
+      "task": "adhd_diagnosis",
+      "category": "Clinical",
+      "model": "IBM-1 (Shared)",
+      "mode": "Frozen-AP",
+      "metric": "test/full/bal_acc",
+      "perfect": 100.0,
+      "mean": 53.333333333333336,
+      "std": 5.773502691896258,
+      "sem": 3.333333333333334,
+      "seeds": [
+        50.0,
+        50.0,
+        60.0
+      ],
+      "norm_score": 6.67
+    },
+    {
+      "device": "fmri",
+      "task": "adhd_diagnosis",
+      "category": "Clinical",
+      "model": "IBM-1 (Shared)",
+      "mode": "AP-FT",
+      "metric": "test/full/bal_acc",
+      "perfect": 100.0,
+      "mean": 46.666666666666664,
+      "std": 5.773502691896258,
+      "sem": 3.333333333333334,
+      "seeds": [
+        50.0,
+        40.0,
+        50.0
+      ],
+      "norm_score": -6.67
+    },
+    {
+      "device": "fmri",
+      "task": "adhd_diagnosis",
+      "category": "Clinical",
+      "model": "IBM-1 (No-Dynamics)",
+      "mode": "AP-FT",
+      "metric": "test/full/bal_acc",
+      "perfect": 100.0,
+      "mean": 50.0,
+      "std": 0.0,
+      "sem": 0.0,
+      "seeds": [
+        50.0
+      ],
+      "norm_score": 0.0
+    },
+    {
+      "device": "fmri",
+      "task": "adhd_diagnosis",
+      "category": "Clinical",
+      "model": "IBM-1 (Scratch)",
+      "mode": "AP-FT",
+      "metric": "test/full/bal_acc",
+      "perfect": 100.0,
+      "mean": 50.0,
+      "std": 0.0,
+      "sem": 0.0,
+      "seeds": [
+        50.0
+      ],
+      "norm_score": 0.0
+    },
+    {
+      "device": "fmri",
+      "task": "sex",
+      "category": "States",
+      "model": "IBM-1 (Shared)",
+      "mode": "Frozen-AP",
+      "metric": "test/full/bal_acc",
+      "perfect": 100.0,
+      "mean": 50.0,
+      "std": 0.0,
+      "sem": 0.0,
+      "seeds": [
+        50.0,
+        50.0,
+        50.0
+      ],
+      "norm_score": 0.0
+    },
+    {
+      "device": "fmri",
+      "task": "sex",
+      "category": "States",
+      "model": "IBM-1 (Shared)",
+      "mode": "AP-FT",
+      "metric": "test/full/bal_acc",
+      "perfect": 100.0,
+      "mean": 50.0,
+      "std": 0.0,
+      "sem": 0.0,
+      "seeds": [
+        50.0,
+        50.0,
+        50.0
+      ],
+      "norm_score": 0.0
+    },
+    {
+      "device": "fmri",
+      "task": "sex",
+      "category": "States",
+      "model": "IBM-1 (No-Dynamics)",
+      "mode": "AP-FT",
+      "metric": "test/full/bal_acc",
+      "perfect": 100.0,
+      "mean": 56.25,
+      "std": 0.0,
+      "sem": 0.0,
+      "seeds": [
+        56.25
+      ],
+      "norm_score": 12.5
+    },
+    {
+      "device": "fmri",
+      "task": "sex",
+      "category": "States",
+      "model": "IBM-1 (Scratch)",
+      "mode": "AP-FT",
+      "metric": "test/full/bal_acc",
+      "perfect": 100.0,
+      "mean": 50.0,
+      "std": 0.0,
+      "sem": 0.0,
+      "seeds": [
+        50.0
+      ],
+      "norm_score": 0.0
+    }
+  ]
+}
