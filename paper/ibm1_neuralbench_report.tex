@@ -1,278 +1,53 @@
 \documentclass[10pt,letterpaper,landscape]{article}
 
-\usepackage[margin=0.48in, top=0.45in, bottom=0.50in]{geometry}
+\usepackage[margin=0.45in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
-\usepackage{microtype}
-\usepackage{amsmath,amssymb}
 \usepackage{booktabs}
-\usepackage{makecell}
-\usepackage{tabularx}
 \usepackage[table]{xcolor}
-\usepackage{tikz}
-\usepackage{hyperref}
-\usepackage{titlesec}
-\usepackage{fancyhdr}
-\usepackage{enumitem}
+\usepackage{graphicx}
 
-% Palette
-\definecolor{ibmgreen}{HTML}{145A46}
-\definecolor{ibmgreenbg}{HTML}{E6F4EE}
-\definecolor{ibmgreenhead}{HTML}{D4ECE2}
-\definecolor{ubmslate}{HTML}{3E4E63}
-\definecolor{ubmdark}{HTML}{162133}
-\definecolor{classicgold}{HTML}{B59860}
-\definecolor{classictext}{HTML}{6B562E}
-\definecolor{ablationred}{HTML}{B83838}
-\definecolor{subrowbg}{HTML}{F7F6F2}
-\definecolor{meanrowbg}{HTML}{EFECE4}
-\definecolor{paperrule}{HTML}{D6D2C8}
-\definecolor{abstractbg}{HTML}{F8F7F3}
-\definecolor{modeeg}{HTML}{2E6BA6}
-\definecolor{modmeg}{HTML}{1F7A5C}
-\definecolor{modieeg}{HTML}{6B4E9B}
-\definecolor{modfmri}{HTML}{B34172}
-\definecolor{modfnirs}{HTML}{C26D27}
-
-\hypersetup{
-  colorlinks=true,
-  linkcolor=ibmgreen,
-  citecolor=ubmslate,
-  urlcolor=ibmgreen,
-  pdftitle={IBM-1 vs. Meta Universal Brain Model and NeuralBench Performers},
-  pdfauthor={SuperCognition Labs}
-}
-
-\titleformat{\section}{\sffamily\bfseries\normalsize\color{ubmdark}}{\thesection.}{0.45em}{}[\vspace{1.5pt}\titlerule]
-\titlespacing*{\section}{0pt}{6pt}{4pt}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt}
-
-\pagestyle{fancy}
-\fancyhf{}
-\renewcommand{\headrulewidth}{0.3pt}
-\renewcommand{\footrulewidth}{0.3pt}
-\lhead{\sffamily\scriptsize\textcolor{black!55}{SuperCognition Labs $\cdot$ Five-Modality NeuralBench Comparison}}
-\rhead{\sffamily\scriptsize\textcolor{black!55}{IBM-1 (17.06M, 31\,min) vs. Meta UniversalBrain-Base (85M, 113k\,h) \& NeuralBench Performers}}
-\lfoot{\sffamily\scriptsize\textcolor{black!55}{\href{https://github.com/Super-Cognition-Labs/IBM-1}{github.com/Super-Cognition-Labs/IBM-1}}}
-\rfoot{\sffamily\scriptsize\textcolor{black!55}{Page \thepage}}
+\pagestyle{empty}
 
 \begin{document}
-\thispagestyle{empty}
-
-% Compact landscape header
-\noindent{\sffamily\bfseries\scriptsize\textcolor{ibmgreen}{SUPERCOGNITION LABS $\cdot$ FIVE-MODALITY NEURALBENCH BENCHMARK}}\hfill{\ttfamily\scriptsize\textcolor{black!55}{NeuralBench v0.5.0 $\cdot$ Seeds [33, 34, 35] $\cdot$ 2$\times$ NVIDIA GB10 $\cdot$ 2026-12-10T16:49:30+00:00}}\\[2pt]
-{\sffamily\bfseries\Large\color{ubmdark} IBM-1 vs. Meta Universal Brain Model \& NeuralBench Performers}\\[3pt]
-\noindent\rule{\textwidth}{1.0pt}
-\vspace{2pt}
-
-{\small\textbf{Overview.} We materialize SuperCognition Labs' single implicit biophysical brain model (\textbf{IBM-1}: 17.06M shared 84-node MNI305 cortical--subcortical dynamical substrate; 22.76M total across all 5 projections, pretrained jointly for 1200 steps / 31.3\,min on 1$\times$ GB10) across all five NeuralBench modalities~[1] and compare it directly head-to-head on identical splits against Meta FAIR's released \texttt{UniversalBrain-Base} (85M encoder, 113,100\,h), single-modality NeuralBench FMs (\texttt{CBraMod}, \texttt{LaBraM}, \texttt{REVE}, \texttt{PopT}, \texttt{GeoNIRS}), and task-specific classical leaders.}
-
-\vspace{2pt}
-\begin{table}[h!]
-\centering
+\vspace*{\fill}
+\begin{center}
 \scriptsize
-\setlength{\tabcolsep}{4.2pt}
-\renewcommand{\arraystretch}{1.22}
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.28}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lrrrrrrrrrrrrrrrr@{}}
 \toprule
-\textbf{Task (Modality)} & \cellcolor{ibmgreenhead}\makecell[c]{\textbf{\textcolor{ibmgreen}{IBM-1}}\\[0.5pt]{\tiny\textcolor{ibmgreen!85}{(Ours)}}} & \makecell[c]{\textbf{UBM-Base}\\[0.5pt]{\tiny\textcolor{black!55}{(Meta)}}} & \makecell[c]{\textbf{CBraMod}\\[0.5pt]{\tiny\textcolor{black!55}{EEG FM}}} & \makecell[c]{\textbf{LaBraM}\\[0.5pt]{\tiny\textcolor{black!55}{EEG FM}}} & \makecell[c]{\textbf{REVE}\\[0.5pt]{\tiny\textcolor{black!55}{MEG FM}}} & \makecell[c]{\textbf{PopT}\\[0.5pt]{\tiny\textcolor{black!55}{iEEG FM}}} & \makecell[c]{\textbf{GeoNIRS}\\[0.5pt]{\tiny\textcolor{black!55}{fNIRS FM}}} & \makecell[c]{\textbf{SimpleConv}\\[0.5pt]{\tiny\textcolor{black!55}{Classic}}} & \makecell[c]{\textbf{EEGNet}\\[0.5pt]{\tiny\textcolor{black!55}{Classic}}} & \makecell[c]{\textbf{EEGConf.}\\[0.5pt]{\tiny\textcolor{black!55}{Classic}}} & \makecell[c]{\textbf{CTNet}\\[0.5pt]{\tiny\textcolor{black!55}{Classic}}} & \makecell[c]{\textbf{FmriMlp}\\[0.5pt]{\tiny\textcolor{black!55}{Classic}}} & \makecell[c]{\textbf{FmriLin.}\\[0.5pt]{\tiny\textcolor{black!55}{Classic}}} & \makecell[c]{\textbf{fNIRS-T}\\[0.5pt]{\tiny\textcolor{black!55}{Classic}}} & \makecell[c]{\textbf{fNIRS-CNN}\\[0.5pt]{\tiny\textcolor{black!55}{Classic}}} & \makecell[c]{\textbf{fNIRSNet}\\[0.5pt]{\tiny\textcolor{black!55}{Classic}}} \\
+\textbf{Task} & \cellcolor{black!15}\textbf{IBM-1} & \textbf{UBM-Base} & \textbf{CBraMod} & \textbf{LaBraM} & \textbf{REVE} & \textbf{PopT} & \textbf{GeoNIRS} & \textbf{SimpleConv} & \textbf{EEGNet} & \textbf{EEGConf.} & \textbf{CTNet} & \textbf{FmriMlp} & \textbf{FmriLin.} & \textbf{fNIRS-T} & \textbf{fNIRS-CNN} & \textbf{fNIRSNet} \\
 \midrule
-\textbf{\textcolor{modeeg}{EEG}} \texttt{\scriptsize dementia\_diagnosis} & \cellcolor{ibmgreenbg}19.8 & 28.0 & 10.3 & 8.1 & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textbf{41.4} & 25.9 & 7.1 & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} \\
-\textbf{\textcolor{modeeg}{EEG}} \texttt{\scriptsize mental\_arithmetic} & \cellcolor{ibmgreenbg}\textbf{47.2} & 36.3 & 35.1 & 31.8 & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & 12.7 & 0.2 & 18.3 & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} \\
-\rowcolor{subrowbg}\textit{\textcolor{modeeg}{EEG Mean}} & \cellcolor{ibmgreenbg}\textbf{33.5} & 32.1 & 22.7 & 19.9 & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & 27.0 & 13.0 & 12.7 & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} \\
+EEG / dementia\_diagnosis & \cellcolor{black!10}19.8 & 28.0 & 10.3 & 8.1 & --- & --- & --- & \textbf{41.4} & 25.9 & 7.1 & --- & --- & --- & --- & --- & --- \\
+EEG / mental\_arithmetic & \cellcolor{black!10}\textbf{47.2} & 36.3 & 35.1 & 31.8 & --- & --- & --- & 12.7 & 0.2 & 18.3 & --- & --- & --- & --- & --- & --- \\
+\textit{EEG Mean} & \cellcolor{black!10}\textbf{33.5} & 32.1 & 22.7 & 19.9 & --- & --- & --- & 27.0 & 13.0 & 12.7 & --- & --- & --- & --- & --- & --- \\
 \midrule
-\textbf{\textcolor{modmeg}{MEG}} \texttt{\scriptsize go\_nogo} & \cellcolor{ibmgreenbg}-0.5 & \textbf{25.4} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & 20.4 & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & 4.2 & 1.8 & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} \\
-\textbf{\textcolor{modmeg}{MEG}} \texttt{\scriptsize p3} & \cellcolor{ibmgreenbg}26.4 & \textbf{48.5} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & 25.7 & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & 26.1 & 14.7 & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} \\
-\rowcolor{subrowbg}\textit{\textcolor{modmeg}{MEG Mean}} & \cellcolor{ibmgreenbg}12.9 & \textbf{37.0} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & 23.0 & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & 15.2 & 8.2 & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} \\
+MEG / go\_nogo & \cellcolor{black!10}-0.5 & \textbf{25.4} & --- & --- & 20.4 & --- & --- & --- & 4.2 & 1.8 & --- & --- & --- & --- & --- & --- \\
+MEG / p3 & \cellcolor{black!10}26.4 & \textbf{48.5} & --- & --- & 25.7 & --- & --- & --- & 26.1 & 14.7 & --- & --- & --- & --- & --- & --- \\
+\textit{MEG Mean} & \cellcolor{black!10}12.9 & \textbf{37.0} & --- & --- & 23.0 & --- & --- & --- & 15.2 & 8.2 & --- & --- & --- & --- & --- & --- \\
 \midrule
-\textbf{\textcolor{modieeg}{iEEG}} \texttt{\scriptsize attention\_direction} & \cellcolor{ibmgreenbg}5.1 & \textbf{23.7} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & 8.5 & \textcolor{black!25}{---} & \textcolor{black!25}{---} & 7.7 & 16.7 & 13.4 & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} \\
+iEEG / attention\_direction & \cellcolor{black!10}5.1 & \textbf{23.7} & --- & --- & --- & 8.5 & --- & --- & 7.7 & 16.7 & 13.4 & --- & --- & --- & --- & --- \\
 \midrule
-\textbf{\textcolor{modfmri}{fMRI}} \texttt{\scriptsize adhd\_diagnosis} & \cellcolor{ibmgreenbg}-6.7 & \textbf{6.7} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & -6.7 & -13.3 & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} \\
-\textbf{\textcolor{modfmri}{fMRI}} \texttt{\scriptsize sex} & \cellcolor{ibmgreenbg}0.0 & \textbf{4.2} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & -16.7 & -4.2 & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} \\
-\textbf{\textcolor{modfmri}{fMRI}} \texttt{\scriptsize task\_rest} & \cellcolor{ibmgreenbg}96.3 & \textbf{97.6} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & 96.0 & 95.7 & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} \\
-\textbf{\textcolor{modfmri}{fMRI}} \texttt{\scriptsize face\_perception} & \cellcolor{ibmgreenbg}84.4 & \textbf{92.8} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & 90.2 & 87.2 & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} \\
-\textbf{\textcolor{modfmri}{fMRI}} \texttt{\scriptsize visual\_category} & \cellcolor{ibmgreenbg}78.5 & \textbf{88.6} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & 80.6 & 80.1 & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} \\
-\rowcolor{subrowbg}\textit{\textcolor{modfmri}{fMRI Mean}} & \cellcolor{ibmgreenbg}41.0 & \textbf{49.4} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & 39.5 & 38.7 & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} \\
+fMRI / adhd\_diagnosis & \cellcolor{black!10}-6.7 & \textbf{6.7} & --- & --- & --- & --- & --- & --- & --- & --- & --- & -6.7 & -13.3 & --- & --- & --- \\
+fMRI / sex & \cellcolor{black!10}0.0 & \textbf{4.2} & --- & --- & --- & --- & --- & --- & --- & --- & --- & -16.7 & -4.2 & --- & --- & --- \\
+fMRI / task\_rest & \cellcolor{black!10}96.3 & \textbf{97.6} & --- & --- & --- & --- & --- & --- & --- & --- & --- & 96.0 & 95.7 & --- & --- & --- \\
+fMRI / face\_perception & \cellcolor{black!10}84.4 & \textbf{92.8} & --- & --- & --- & --- & --- & --- & --- & --- & --- & 90.2 & 87.2 & --- & --- & --- \\
+fMRI / visual\_category & \cellcolor{black!10}78.5 & \textbf{88.6} & --- & --- & --- & --- & --- & --- & --- & --- & --- & 80.6 & 80.1 & --- & --- & --- \\
+\textit{fMRI Mean} & \cellcolor{black!10}41.0 & \textbf{49.4} & --- & --- & --- & --- & --- & --- & --- & --- & --- & 39.5 & 38.7 & --- & --- & --- \\
 \midrule
-\textbf{\textcolor{modfnirs}{fNIRS}} \texttt{\scriptsize audiovisual\_stimulus} & \cellcolor{ibmgreenbg}23.6 & \textbf{26.0} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & 13.6 & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & 25.7 & 10.5 & 4.7 \\
-\textbf{\textcolor{modfnirs}{fNIRS}} \texttt{\scriptsize auditory\_stimulus} & \cellcolor{ibmgreenbg}10.2 & 18.5 & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & -0.0 & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & 12.9 & 5.8 & \textbf{19.8} \\
-\textbf{\textcolor{modfnirs}{fNIRS}} \texttt{\scriptsize stroke\_diagnosis} & \cellcolor{ibmgreenbg}16.1 & 34.3 & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & 28.5 & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textbf{37.3} & 15.0 & -1.0 \\
-\textbf{\textcolor{modfnirs}{fNIRS}} \texttt{\scriptsize motor\_execution} & \cellcolor{ibmgreenbg}2.8 & 20.4 & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & 3.0 & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & 24.8 & 24.6 & \textbf{28.5} \\
-\rowcolor{subrowbg}\textit{\textcolor{modfnirs}{fNIRS Mean}} & \cellcolor{ibmgreenbg}11.9 & 25.7 & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & 12.8 & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textbf{27.2} & 15.9 & 13.2 \\
+fNIRS / audiovisual\_stimulus & \cellcolor{black!10}23.6 & \textbf{26.0} & --- & --- & --- & --- & 13.6 & --- & --- & --- & --- & --- & --- & 25.7 & 10.5 & 4.7 \\
+fNIRS / auditory\_stimulus & \cellcolor{black!10}10.2 & 18.5 & --- & --- & --- & --- & 0.0 & --- & --- & --- & --- & --- & --- & 12.9 & 5.8 & \textbf{19.8} \\
+fNIRS / stroke\_diagnosis & \cellcolor{black!10}16.1 & 34.3 & --- & --- & --- & --- & 28.5 & --- & --- & --- & --- & --- & --- & \textbf{37.3} & 15.0 & -1.0 \\
+fNIRS / motor\_execution & \cellcolor{black!10}2.8 & 20.4 & --- & --- & --- & --- & 3.0 & --- & --- & --- & --- & --- & --- & 24.8 & 24.6 & \textbf{28.5} \\
+\textit{fNIRS Mean} & \cellcolor{black!10}11.9 & 25.7 & --- & --- & --- & --- & 12.8 & --- & --- & --- & --- & --- & --- & \textbf{27.2} & 15.9 & 13.2 \\
 \midrule
-\rowcolor{meanrowbg}\textbf{5-Modality Macro Mean} & \cellcolor{ibmgreenbg}20.9 & \textbf{33.6} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} & \textcolor{black!25}{---} \\
+\textbf{5-Modality Mean} & \cellcolor{black!10}20.9 & \textbf{33.6} & --- & --- & --- & --- & --- & --- & --- & --- & --- & --- & --- & --- & --- & --- \\
 \bottomrule
 \end{tabular}%
 }
-\caption{\textbf{Task-by-Model Head-to-Head NeuralBench Benchmark} across all 14 tasks and 16 models on identical splits and 3 seeds [33, 34, 35]. Values are exact NeuralBench normalized scores ($0 = \text{Dummy}$, $100 = \text{Perfect}$; modality means are equal-weighted across task categories per NeuralBench v0.5.0). All foundation models use standard \texttt{AP-FT}; classical baselines train end-to-end. The \textbf{single highest score in each row is bolded}, and the \textcolor{ibmgreen}{\textbf{IBM-1}} column is highlighted.}
-\label{tab:master}
-\end{table}
-
-\vspace{-2pt}
-\noindent{\scriptsize\textcolor{black!65}{\textbf{Notes:} Published full-suite \texttt{UniversalBrain-Large} (308M, 132 tasks, 113.1k\,h~[1]) reference means: EEG 46.9, MEG 38.5, iEEG 43.5, fMRI 52.9, fNIRS 36.1 (overall 43.6). MEG tasks evaluate a 6-subject held-out subset of \texttt{Nugent2022Nimh} (\texttt{ds005752}); \texttt{fmri/adhd\_diagnosis} evaluates 50 ADHD-200 subjects. Every model in Table~\ref{tab:master} was trained and scored on identical splits and seeds.}}
-
-\clearpage
-
-% Page 2: Two side-by-side vector charts on top; Ablations table + Findings/Refs on bottom
-\noindent\begin{minipage}[t]{0.49\textwidth}
-\centering
-{\sffamily\bfseries\footnotesize\color{ubmdark} Figure 1. Five-Modality NeuralBench Frontier}\\[2pt]
-{\sffamily\tiny
-  \textcolor{ibmgreen}{\rule{5pt}{4pt}}~IBM-1\hspace{5pt}
-  \textcolor{ubmslate}{\rule{5pt}{4pt}}~UBM-Base\hspace{5pt}
-  \textcolor{classicgold}{\rule{5pt}{4pt}}~Best Other\hspace{5pt}
-  \textcolor{ablationred}{\rule{1.5pt}{5pt}}~IBM-1 No-Dyn\hspace{5pt}
-  \textcolor{ubmdark}{$\blacklozenge$}~UBM-Large Ref
-}\\[4pt]
-\begin{tikzpicture}[font=\sffamily\scriptsize]
-  \draw[black!18, line width=0.4pt] (0, 0) -- (0, 5.58);
-  \node[anchor=north, font=\sffamily\tiny, text=black!65] at (0.000, -0.04) {0};
-  \draw[black!14, dashed, line width=0.3pt] (1.680, 0) -- (1.680, 5.56);
-  \node[anchor=north, font=\sffamily\tiny, text=black!65] at (1.680, -0.04) {20};
-  \draw[black!14, dashed, line width=0.3pt] (3.360, 0) -- (3.360, 5.56);
-  \node[anchor=north, font=\sffamily\tiny, text=black!65] at (3.360, -0.04) {40};
-  \draw[black!14, dashed, line width=0.3pt] (5.040, 0) -- (5.040, 5.56);
-  \node[anchor=north, font=\sffamily\tiny, text=black!65] at (5.040, -0.04) {60};
-  \draw[black!14, dashed, line width=0.3pt] (6.720, 0) -- (6.720, 5.56);
-  \node[anchor=north, font=\sffamily\tiny, text=black!65] at (6.720, -0.04) {80};
-  \draw[black!14, dashed, line width=0.3pt] (8.400, 0) -- (8.400, 5.56);
-  \node[anchor=north, font=\sffamily\tiny, text=black!65] at (8.400, -0.04) {100};
-  \node[anchor=east, font=\sffamily\bfseries\scriptsize, text=modeeg] at (-0.15, 5.040) {EEG};
-  \fill[ibmgreen, rounded corners=0.8pt] (0, 5.190) rectangle (2.813, 5.400);
-  \node[anchor=west, font=\sffamily\bfseries\tiny, text=ibmgreen] at (3.153, 5.295) {33.5};
-  \draw[ablationred, line width=1.2pt] (3.023, 5.150) -- (3.023, 5.430);
-  \fill[ubmslate, rounded corners=0.8pt] (0, 4.920) rectangle (2.701, 5.130);
-  \node[anchor=west, font=\sffamily\tiny, text=ubmslate] at (2.781, 5.025) {32.1};
-  \fill[ubmdark, draw=white, line width=0.4pt] (3.940, 5.110) -- (4.025, 5.025) -- (3.940, 4.940) -- (3.855, 5.025) -- cycle;
-  \fill[classicgold, rounded corners=0.8pt] (0, 4.680) rectangle (2.268, 4.860);
-  \node[anchor=west, font=\sffamily\tiny, text=classictext] at (2.348, 4.770) {27.0 (SimpleConv)};
-  \draw[black!10, line width=0.35pt] (-1.2, 4.420) -- (9.50, 4.420);
-  \node[anchor=east, font=\sffamily\bfseries\scriptsize, text=modmeg] at (-0.15, 3.940) {MEG};
-  \fill[ibmgreen, rounded corners=0.8pt] (0, 4.090) rectangle (1.087, 4.300);
-  \node[anchor=west, font=\sffamily\bfseries\tiny, text=ibmgreen] at (1.167, 4.195) {12.9};
-  \draw[ablationred, line width=1.2pt] (1.039, 4.050) -- (1.039, 4.330);
-  \fill[ubmslate, rounded corners=0.8pt] (0, 3.820) rectangle (3.105, 4.030);
-  \node[anchor=west, font=\sffamily\tiny, text=ubmslate] at (3.424, 3.925) {37.0};
-  \fill[ubmdark, draw=white, line width=0.4pt] (3.234, 4.010) -- (3.319, 3.925) -- (3.234, 3.840) -- (3.149, 3.925) -- cycle;
-  \fill[classicgold, rounded corners=0.8pt] (0, 3.580) rectangle (1.935, 3.760);
-  \node[anchor=west, font=\sffamily\tiny, text=classictext] at (2.015, 3.670) {23.0 (REVE)};
-  \draw[black!10, line width=0.35pt] (-1.2, 3.320) -- (9.50, 3.320);
-  \node[anchor=east, font=\sffamily\bfseries\scriptsize, text=modieeg] at (-0.15, 2.840) {iEEG};
-  \fill[ibmgreen, rounded corners=0.8pt] (0, 2.990) rectangle (0.429, 3.200);
-  \node[anchor=west, font=\sffamily\bfseries\tiny, text=ibmgreen] at (0.561, 3.095) {5.1};
-  \draw[ablationred, line width=1.2pt] (0.431, 2.950) -- (0.431, 3.230);
-  \fill[ubmslate, rounded corners=0.8pt] (0, 2.720) rectangle (1.987, 2.930);
-  \node[anchor=west, font=\sffamily\tiny, text=ubmslate] at (2.067, 2.825) {23.7};
-  \fill[ubmdark, draw=white, line width=0.4pt] (3.654, 2.910) -- (3.739, 2.825) -- (3.654, 2.740) -- (3.569, 2.825) -- cycle;
-  \fill[classicgold, rounded corners=0.8pt] (0, 2.480) rectangle (1.400, 2.660);
-  \node[anchor=west, font=\sffamily\tiny, text=classictext] at (1.480, 2.570) {16.7 (EEGConformer)};
-  \draw[black!10, line width=0.35pt] (-1.2, 2.220) -- (9.50, 2.220);
-  \node[anchor=east, font=\sffamily\bfseries\scriptsize, text=modfmri] at (-0.15, 1.740) {fMRI};
-  \fill[ibmgreen, rounded corners=0.8pt] (0, 1.890) rectangle (3.443, 2.100);
-  \node[anchor=west, font=\sffamily\bfseries\tiny, text=ibmgreen] at (3.960, 1.995) {41.0};
-  \draw[ablationred, line width=1.2pt] (3.830, 1.850) -- (3.830, 2.130);
-  \fill[ubmslate, rounded corners=0.8pt] (0, 1.620) rectangle (4.151, 1.830);
-  \node[anchor=west, font=\sffamily\tiny, text=ubmslate] at (4.634, 1.725) {49.4};
-  \fill[ubmdark, draw=white, line width=0.4pt] (4.444, 1.810) -- (4.529, 1.725) -- (4.444, 1.640) -- (4.359, 1.725) -- cycle;
-  \fill[classicgold, rounded corners=0.8pt] (0, 1.380) rectangle (3.315, 1.560);
-  \node[anchor=west, font=\sffamily\tiny, text=classictext] at (3.395, 1.470) {39.5 (FmriMlp)};
-  \draw[black!10, line width=0.35pt] (-1.2, 1.120) -- (9.50, 1.120);
-  \node[anchor=east, font=\sffamily\bfseries\scriptsize, text=modfnirs] at (-0.15, 0.640) {fNIRS};
-  \fill[ibmgreen, rounded corners=0.8pt] (0, 0.790) rectangle (1.003, 1.000);
-  \node[anchor=west, font=\sffamily\bfseries\tiny, text=ibmgreen] at (1.392, 0.895) {11.9};
-  \draw[ablationred, line width=1.2pt] (1.262, 0.750) -- (1.262, 1.030);
-  \fill[ubmslate, rounded corners=0.8pt] (0, 0.520) rectangle (2.155, 0.730);
-  \node[anchor=west, font=\sffamily\tiny, text=ubmslate] at (2.235, 0.625) {25.7};
-  \fill[ubmdark, draw=white, line width=0.4pt] (3.032, 0.710) -- (3.117, 0.625) -- (3.032, 0.540) -- (2.947, 0.625) -- cycle;
-  \fill[classicgold, rounded corners=0.8pt] (0, 0.280) rectangle (2.281, 0.460);
-  \node[anchor=west, font=\sffamily\tiny, text=classictext] at (2.361, 0.370) {27.2 (fNIRS-T)};
-  \node[anchor=north, font=\sffamily\tiny, text=black!75] at (4.200, -0.32) {NeuralBench Normalized Score (0 = Dummy $\cdot$ 100 = Perfect)};
-\end{tikzpicture}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.49\textwidth}
-\centering
-{\sffamily\bfseries\footnotesize\color{ubmdark} Figure 2. Joint 5-Modality Pretraining Loss (1,200 Steps, 31.3\,min)}\\[8pt]
-\begin{tikzpicture}[font=\sffamily\tiny]
-  \draw[black!25, line width=0.5pt] (0, 0) rectangle (8.40, 4.90);
-  \node[anchor=east, text=black!65] at (-0.08, 0.000) {0.06};
-  \draw[black!10, line width=0.3pt] (0, 1.225) -- (8.40, 1.225);
-  \node[anchor=east, text=black!65] at (-0.08, 1.225) {0.60};
-  \draw[black!10, line width=0.3pt] (0, 2.450) -- (8.40, 2.450);
-  \node[anchor=east, text=black!65] at (-0.08, 2.450) {1.13};
-  \draw[black!10, line width=0.3pt] (0, 3.675) -- (8.40, 3.675);
-  \node[anchor=east, text=black!65] at (-0.08, 3.675) {1.67};
-  \node[anchor=east, text=black!65] at (-0.08, 4.900) {2.21};
-  \node[anchor=north, text=black!65] at (0.000, -0.05) {0};
-  \draw[black!10, dashed, line width=0.3pt] (2.100, 0) -- (2.100, 4.90);
-  \node[anchor=north, text=black!65] at (2.100, -0.05) {300};
-  \draw[black!10, dashed, line width=0.3pt] (4.200, 0) -- (4.200, 4.90);
-  \node[anchor=north, text=black!65] at (4.200, -0.05) {600};
-  \draw[black!10, dashed, line width=0.3pt] (6.300, 0) -- (6.300, 4.90);
-  \node[anchor=north, text=black!65] at (6.300, -0.05) {900};
-  \node[anchor=north, text=black!65] at (8.400, -0.05) {1200};
-  \draw[modeeg, line width=1.1pt, line join=round] (0.007,4.615) -- (0.350,1.373) -- (0.700,0.641) -- (1.050,0.500) -- (1.400,0.454) -- (1.750,0.423) -- (2.100,0.411) -- (2.450,0.408) -- (2.800,0.394) -- (3.150,0.392) -- (3.500,0.386) -- (3.850,0.374) -- (4.200,0.378) -- (4.550,0.369) -- (4.900,0.364) -- (5.250,0.361) -- (5.600,0.358) -- (5.950,0.354) -- (6.300,0.354) -- (6.650,0.348) -- (7.000,0.351) -- (7.350,0.349) -- (7.700,0.351) -- (8.050,0.346) -- (8.400,0.349);
-  \draw[modfmri, line width=1.1pt, line join=round] (0.007,1.824) -- (0.350,0.895) -- (0.700,0.605) -- (1.050,0.570) -- (1.400,0.512) -- (1.750,0.506) -- (2.100,0.486) -- (2.450,0.472) -- (2.800,0.468) -- (3.150,0.445) -- (3.500,0.442) -- (3.850,0.440) -- (4.200,0.431) -- (4.550,0.417) -- (4.900,0.419) -- (5.250,0.404) -- (5.600,0.404) -- (5.950,0.400) -- (6.300,0.400) -- (6.650,0.401) -- (7.000,0.384) -- (7.350,0.389) -- (7.700,0.376) -- (8.050,0.384) -- (8.400,0.370);
-  \draw[modfnirs, line width=1.1pt, line join=round] (0.007,3.069) -- (0.350,1.324) -- (0.700,0.814) -- (1.050,0.657) -- (1.400,0.624) -- (1.750,0.608) -- (2.100,0.594) -- (2.450,0.602) -- (2.800,0.596) -- (3.150,0.598) -- (3.500,0.582) -- (3.850,0.589) -- (4.200,0.573) -- (4.550,0.581) -- (4.900,0.578) -- (5.250,0.579) -- (5.600,0.569) -- (5.950,0.564) -- (6.300,0.563) -- (6.650,0.559) -- (7.000,0.558) -- (7.350,0.555) -- (7.700,0.554) -- (8.050,0.556) -- (8.400,0.549);
-  \draw[modieeg, line width=1.1pt, line join=round] (0.007,0.438) -- (0.350,0.166) -- (0.700,0.075) -- (1.050,0.041) -- (1.400,0.035) -- (1.750,0.032) -- (2.100,0.033) -- (2.450,0.032) -- (2.800,0.030) -- (3.150,0.031) -- (3.500,0.030) -- (3.850,0.029) -- (4.200,0.028) -- (4.550,0.030) -- (4.900,0.027) -- (5.250,0.027) -- (5.600,0.027) -- (5.950,0.028) -- (6.300,0.024) -- (6.650,0.026) -- (7.000,0.025) -- (7.350,0.026) -- (7.700,0.024) -- (8.050,0.025) -- (8.400,0.023);
-  \draw[modmeg, line width=1.1pt, line join=round] (0.007,4.009) -- (0.350,1.322) -- (0.700,0.628) -- (1.050,0.540) -- (1.400,0.414) -- (1.750,0.363) -- (2.100,0.328) -- (2.450,0.317) -- (2.800,0.301) -- (3.150,0.288) -- (3.500,0.301) -- (3.850,0.269) -- (4.200,0.267) -- (4.550,0.268) -- (4.900,0.259) -- (5.250,0.249) -- (5.600,0.251) -- (5.950,0.241) -- (6.300,0.241) -- (6.650,0.239) -- (7.000,0.235) -- (7.350,0.235) -- (7.700,0.234) -- (8.050,0.232) -- (8.400,0.235);
-  \draw[modeeg, line width=1.5pt] (1.44, 4.62) -- (1.72, 4.62);
-  \node[anchor=west, font=\sffamily\bfseries\tiny, text=black!80] at (1.77, 4.62) {EEG};
-  \draw[modfmri, line width=1.5pt] (2.82, 4.62) -- (3.10, 4.62);
-  \node[anchor=west, font=\sffamily\bfseries\tiny, text=black!80] at (3.15, 4.62) {FMRI};
-  \draw[modfnirs, line width=1.5pt] (4.20, 4.62) -- (4.48, 4.62);
-  \node[anchor=west, font=\sffamily\bfseries\tiny, text=black!80] at (4.53, 4.62) {FNIRS};
-  \draw[modieeg, line width=1.5pt] (5.58, 4.62) -- (5.86, 4.62);
-  \node[anchor=west, font=\sffamily\bfseries\tiny, text=black!80] at (5.91, 4.62) {IEEG};
-  \draw[modmeg, line width=1.5pt] (6.96, 4.62) -- (7.24, 4.62);
-  \node[anchor=west, font=\sffamily\bfseries\tiny, text=black!80] at (7.29, 4.62) {MEG};
-  \node[anchor=north, text=black!75] at (4.20, -0.32) {Joint 5-Modality Pretraining Step (Smooth-$L_1$ Reconstruction Loss)};
-  \node[rotate=90, anchor=south, text=black!75] at (-0.65, 2.45) {Loss};
-\end{tikzpicture}
-\end{minipage}
-
-\vspace{6pt}
-\noindent\rule{\textwidth}{0.5pt}
-\vspace{4pt}
-
-\noindent\begin{minipage}[t]{0.48\textwidth}
-\section{Frozen-Probe \& Biophysical Ablations}
-\begin{center}
-\scriptsize
-\setlength{\tabcolsep}{5pt}
-\renewcommand{\arraystretch}{1.18}
-\begin{tabular}{@{}lrrrrrr@{}}
-\toprule
-\textbf{Modality} & \cellcolor{ibmgreenhead}\makecell[c]{\textbf{\textcolor{ibmgreen}{IBM-1}}\\{\tiny\textcolor{ibmgreen!85}{AP-FT}}} & \makecell[c]{\textbf{IBM-1}\\{\tiny\textcolor{black!55}{Frozen}}} & \makecell[c]{\textbf{IBM-1}\\{\tiny\textcolor{black!55}{No-Dyn}}} & \makecell[c]{\textbf{IBM-1}\\{\tiny\textcolor{black!55}{Scratch}}} & \makecell[c]{\textbf{UBM-Base}\\{\tiny\textcolor{black!55}{AP-FT}}} & \makecell[c]{\textbf{UBM-Base}\\{\tiny\textcolor{black!55}{Frozen}}} \\
-\midrule
-\textbf{\textcolor{modeeg}{EEG}} {\tiny (2)} & \cellcolor{ibmgreenbg}33.5 & 34.1 & 36.0 & 36.0 & 32.1 & \textbf{39.8} \\
-\textbf{\textcolor{modmeg}{MEG}} {\tiny (2)} & \cellcolor{ibmgreenbg}12.9 & 6.3 & 12.4 & 7.5 & \textbf{37.0} & 16.3 \\
-\textbf{\textcolor{modieeg}{iEEG}} {\tiny (1)} & \cellcolor{ibmgreenbg}5.1 & 12.8 & 5.1 & 5.8 & \textbf{23.7} & 14.9 \\
-\textbf{\textcolor{modfmri}{fMRI}} {\tiny (5)} & \cellcolor{ibmgreenbg}41.0 & 44.6 & 45.6 & 43.6 & \textbf{49.4} & 41.2 \\
-\textbf{\textcolor{modfnirs}{fNIRS}} {\tiny (4)} & \cellcolor{ibmgreenbg}11.9 & 5.5 & 15.0 & 3.3 & \textbf{25.7} & 21.2 \\
-\midrule
-\rowcolor{meanrowbg}\textbf{Macro Mean} & \cellcolor{ibmgreenbg}20.9 & 20.7 & 22.8 & 19.2 & \textbf{33.6} & 26.7 \\
-\bottomrule
-\end{tabular}\\[3pt]
-{\scriptsize\textcolor{black!70}{Table 2: Frozen-probe \& biophysical ablations (highest per row \textbf{bolded}).}}
 \end{center}
-\vspace{-6pt}
-{\scriptsize\textcolor{black!65}{\textbf{Timescale split:} Continuous-time cortical E/I dynamics helped fast electrophysiology (\texttt{eeg/mental\_arithmetic} 47.2 vs.\ 46.4; \texttt{MEG} 12.9 vs.\ 12.4) while bypassing dynamics helped slow 1--5\,Hz hemodynamics (\texttt{fMRI} 45.6 vs.\ 41.0; \texttt{fNIRS} 15.0 vs.\ 11.9), consistent with HRF low-pass filtering.}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.49\textwidth}
-\section{Key Findings \& References}
-\begin{itemize}[leftmargin=1.2em, itemsep=2pt, topsep=2pt, parsep=0pt]
-  \scriptsize
-  \item \textbf{Head-to-head wins:} On \textbf{EEG}, \texttt{IBM-1} (33.5) beats \texttt{UBM-Base} (32.1), \texttt{SimpleConv} (27.0), \texttt{CBraMod} (22.7), and \texttt{LaBraM} (19.9), placing \#1 overall on \texttt{mental\_arithmetic} (47.2). On \textbf{fMRI}, \texttt{IBM-1} (41.0; 44.6 Frozen; 45.6 No-Dyn) beats \texttt{FmriMlp} (39.5) and \texttt{FmriLinear} (38.7), with \texttt{IBM-1 Frozen} beating \texttt{UBM-Base Frozen} (41.2). On \textbf{iEEG}, \texttt{IBM-1 Frozen} (12.8) beats \texttt{PopT} (8.5) and \texttt{EEGNet} (7.7). On \textbf{fNIRS}, \texttt{IBM-1 No-Dyn} (15.0) beats \texttt{fNIRSNet} (13.2) and \texttt{GeoNIRS} (12.8).
-  \item \textbf{Pretraining scale vs.\ mechanistic scope:} Meta's \texttt{UBM-Base} leads macro mean (33.6 vs.\ 20.9 / 22.8), reflecting 113,100\,h of pretraining vs.\ our 31.3\,min 1,200-step run. Beyond observational decoding, IBM-1's shared 84-node substrate couples natively to 45 declarative materializations covering causal interventions (TMS, tES, tFUS, DBS, pharmacology, lesions), sleep rhythms, and a 498-port body model.
-\end{itemize}
-\vspace{4pt}
-{\scriptsize\textbf{References.}
-[1] H.\ Banville et al., ``Universal Brain Model,'' Meta FAIR, Dec.\ 2026 (\url{github.com/facebookresearch/universal-brain}).
-[2] SuperCognition Labs, ``IBM-1: An Implicit Brain Model,'' 2026 (\url{github.com/Super-Cognition-Labs/IBM-1}).
-[3] Wang et al.\ (CBraMod, ICLR 2025); Jiang et al.\ (LaBraM, ICLR 2024); El Ouahidi et al.\ (REVE, 2025); Chau et al.\ (PopT, ICLR 2025); Lawhern et al.\ (EEGNet, 2018).}
-\end{minipage}
-
+\vspace*{\fill}
 \end{document}
