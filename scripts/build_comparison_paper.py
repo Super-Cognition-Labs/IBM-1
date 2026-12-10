@@ -159,7 +159,10 @@ def build_latex(summary: dict[str, Any]) -> str:
 \begin{{center}}
 \scriptsize
 \setlength{{\tabcolsep}}{{4.5pt}}
-\renewcommand{{\arraystretch}}{{1.28}}
+\setlength{{\aboverulesep}}{{0pt}}
+\setlength{{\belowrulesep}}{{0pt}}
+\setlength{{\extrarowheight}}{{2pt}}
+\renewcommand{{\arraystretch}}{{1.25}}
 \resizebox{{\textwidth}}{{!}}{{%
 \begin{{tabular}}{{{col_spec}}}
 \toprule
