@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T16:49:30+00:00",
+  "generated_at": "2026-12-10T20:48:33+00:00",
   "protocol": {
     "benchmark": "NeuralBench v0.5.0 (Banville et al., 2026)",
     "scoring": "(score - dummy) / (perfect - dummy) * 100 (unclipped, exact NeuralBench category_summary formula), equal-weighted across task categories",
@@ -363,14 +363,14 @@
   },
   "overall": {
     "n_modalities": 5,
-    "n_tasks_total": 14,
-    "ibm1_apft_mean": 20.89,
-    "ibm1_frozen_mean": 20.67,
-    "ibm1_nodyn_mean": 22.82,
-    "ibm1_scratch_mean": 19.25,
-    "ubm_base_apft_mean": 33.57,
-    "ubm_base_frozen_mean": 26.68,
-    "classic_mean": 25.09,
+    "n_tasks_total": 16,
+    "ibm1_apft_mean": 18.84,
+    "ibm1_frozen_mean": 18.78,
+    "ibm1_nodyn_mean": 20.67,
+    "ibm1_scratch_mean": 16.94,
+    "ubm_base_apft_mean": 32.63,
+    "ubm_base_frozen_mean": 24.86,
+    "classic_mean": 24.15,
     "meta_large_published_mean": 43.58
   },
   "modalities": {
@@ -385,7 +385,7 @@
       "operator": "Skull-smoothed volume-conduction inverse + 5-band FFT + E/I substrate",
       "color": "#4f86c6",
       "elapsed_s": 45104.9,
-      "n_tasks_evaluated": 2,
+      "n_tasks_evaluated": 4,
       "meta_published_frontier": {
         "suite": "NeuralBench-EEG v2.0",
         "n_tasks_full": 35,
@@ -467,134 +467,167 @@
         {
           "model": "UniversalBrain-Base",
           "mode": "Frozen-AP",
-          "neuralbench_score": 39.75,
-          "by_category": {
+          "neuralbench_score": 30.66,
+          "n_tasks": 4,
+          "n_categories": 4,
+          "category_scores": {
+            "Clinical": 35.16,
             "Executive function": 44.34,
-            "Clinical": 35.16
-          },
-          "n_tasks": 2
-        },
-        {
-          "model": "IBM-1 (Scratch)",
-          "mode": "AP-FT",
-          "neuralbench_score": 36.02,
-          "by_category": {
-            "Executive function": 41.32,
-            "Clinical": 30.71
-          },
-          "n_tasks": 2
-        },
-        {
-          "model": "IBM-1 (No-Dynamics)",
-          "mode": "AP-FT",
-          "neuralbench_score": 35.99,
-          "by_category": {
-            "Executive function": 46.35,
-            "Clinical": 25.63
-          },
-          "n_tasks": 2
-        },
-        {
-          "model": "IBM-1 (Shared)",
-          "mode": "Frozen-AP",
-          "neuralbench_score": 34.11,
-          "by_category": {
-            "Executive function": 46.32,
-            "Clinical": 21.9
-          },
-          "n_tasks": 2
-        },
-        {
-          "model": "IBM-1 (Shared)",
-          "mode": "AP-FT",
-          "neuralbench_score": 33.49,
-          "by_category": {
-            "Executive function": 47.22,
-            "Clinical": 19.76
-          },
-          "n_tasks": 2
+            "States": 5.4,
+            "Vision": 37.76
+          }
         },
         {
           "model": "UniversalBrain-Base",
           "mode": "AP-FT",
-          "neuralbench_score": 32.15,
-          "by_category": {
+          "neuralbench_score": 27.43,
+          "n_tasks": 4,
+          "n_categories": 4,
+          "category_scores": {
+            "Clinical": 28.02,
             "Executive function": 36.27,
-            "Clinical": 28.02
-          },
-          "n_tasks": 2
+            "States": 11.02,
+            "Vision": 34.41
+          }
+        },
+        {
+          "model": "IBM-1 (No-Dynamics)",
+          "mode": "AP-FT",
+          "neuralbench_score": 25.21,
+          "n_tasks": 3,
+          "n_categories": 3,
+          "category_scores": {
+            "Clinical": 25.63,
+            "Executive function": 46.35,
+            "States": 3.64
+          }
+        },
+        {
+          "model": "IBM-1 (Shared)",
+          "mode": "Frozen-AP",
+          "neuralbench_score": 24.7,
+          "n_tasks": 3,
+          "n_categories": 3,
+          "category_scores": {
+            "Clinical": 21.9,
+            "Executive function": 46.32,
+            "States": 5.88
+          }
+        },
+        {
+          "model": "IBM-1 (Scratch)",
+          "mode": "AP-FT",
+          "neuralbench_score": 24.45,
+          "n_tasks": 3,
+          "n_categories": 3,
+          "category_scores": {
+            "Clinical": 30.71,
+            "Executive function": 41.32,
+            "States": 1.31
+          }
+        },
+        {
+          "model": "IBM-1 (Shared)",
+          "mode": "AP-FT",
+          "neuralbench_score": 23.21,
+          "n_tasks": 4,
+          "n_categories": 4,
+          "category_scores": {
+            "Clinical": 19.76,
+            "Executive function": 47.22,
+            "States": 2.83,
+            "Vision": 23.02
+          }
         },
         {
           "model": "SimpleConv",
           "mode": "task_specific",
-          "neuralbench_score": 27.0,
-          "by_category": {
+          "neuralbench_score": 22.29,
+          "n_tasks": 4,
+          "n_categories": 4,
+          "category_scores": {
+            "Clinical": 41.35,
             "Executive function": 12.65,
-            "Clinical": 41.35
-          },
-          "n_tasks": 2
+            "States": 3.88,
+            "Vision": 31.28
+          }
         },
         {
           "model": "CBraMod",
           "mode": "AP-FT",
-          "neuralbench_score": 22.73,
-          "by_category": {
+          "neuralbench_score": 19.53,
+          "n_tasks": 4,
+          "n_categories": 4,
+          "category_scores": {
+            "Clinical": 10.32,
             "Executive function": 35.15,
-            "Clinical": 10.32
-          },
-          "n_tasks": 2
+            "States": 0.69,
+            "Vision": 31.96
+          }
         },
         {
           "model": "LaBraM",
           "mode": "AP-FT",
-          "neuralbench_score": 19.93,
-          "by_category": {
+          "neuralbench_score": 19.21,
+          "n_tasks": 4,
+          "n_categories": 4,
+          "category_scores": {
+            "Clinical": 8.1,
             "Executive function": 31.77,
-            "Clinical": 8.1
-          },
-          "n_tasks": 2
+            "States": 1.38,
+            "Vision": 35.61
+          }
         },
         {
           "model": "EEGNet",
           "mode": "task_specific",
-          "neuralbench_score": 13.03,
-          "by_category": {
+          "neuralbench_score": 16.48,
+          "n_tasks": 4,
+          "n_categories": 4,
+          "category_scores": {
+            "Clinical": 25.87,
             "Executive function": 0.19,
-            "Clinical": 25.87
-          },
-          "n_tasks": 2
+            "States": 9.0,
+            "Vision": 30.85
+          }
         },
         {
           "model": "EEGConformer",
           "mode": "task_specific",
-          "neuralbench_score": 12.67,
-          "by_category": {
+          "neuralbench_score": 10.11,
+          "n_tasks": 4,
+          "n_categories": 4,
+          "category_scores": {
+            "Clinical": 7.06,
             "Executive function": 18.28,
-            "Clinical": 7.06
-          },
-          "n_tasks": 2
+            "States": 8.38,
+            "Vision": 6.7
+          }
         },
         {
           "model": "Dummy",
           "mode": "baseline",
           "neuralbench_score": 0.0,
-          "by_category": {
+          "n_tasks": 4,
+          "n_categories": 4,
+          "category_scores": {
+            "Clinical": 0.0,
             "Executive function": 0.0,
-            "Clinical": 0.0
-          },
-          "n_tasks": 2
+            "States": 0.0,
+            "Vision": 0.0
+          }
         }
       ],
       "headline": {
-        "ibm1_apft": 33.49,
-        "ibm1_frozen": 34.11,
-        "ibm1_nodyn": 35.99,
-        "ibm1_scratch": 36.02,
-        "ubm_base_apft": 32.15,
-        "ubm_base_frozen": 39.75,
-        "classic": 27.0,
+        "ibm1_apft": 23.21,
+        "ibm1_frozen": 24.7,
+        "ibm1_nodyn": 25.21,
+        "ibm1_scratch": 24.45,
+        "ubm_base_apft": 27.43,
+        "ubm_base_frozen": 30.66,
+        "classic": 22.29,
         "classic_name": "SimpleConv",
-        "rival_fm": 22.73,
+        "rival_fm": 19.53,
         "rival_fm_name": "CBraMod"
       },
       "tasks": [
@@ -604,23 +637,17 @@
           "metric": "test/full/bal_acc",
           "perfect": 100.0,
           "models": {
+            "CBraMod|AP-FT": {
+              "mean": 40.2116,
+              "sem": 1.8519,
+              "norm_score": 10.32,
+              "n_seeds": 3
+            },
             "Dummy|baseline": {
               "mean": 33.3333,
               "sem": 0.0,
               "norm_score": 0.0,
               "n_seeds": 1
-            },
-            "EEGNet|task_specific": {
-              "mean": 50.582,
-              "sem": 0.5963,
-              "norm_score": 25.87,
-              "n_seeds": 3
-            },
-            "SimpleConv|task_specific": {
-              "mean": 60.8995,
-              "sem": 0.3704,
-              "norm_score": 41.35,
-              "n_seeds": 3
             },
             "EEGConformer|task_specific": {
               "mean": 38.0423,
@@ -628,28 +655,22 @@
               "norm_score": 7.06,
               "n_seeds": 3
             },
-            "CBraMod|AP-FT": {
-              "mean": 40.2116,
-              "sem": 1.8519,
-              "norm_score": 10.32,
+            "EEGNet|task_specific": {
+              "mean": 50.582,
+              "sem": 0.5963,
+              "norm_score": 25.87,
               "n_seeds": 3
             },
-            "LaBraM|AP-FT": {
-              "mean": 38.7302,
-              "sem": 2.2222,
-              "norm_score": 8.1,
+            "IBM-1 (No-Dynamics)|AP-FT": {
+              "mean": 50.4233,
+              "sem": 2.264,
+              "norm_score": 25.63,
               "n_seeds": 3
             },
-            "UniversalBrain-Base|AP-FT": {
-              "mean": 52.0106,
-              "sem": 2.0417,
-              "norm_score": 28.02,
-              "n_seeds": 3
-            },
-            "UniversalBrain-Base|Frozen-AP": {
-              "mean": 56.7725,
-              "sem": 3.1777,
-              "norm_score": 35.16,
+            "IBM-1 (Scratch)|AP-FT": {
+              "mean": 53.8095,
+              "sem": 2.269,
+              "norm_score": 30.71,
               "n_seeds": 3
             },
             "IBM-1 (Shared)|AP-FT": {
@@ -664,16 +685,28 @@
               "norm_score": 21.9,
               "n_seeds": 3
             },
-            "IBM-1 (No-Dynamics)|AP-FT": {
-              "mean": 50.4233,
-              "sem": 2.264,
-              "norm_score": 25.63,
+            "LaBraM|AP-FT": {
+              "mean": 38.7302,
+              "sem": 2.2222,
+              "norm_score": 8.1,
               "n_seeds": 3
             },
-            "IBM-1 (Scratch)|AP-FT": {
-              "mean": 53.8095,
-              "sem": 2.269,
-              "norm_score": 30.71,
+            "SimpleConv|task_specific": {
+              "mean": 60.8995,
+              "sem": 0.3704,
+              "norm_score": 41.35,
+              "n_seeds": 3
+            },
+            "UniversalBrain-Base|AP-FT": {
+              "mean": 52.0106,
+              "sem": 2.0417,
+              "norm_score": 28.02,
+              "n_seeds": 3
+            },
+            "UniversalBrain-Base|Frozen-AP": {
+              "mean": 56.7725,
+              "sem": 3.1777,
+              "norm_score": 35.16,
               "n_seeds": 3
             }
           }
@@ -684,23 +717,17 @@
           "metric": "test/bal_acc",
           "perfect": 100.0,
           "models": {
+            "CBraMod|AP-FT": {
+              "mean": 67.5736,
+              "sem": 3.175,
+              "norm_score": 35.15,
+              "n_seeds": 3
+            },
             "Dummy|baseline": {
               "mean": 50.0,
               "sem": 0.0,
               "norm_score": 0.0,
               "n_seeds": 1
-            },
-            "EEGNet|task_specific": {
-              "mean": 50.0959,
-              "sem": 2.9383,
-              "norm_score": 0.19,
-              "n_seeds": 3
-            },
-            "SimpleConv|task_specific": {
-              "mean": 56.3251,
-              "sem": 2.3909,
-              "norm_score": 12.65,
-              "n_seeds": 3
             },
             "EEGConformer|task_specific": {
               "mean": 59.1418,
@@ -708,28 +735,22 @@
               "norm_score": 18.28,
               "n_seeds": 3
             },
-            "CBraMod|AP-FT": {
-              "mean": 67.5736,
-              "sem": 3.175,
-              "norm_score": 35.15,
+            "EEGNet|task_specific": {
+              "mean": 50.0959,
+              "sem": 2.9383,
+              "norm_score": 0.19,
               "n_seeds": 3
             },
-            "LaBraM|AP-FT": {
-              "mean": 65.8841,
-              "sem": 5.8088,
-              "norm_score": 31.77,
+            "IBM-1 (No-Dynamics)|AP-FT": {
+              "mean": 73.1758,
+              "sem": 0.3653,
+              "norm_score": 46.35,
               "n_seeds": 3
             },
-            "UniversalBrain-Base|AP-FT": {
-              "mean": 68.1359,
-              "sem": 5.5987,
-              "norm_score": 36.27,
-              "n_seeds": 3
-            },
-            "UniversalBrain-Base|Frozen-AP": {
-              "mean": 72.1678,
-              "sem": 0.6056,
-              "norm_score": 44.34,
+            "IBM-1 (Scratch)|AP-FT": {
+              "mean": 70.6597,
+              "sem": 0.5406,
+              "norm_score": 41.32,
               "n_seeds": 3
             },
             "IBM-1 (Shared)|AP-FT": {
@@ -744,16 +765,170 @@
               "norm_score": 46.32,
               "n_seeds": 3
             },
+            "LaBraM|AP-FT": {
+              "mean": 65.8841,
+              "sem": 5.8088,
+              "norm_score": 31.77,
+              "n_seeds": 3
+            },
+            "SimpleConv|task_specific": {
+              "mean": 56.3251,
+              "sem": 2.3909,
+              "norm_score": 12.65,
+              "n_seeds": 3
+            },
+            "UniversalBrain-Base|AP-FT": {
+              "mean": 68.1359,
+              "sem": 5.5987,
+              "norm_score": 36.27,
+              "n_seeds": 3
+            },
+            "UniversalBrain-Base|Frozen-AP": {
+              "mean": 72.1678,
+              "sem": 0.6056,
+              "norm_score": 44.34,
+              "n_seeds": 3
+            }
+          }
+        },
+        {
+          "task": "mental_imagery",
+          "category": "States",
+          "metric": "test/bal_acc",
+          "perfect": 100.0,
+          "models": {
+            "CBraMod|AP-FT": {
+              "mean": 20.5524,
+              "sem": 0.1693,
+              "norm_score": 0.69,
+              "n_seeds": 3
+            },
+            "Dummy|baseline": {
+              "mean": 20.0,
+              "sem": 0.0,
+              "norm_score": 0.0,
+              "n_seeds": 1
+            },
+            "EEGConformer|task_specific": {
+              "mean": 26.7048,
+              "sem": 0.858,
+              "norm_score": 8.38,
+              "n_seeds": 3
+            },
+            "EEGNet|task_specific": {
+              "mean": 27.2,
+              "sem": 0.1979,
+              "norm_score": 9.0,
+              "n_seeds": 3
+            },
             "IBM-1 (No-Dynamics)|AP-FT": {
-              "mean": 73.1758,
-              "sem": 0.3653,
-              "norm_score": 46.35,
+              "mean": 22.9143,
+              "sem": 0.6181,
+              "norm_score": 3.64,
               "n_seeds": 3
             },
             "IBM-1 (Scratch)|AP-FT": {
-              "mean": 70.6597,
-              "sem": 0.5406,
-              "norm_score": 41.32,
+              "mean": 21.0476,
+              "sem": 0.3204,
+              "norm_score": 1.31,
+              "n_seeds": 3
+            },
+            "IBM-1 (Shared)|AP-FT": {
+              "mean": 22.2667,
+              "sem": 0.3048,
+              "norm_score": 2.83,
+              "n_seeds": 3
+            },
+            "IBM-1 (Shared)|Frozen-AP": {
+              "mean": 24.7048,
+              "sem": 0.3321,
+              "norm_score": 5.88,
+              "n_seeds": 3
+            },
+            "LaBraM|AP-FT": {
+              "mean": 21.1048,
+              "sem": 0.7837,
+              "norm_score": 1.38,
+              "n_seeds": 3
+            },
+            "SimpleConv|task_specific": {
+              "mean": 23.1048,
+              "sem": 0.5241,
+              "norm_score": 3.88,
+              "n_seeds": 3
+            },
+            "UniversalBrain-Base|AP-FT": {
+              "mean": 28.819,
+              "sem": 0.5905,
+              "norm_score": 11.02,
+              "n_seeds": 3
+            },
+            "UniversalBrain-Base|Frozen-AP": {
+              "mean": 24.3238,
+              "sem": 1.1257,
+              "norm_score": 5.4,
+              "n_seeds": 3
+            }
+          }
+        },
+        {
+          "task": "n170",
+          "category": "Vision",
+          "metric": "test/bal_acc",
+          "perfect": 100.0,
+          "models": {
+            "CBraMod|AP-FT": {
+              "mean": 65.9809,
+              "sem": 0.0828,
+              "norm_score": 31.96,
+              "n_seeds": 3
+            },
+            "Dummy|baseline": {
+              "mean": 50.0,
+              "sem": 0.0,
+              "norm_score": 0.0,
+              "n_seeds": 1
+            },
+            "EEGConformer|task_specific": {
+              "mean": 53.3507,
+              "sem": 0.023,
+              "norm_score": 6.7,
+              "n_seeds": 3
+            },
+            "EEGNet|task_specific": {
+              "mean": 65.4253,
+              "sem": 1.0087,
+              "norm_score": 30.85,
+              "n_seeds": 3
+            },
+            "IBM-1 (Shared)|AP-FT": {
+              "mean": 61.5104,
+              "sem": 0.5029,
+              "norm_score": 23.02,
+              "n_seeds": 3
+            },
+            "LaBraM|AP-FT": {
+              "mean": 67.8038,
+              "sem": 0.146,
+              "norm_score": 35.61,
+              "n_seeds": 3
+            },
+            "SimpleConv|task_specific": {
+              "mean": 65.6424,
+              "sem": 0.9987,
+              "norm_score": 31.28,
+              "n_seeds": 3
+            },
+            "UniversalBrain-Base|AP-FT": {
+              "mean": 67.2049,
+              "sem": 0.6315,
+              "norm_score": 34.41,
+              "n_seeds": 3
+            },
+            "UniversalBrain-Base|Frozen-AP": {
+              "mean": 68.8802,
+              "sem": 1.0049,
+              "norm_score": 37.76,
               "n_seeds": 3
             }
           }
