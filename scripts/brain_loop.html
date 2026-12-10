@@ -50,7 +50,7 @@
     left: 50%;
     top: 44%;
     transform: translate(-50%, -50%);
-    width: min(1160px, 64vw);
+    width: min(1480px, 78vw);
     display: grid;
     place-items: center;
     pointer-events: none;
@@ -90,6 +90,12 @@
   .hero-morph-layer.is-model {
     font-weight: 400;
     font-size: clamp(64px, 6.4vw, 122px);
+    letter-spacing: -0.025em;
+    color: var(--accent-ink);
+  }
+  .hero-morph-layer.is-model-long {
+    font-weight: 400;
+    font-size: clamp(48px, 4.6vw, 88px);
     letter-spacing: -0.025em;
     color: var(--accent-ink);
   }
@@ -458,15 +464,43 @@
   const inCol = document.getElementById('inputs');
   const outCol = document.getElementById('outputs');
 
-  // Human-readable center title matching site/site.js acronym & joiner rules:
-  // e.g. meg_to_text -> "MEG-to-Text", eeg_to_image -> "EEG-to-Image",
-  //      speech_envelope -> "Speech Envelope", sleep_dynamics -> "Sleep Dynamics".
+  // Human-readable center title focusing on X-to-Y mappings and `*-brain-state-dynamics`:
+  const LABEL_OVERRIDES = {
+    eeg_to_image: 'EEG-to-Image',
+    meg_to_text: 'MEG-to-Text',
+    speech_envelope: 'Brain-to-Speech',
+    tms_eeg_tep: 'TMS-to-EEG',
+    tms_response: 'TMS-to-Cortex',
+    motor_mapping: 'TMS-to-Motor',
+    invasive_bci: 'Spikes-to-Motor',
+    handwriting_bci: 'Spikes-to-Handwriting',
+    inner_speech: 'Neural-to-Speech',
+    eeg_source: 'EEG-to-Cortex',
+    meg_source: 'MEG-to-Cortex',
+    eeg_forward: 'Cortex-to-EEG',
+    meg_forward: 'Cortex-to-MEG',
+    bold_forward: 'Cortex-to-fMRI',
+    fnirs_forward: 'Cortex-to-fNIRS',
+    sleep_dynamics: 'Sleep-Brain-State-Dynamics',
+  };
   const ACRONYM = new Set(['av', 'eeg', 'meg', 'ecog', 'ieeg', 'lfp', 'csd', 'bci', 'tms',
     'tes', 'bold', 'fmri', 'fnirs', 'emg', 'mep', 'ecg', 'qsm', 'dbs', 'ai', 'hrf', 'asl', 'tfus']);
   const SPECIAL_CASE = { ieeg: 'iEEG', fmri: 'fMRI', fnirs: 'fNIRS', tfus: 'tFUS', tes: 'tES' };
   const JOINER = new Set(['to', 'in', 'of', 'and', 'from', 'via']);
   function formatModelLabel(id) {
-    const parts = String(id).split(/[_-]/);
+    if (LABEL_OVERRIDES[id]) return LABEL_OVERRIDES[id];
+    let normId = String(id);
+    // Replace trailing `_dynamics` with `-brain-state-dynamics`
+    if (/_dynamics$/.test(normId)) {
+      const prefix = normId.replace(/_dynamics$/, '');
+      const cap = prefix.split(/[_-]/).map((w) =>
+        SPECIAL_CASE[w] ? SPECIAL_CASE[w]
+          : ACRONYM.has(w) ? w.toUpperCase()
+          : w.charAt(0).toUpperCase() + w.slice(1)
+      ).join('-');
+      return `${cap}-Brain-State-Dynamics`;
+    }
+    const parts = normId.split(/[_-]/);
     const hasJoiner = parts.some((w, i) => i > 0 && JOINER.has(w));
     const sep = hasJoiner ? '-' : ' ';
     return parts.map((w, i) =>
@@ -475,6 +509,9 @@
         : (i > 0 && JOINER.has(w)) ? w
         : w.charAt(0).toUpperCase() + w.slice(1)
     ).join(sep);
+  }
+  function modelSpecFor(label) {
+    return { cls: label.length > 17 ? 'is-model-long' : 'is-model', html: label };
   }
   const IMPLICIT_HTML = 'IBM<span class="wm-dash">-</span>1';
 
@@ -889,44 +926,77 @@
   }
 
   // ------------------------------------------------------------- choreography ----
-  const DEFAULT_MODELS = ['meg_to_text', 'speech_envelope', 'eeg_to_image', 'sleep_dynamics'];
+  // Direct materialization-to-materialization choreography:
+  //   IBM-1 (start) -> M_0 -> M_1 -> ... -> M_{K-1} -> IBM-1 (finish)
+  // Never returns to IBM-1 between consecutive materializations; starts and ends on
+  // identical pure IBM-1 state for a seamless 360° loop.
+  const DEFAULT_MODELS = [
+    'eeg_to_image',
+    'meg_to_text',
+    'speech_envelope',
+    'tms_eeg_tep',
+    'invasive_bci',
+    'sleep_dynamics',
+  ];
   const params = new URLSearchParams(location.search);
   const modelIds = (params.get('models') ? params.get('models').split(',') : DEFAULT_MODELS)
     .map((s) => s.trim())
     .filter((id) => byId[id]);
   if (!modelIds.length) modelIds.push(...DEFAULT_MODELS);
 
-  const cycleSec = parseFloat(params.get('cycleSec')) || 6.0;
+  const holdMatSec = parseFloat(params.get('holdSec')) || 2.6;
+  const transSec = parseFloat(params.get('transSec')) || 1.0;
+  const impHalfSec = parseFloat(params.get('impSec')) || 1.2;
   const az0Deg = params.has('az0') ? parseFloat(params.get('az0')) : -25;
   const AZ0 = az0Deg * Math.PI / 180;
   const K = modelIds.length;
-  const CYCLE_MS = cycleSec * 1000;
   const MONO_ON = 0.86;
 
-  // Cycle phase landmarks (s in [0, 1)):
-  //   [0.00, 0.13) : implicit rotation (half 2 of the bridge)
-  //   [0.13, 0.35) : materializing bloom + mono drain + UI reveal + pulse start
-  //   [0.35, 0.70) : materialized showcase with slow 3D drift & signal flow
-  //   [0.70, 0.87) : dematerializing back to implicit representation
-  //   [0.87, 1.00) : implicit rotation (half 1 of the bridge)
-  // Notice: at s = 0 and s = 1, everything is identically pure implicit mode!
-  const S_MAT0 = 0.13;
-  const S_DEM0 = 0.70;
-  const S_DEM1 = 0.87;
-
-  function matEnvelope(s) {
-    return smootherstep(0.13, 0.30, s) * (1 - smootherstep(0.70, 0.86, s));
+  // Build deterministic timeline segments in seconds:
+  //   imp_start:   [0, impHalfSec)
+  //   imp_to_mat:  morph IBM-1 -> M_0 (transSec)
+  //   For k = 0..K-1:
+  //     mat_hold:  hold M_k (holdMatSec)
+  //     if k < K-1: mat_to_mat: direct morph M_k -> M_{k+1} (transSec)
+  //   mat_to_imp:  morph M_{K-1} -> IBM-1 (transSec)
+  //   imp_end:     [totalSec - impHalfSec, totalSec)
+  const segments = [];
+  let cursor = 0;
+  const pushSeg = (seg) => {
+    seg.t0 = cursor;
+    seg.t1 = cursor + seg.dur;
+    cursor = seg.t1;
+    segments.push(seg);
+  };
+  pushSeg({ kind: 'imp_start', dur: impHalfSec });
+  pushSeg({ kind: 'imp_to_mat', to: 0, dur: transSec });
+  for (let k = 0; k < K; k++) {
+    pushSeg({ kind: 'mat_hold', idx: k, dur: holdMatSec });
+    if (k < K - 1) {
+      pushSeg({ kind: 'mat_to_mat', from: k, to: k + 1, dur: transSec });
+    }
   }
+  pushSeg({ kind: 'mat_to_imp', from: K - 1, dur: transSec });
+  pushSeg({ kind: 'imp_end', dur: impHalfSec });
+  const totalSec = cursor;
+  const SLOT_MS = (holdMatSec + transSec) * 1000;
 
   const cycles = modelIds.map((id, idx) => {
     const m = byId[id];
+    const label = formatModelLabel(id);
+    // Find window when this model is active (entry transition start -> exit transition end)
+    const holdSeg = segments.find((s) => s.kind === 'mat_hold' && s.idx === idx);
+    const activeStartMs = (holdSeg.t0 - transSec * 0.55) * 1000;
+    const stopSpawnMs = (holdSeg.t1 + transSec * 0.15) * 1000;
     return {
       id,
-      label: formatModelLabel(id),
+      label,
+      spec: modelSpecFor(label),
       m,
       wTarget: weightsFor(m),
       distNorm: distNormFor(m.focus_anchor || cx),
-      pulses: buildPulsesFor(m, 1337 + idx * 97, 0.20 * CYCLE_MS, 0.66 * CYCLE_MS),
+      activeStartMs,
+      pulses: buildPulsesFor(m, 1337 + idx * 97, 0, Math.max(800, stopSpawnMs - activeStartMs)),
     };
   });
 
@@ -998,57 +1068,40 @@
     camera.updateMatrixWorld();
   }
 
-  function computeWeights(c, s) {
-    if (s <= S_MAT0 || s >= S_DEM1) {
-      wCur.set(rest);
-      return;
-    }
-    if (s < S_DEM0) {
-      const tau = (s - S_MAT0) * CYCLE_MS;
-      const wT = c.wTarget;
-      const dn = c.distNorm;
-      for (let i = 0; i < N; i++) {
-        const r0 = rest[i], t1 = wT[i];
-        if (t1 > r0 + 0.05) {
-          const delay = 200 + 620 * dn[i];
-          const u = clamp((tau - delay) / 480, 0, 1);
-          const k = t1 >= 0.99 ? easeBack(u) : easeOutCubic(u);
-          wCur[i] = r0 + (t1 - r0) * k;
-        } else {
-          const u = clamp(tau / 520, 0, 1);
-          wCur[i] = r0 + (t1 - r0) * easeOutCubic(u);
-        }
-      }
-      return;
-    }
-    const tau = (s - S_DEM0) * CYCLE_MS;
-    const wT = c.wTarget;
-    const dn = c.distNorm;
+  function blendWeightsSpatial(wFrom, wTo, dn, p, overshootHot) {
+    // Spatial ripple interpolation across p in [0, 1]
     for (let i = 0; i < N; i++) {
-      const from = wT[i], to = rest[i];
-      if (to > from + 0.05) {
-        const delay = 70 + 440 * dn[i];
-        const u = clamp((tau - delay) / 440, 0, 1);
-        wCur[i] = from + (to - from) * easeOutCubic(u);
+      const a = wFrom[i], b = wTo[i];
+      if (b > a + 0.05) {
+        const delay = 0.08 + 0.42 * dn[i];
+        const u = clamp((p - delay) / 0.50, 0, 1);
+        const k = (overshootHot && b >= 0.99) ? easeBack(u) : easeOutCubic(u);
+        wCur[i] = a + (b - a) * k;
       } else {
-        const u = clamp(tau / 460, 0, 1);
-        wCur[i] = from + (to - from) * easeOutCubic(u);
+        const u = clamp(p / 0.62, 0, 1);
+        wCur[i] = a + (b - a) * easeOutCubic(u);
       }
     }
   }
 
   // ----------------------------------------------------------- frame driver ----
+  const impSpec = { cls: 'is-implicit', html: IMPLICIT_HTML };
+
   function renderAtPhase(uRaw) {
     const u = ((uRaw % 1) + 1) % 1;
-    const scaled = u * K;
-    const cycleIdx = Math.min(K - 1, Math.floor(scaled));
-    const s = scaled - cycleIdx;
-    const c = cycles[cycleIdx];
-    const env = matEnvelope(s);
+    const tSec = u * totalSec;
+    const tMs = tSec * 1000;
 
-    mountCycleDOM(cycleIdx);
+    let seg = segments[segments.length - 1];
+    for (let i = 0; i < segments.length; i++) {
+      if (tSec >= segments[i].t0 && tSec < segments[i].t1) {
+        seg = segments[i];
+        break;
+      }
+    }
+    const p = clamp((tSec - seg.t0) / seg.dur, 0, 1);
 
-    // Camera: steady constant-speed 360° orbit + constant scale across implicit & materialized states
+    // Camera: steady constant-speed 360° orbit + constant scale across entire loop
     const az = AZ0 + 2 * Math.PI * u;
     const el = 0.24 + 0.045 * Math.sin(2 * Math.PI * u);
     const fit = Math.max(1, 1.12 / Math.min(1, W / H));
@@ -1061,32 +1114,80 @@
     bgU.zoom.value = 1.0;
     bgRenderer.render(bgScene, bgCam);
 
-    // Brain weights, monochrome drain, and deterministic pulses
-    computeWeights(c, s);
+    let env = 0;
+    let uiAlpha = 0;
+    let domIdx = 0;
+    let pulseCycle = null;
+    let pulseFade = 0;
+
+    if (seg.kind === 'imp_start' || seg.kind === 'imp_end') {
+      wCur.set(rest);
+      env = 0;
+      uiAlpha = 0;
+      domIdx = 0;
+      renderMorphText(impSpec, impSpec, 0);
+    } else if (seg.kind === 'imp_to_mat') {
+      const cTo = cycles[seg.to];
+      blendWeightsSpatial(rest, cTo.wTarget, cTo.distNorm, p, true);
+      env = smootherstep(0.0, 0.85, p);
+      uiAlpha = smootherstep(0.35, 0.92, p);
+      domIdx = seg.to;
+      pulseCycle = cTo;
+      pulseFade = smoothstep(0.45, 0.95, p);
+      renderMorphText(impSpec, cTo.spec, p);
+    } else if (seg.kind === 'mat_hold') {
+      const c = cycles[seg.idx];
+      wCur.set(c.wTarget);
+      env = 1;
+      uiAlpha = 1;
+      domIdx = seg.idx;
+      pulseCycle = c;
+      pulseFade = 1;
+      renderMorphText(c.spec, c.spec, 0);
+    } else if (seg.kind === 'mat_to_mat') {
+      // DIRECT translation from materialization `from` -> `to` (stays materialized; no IBM-1 in between!)
+      const cFrom = cycles[seg.from];
+      const cTo = cycles[seg.to];
+      blendWeightsSpatial(cFrom.wTarget, cTo.wTarget, cTo.distNorm, p, true);
+      env = 1; // stay monochrome materialized throughout direct transition
+      if (p < 0.45) {
+        domIdx = seg.from;
+        uiAlpha = 1 - smootherstep(0.05, 0.42, p);
+        pulseCycle = cFrom;
+        pulseFade = 1 - smoothstep(0.0, 0.45, p);
+      } else {
+        domIdx = seg.to;
+        uiAlpha = smootherstep(0.50, 0.92, p);
+        pulseCycle = cTo;
+        pulseFade = smoothstep(0.45, 0.95, p);
+      }
+      renderMorphText(cFrom.spec, cTo.spec, p);
+    } else if (seg.kind === 'mat_to_imp') {
+      const cFrom = cycles[seg.from];
+      blendWeightsSpatial(cFrom.wTarget, rest, cFrom.distNorm, p, false);
+      env = 1 - smootherstep(0.10, 0.92, p);
+      uiAlpha = 1 - smootherstep(0.0, 0.55, p);
+      domIdx = seg.from;
+      pulseCycle = cFrom;
+      pulseFade = 1 - smoothstep(0.0, 0.60, p);
+      renderMorphText(cFrom.spec, impSpec, p);
+    }
+
+    mountCycleDOM(domIdx);
+
     monoU.value = MONO_ON * env;
-    const pulseFade = smoothstep(0.19, 0.25, s) * (1 - smoothstep(0.68, 0.80, s));
-    evaluatePulses(c.pulses, s * CYCLE_MS, pulseFade);
+    if (pulseCycle && pulseFade > 0.001) {
+      evaluatePulses(pulseCycle.pulses, Math.max(0, tMs - pulseCycle.activeStartMs), pulseFade);
+    } else {
+      nodeLit.fill(0);
+      edgeLit.fill(0);
+    }
     syncBuffers(nodeLit, edgeLit, nodeU, edgeU);
     renderer.render(scene, camera);
 
-    // Center blob-morph text: IBM-1 <-> Model Label (0.90s = 0.15 of a 6s cycle)
-    const impSpec = { cls: 'is-implicit', html: IMPLICIT_HTML };
-    const modSpec = { cls: 'is-model', html: c.label };
-    if (s < 0.15) {
-      renderMorphText(impSpec, modSpec, 0);
-    } else if (s < 0.30) {
-      renderMorphText(impSpec, modSpec, (s - 0.15) / 0.15);
-    } else if (s < 0.70) {
-      renderMorphText(impSpec, modSpec, 1);
-    } else if (s < 0.85) {
-      renderMorphText(modSpec, impSpec, (s - 0.70) / 0.15);
-    } else {
-      renderMorphText(modSpec, impSpec, 1);
-    }
     wordmarkWrap.style.opacity = lerp(0.92, 0.86, env).toFixed(4);
 
     // Input/output annotations & live-tracking SVG leaders
-    const uiAlpha = smootherstep(0.21, 0.29, s) * (1 - smootherstep(0.69, 0.76, s));
     selectedEl.style.opacity = uiAlpha.toFixed(4);
     selectedEl.style.transform = `translateY(${((1 - uiAlpha) * 8).toFixed(2)}px)`;
 
@@ -1110,14 +1211,15 @@
     renderAtPhase,
     resize,
     models: modelIds,
-    cycleSec,
-    totalSec: cycleSec * K,
+    labels: cycles.map((c) => c.label),
+    segments: segments.map((s) => ({ kind: s.kind, t0: s.t0, t1: s.t1, idx: s.idx, from: s.from, to: s.to })),
+    totalSec,
   };
 
   // Live preview mode when opened manually in a browser (unless ?manual=1)
   if (!params.has('manual')) {
     const t0 = performance.now();
-    const totalMs = cycleSec * K * 1000;
+    const totalMs = totalSec * 1000;
     function previewLoop(now) {
       renderAtPhase(((now - t0) % totalMs) / totalMs);
       requestAnimationFrame(previewLoop);

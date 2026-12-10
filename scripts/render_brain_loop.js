@@ -32,8 +32,10 @@ function parseArgs(argv) {
     width: 1920,
     height: 1080,
     fps: 30,
-    cycleSec: 6.0,
-    models: 'meg_to_text,speech_envelope,eeg_to_image,sleep_dynamics',
+    holdSec: 2.6,
+    transSec: 1.0,
+    impSec: 1.2,
+    models: 'eeg_to_image,meg_to_text,speech_envelope,tms_eeg_tep,invasive_bci,sleep_dynamics',
     az0: -25,
     crf: 16,
     preset: 'slow',
@@ -52,7 +54,9 @@ function parseArgs(argv) {
     else if (a === '--width') opts.width = parseInt(next(), 10);
     else if (a === '--height') opts.height = parseInt(next(), 10);
     else if (a === '--fps') opts.fps = parseInt(next(), 10);
-    else if (a === '--cycle-sec') opts.cycleSec = parseFloat(next());
+    else if (a === '--hold-sec') opts.holdSec = parseFloat(next());
+    else if (a === '--trans-sec') opts.transSec = parseFloat(next());
+    else if (a === '--imp-sec') opts.impSec = parseFloat(next());
     else if (a === '--models') opts.models = next();
     else if (a === '--az0') opts.az0 = parseFloat(next());
     else if (a === '--crf') opts.crf = parseInt(next(), 10);
@@ -278,7 +282,9 @@ async function main() {
     const query = new URLSearchParams({
       manual: '1',
       models: opts.models,
-      cycleSec: String(opts.cycleSec),
+      holdSec: String(opts.holdSec),
+      transSec: String(opts.transSec),
+      impSec: String(opts.impSec),
       az0: String(opts.az0),
     });
     const url = `http://127.0.0.1:${httpPort}/loop.html?${query.toString()}`;
@@ -297,7 +303,12 @@ async function main() {
         window.__LOOP.resize();
         window.__LOOP.renderAtPhase(0);
         await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-        return { models: window.__LOOP.models, totalSec: window.__LOOP.totalSec };
+        return {
+          models: window.__LOOP.models,
+          labels: window.__LOOP.labels,
+          segments: window.__LOOP.segments,
+          totalSec: window.__LOOP.totalSec,
+        };
       })()`,
       awaitPromise: true,
       returnByValue: true,
@@ -305,20 +316,21 @@ async function main() {
     if (readyEval.exceptionDetails) {
       throw new Error(`Page init failed: ${readyEval.exceptionDetails.text}`);
     }
-    const { models, totalSec } = readyEval.result.value;
+    const { models, labels, segments, totalSec } = readyEval.result.value;
 
     if (opts.stillsDir) {
       fs.mkdirSync(opts.stillsDir, { recursive: true });
-      const phases = [
-        ['00_implicit_start', 0.0],
-        ['01_morph_in_mid', (0 + 0.225) / models.length],
-        ['02_mat_meg_to_text', (0 + 0.50) / models.length],
-        ['03_morph_out_mid', (0 + 0.775) / models.length],
-        ['04_mat_speech_envelope', (1 + 0.50) / models.length],
-        ['05_mat_eeg_to_image', (2 + 0.50) / models.length],
-        ['06_mat_sleep_dynamics', (3 + 0.50) / models.length],
-        ['07_implicit_end', 1.0 - 1 / (totalSec * opts.fps)],
-      ];
+      const phases = [['00_ibm1_start', 0.0]];
+      let n = 1;
+      for (const seg of segments) {
+        const midU = ((seg.t0 + seg.t1) * 0.5) / totalSec;
+        if (seg.kind === 'mat_hold') {
+          phases.push([`${String(n++).padStart(2, '0')}_mat_${models[seg.idx]}`, midU]);
+        } else if (seg.kind === 'mat_to_mat' && seg.from === 0) {
+          phases.push([`${String(n++).padStart(2, '0')}_direct_morph_${models[seg.from]}_to_${models[seg.to]}`, midU]);
+        }
+      }
+      phases.push([`${String(n++).padStart(2, '0')}_ibm1_end`, 1.0 - 1 / (totalSec * opts.fps)]);
       for (const [name, u] of phases) {
         await cdp.send('Runtime.evaluate', {
           expression: `new Promise((r) => { window.__LOOP.renderAtPhase(${u}); requestAnimationFrame(() => r(true)); })`,
@@ -337,7 +349,7 @@ async function main() {
     fs.mkdirSync(path.dirname(opts.out), { recursive: true });
     console.log(
       `Rendering ${totalFrames} frames (${totalSec.toFixed(1)}s @ ${opts.fps}fps, ${opts.width}x${opts.height})` +
-      `\n  models: ${models.join(' -> ')}` +
+      `\n  sequence: IBM-1 -> ${labels.join(' -> ')} -> IBM-1` +
       `\n  output: ${opts.out}`
     );
 
