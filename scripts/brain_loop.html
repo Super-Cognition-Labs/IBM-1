@@ -864,10 +864,10 @@
           const ai = nodeAt[k], bi = nodeAt[k + 1];
           segEdge.push(ai >= 0 && bi >= 0 ? EDGE_IDX.get((ai < bi ? ai : bi) * N + (ai < bi ? bi : ai)) : undefined);
         }
-        const dur = clamp(total / 0.145, 750, 2600);
+        const dur = clamp(total / 0.21, 520, 1550);
         list.push({ t0: t, dur, segLen, total, nodeAt, segEdge });
       }
-      t += 95 + rng() * 115;
+      t += 65 + rng() * 75;
       count++;
     }
     return list;
@@ -934,6 +934,9 @@
     'eeg_to_image',
     'meg_to_text',
     'speech_envelope',
+    'eeg_source',
+    'bold_forward',
+    'fnirs_forward',
     'tms_eeg_tep',
     'invasive_bci',
     'sleep_dynamics',
@@ -944,9 +947,9 @@
     .filter((id) => byId[id]);
   if (!modelIds.length) modelIds.push(...DEFAULT_MODELS);
 
-  const holdMatSec = parseFloat(params.get('holdSec')) || 2.6;
-  const transSec = parseFloat(params.get('transSec')) || 1.0;
-  const impHalfSec = parseFloat(params.get('impSec')) || 1.2;
+  const holdMatSec = parseFloat(params.get('holdSec')) || 1.73;
+  const transSec = parseFloat(params.get('transSec')) || 0.67;
+  const impHalfSec = parseFloat(params.get('impSec')) || 0.80;
   const az0Deg = params.has('az0') ? parseFloat(params.get('az0')) : -25;
   const AZ0 = az0Deg * Math.PI / 180;
   const K = modelIds.length;
