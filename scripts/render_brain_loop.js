@@ -311,9 +311,9 @@ async function main() {
       fs.mkdirSync(opts.stillsDir, { recursive: true });
       const phases = [
         ['00_implicit_start', 0.0],
-        ['01_mat_meg_to_text', (0 + 0.50) / models.length],
-        ['02_demat_mid', (0 + 0.77) / models.length],
-        ['03_implicit_between', (1 + 0.0) / models.length],
+        ['01_morph_in_mid', (0 + 0.225) / models.length],
+        ['02_mat_meg_to_text', (0 + 0.50) / models.length],
+        ['03_morph_out_mid', (0 + 0.775) / models.length],
         ['04_mat_speech_envelope', (1 + 0.50) / models.length],
         ['05_mat_eeg_to_image', (2 + 0.50) / models.length],
         ['06_mat_sleep_dynamics', (3 + 0.50) / models.length],

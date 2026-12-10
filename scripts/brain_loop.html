@@ -26,52 +26,77 @@
   .sel-close, .hero-down, .ring {
     display: none !important;
   }
-  .wordmark, .selected, .ann, .ann-svg, .leader, .imp-head {
+  .wordmark, .selected, .ann, .ann-svg, .leader {
     transition: none !important;
     animation: none !important;
+  }
+  .vh {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+    padding: 0;
   }
   .selected {
     visibility: visible !important;
     opacity: 0;
   }
-  .sel-head {
-    top: 34px;
-    left: 42px;
-    max-width: min(46ch, 42vw);
-  }
-  .sel-eyebrow {
-    display: block;
-    margin-bottom: 8px;
-    font: 500 0.64rem/1 var(--mono);
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--on-ink-muted);
-  }
-  .imp-head {
+  /* Center-only wordmark with Exocortex-style SVG gooey blob morph */
+  .hero-morph-wrap {
     position: absolute;
-    top: 34px;
-    left: 42px;
-    max-width: min(46ch, 42vw);
+    left: 50%;
+    top: 44%;
+    transform: translate(-50%, -50%);
+    width: min(1160px, 64vw);
+    display: grid;
+    place-items: center;
     pointer-events: none;
-    z-index: 3;
+    z-index: 4;
+    mix-blend-mode: screen;
   }
-  .imp-title {
-    margin: 0 0 8px;
-    font-family: var(--display);
-    font-weight: 400;
-    font-variation-settings: "opsz" 60;
-    font-size: clamp(32px, 3.6vw, 52px);
-    line-height: 1.02;
-    letter-spacing: -0.02em;
-    color: var(--on-ink);
-    opacity: 0.92;
-  }
-  .imp-doc {
+  .hero-morph {
+    position: relative;
     margin: 0;
-    font-size: 0.96rem;
-    line-height: 1.45;
-    color: var(--on-ink-muted);
-    max-width: 40ch;
+    width: 100%;
+    min-height: 260px;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    font-family: var(--display);
+    font-variation-settings: "opsz" 60;
+    line-height: 0.94;
+    letter-spacing: -0.03em;
+    color: var(--on-ink);
+  }
+  .hero-morph.morphing {
+    filter: url(#hero-blob-morph);
+  }
+  .hero-morph-layer {
+    grid-area: 1 / 1;
+    display: block;
+    width: 100%;
+    text-align: center;
+    white-space: nowrap;
+    will-change: filter, opacity;
+  }
+  .hero-morph-layer.is-implicit {
+    font-weight: 300;
+    font-size: clamp(96px, 12vw, 224px);
+    color: var(--on-ink);
+  }
+  .hero-morph-layer.is-model {
+    font-weight: 400;
+    font-size: clamp(64px, 6.4vw, 122px);
+    letter-spacing: -0.025em;
+    color: var(--accent-ink);
+  }
+  .hero-morph-layer .wm-dash {
+    font-weight: 300;
+    margin: 0 -0.02em;
+    opacity: 0.6;
   }
   .ann-col-in { left: 42px; }
   .ann-col-out { right: 42px; }
@@ -83,24 +108,26 @@
 <body>
 <canvas id="bg" class="bg" aria-hidden="true"></canvas>
 
+<svg class="vh" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="hero-blob-morph" x="-25%" y="-45%" width="150%" height="190%">
+      <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -6"/>
+    </filter>
+  </defs>
+</svg>
+
 <section id="hero" class="hero ready" aria-label="IBM-1 implicit and materialized brain animation">
   <canvas id="hero-canvas" aria-hidden="true"></canvas>
   <svg id="hero-leaders" class="leaders" aria-hidden="true"></svg>
 
-  <h1 id="wordmark" class="wordmark" aria-label="IBM-1"><span>IBM</span><span class="wm-dash">-</span><span>1</span></h1>
-
-  <header id="imp-head" class="imp-head">
-    <span class="sel-eyebrow">implicit representation</span>
-    <h2 class="imp-title">whole-brain substrate</h2>
-    <p class="imp-doc">one set of fields, anatomy, topologies and processes declared once.</p>
-  </header>
+  <div id="wordmark-wrap" class="hero-morph-wrap">
+    <h1 id="wordmark" class="hero-morph" aria-label="IBM-1">
+      <span id="morph-a" class="hero-morph-layer is-implicit">IBM-1</span>
+      <span id="morph-b" class="hero-morph-layer" aria-hidden="true"></span>
+    </h1>
+  </div>
 
   <aside id="selected" class="selected">
-    <div class="sel-head">
-      <span class="sel-eyebrow" id="sel-eyebrow">materialized mapping</span>
-      <h2 id="sel-title" class="sel-title"></h2>
-      <p id="sel-doc" class="sel-doc"></p>
-    </div>
     <div class="ann-col ann-col-in"><span class="ann-col-title">inputs</span><div id="inputs"></div></div>
     <div class="ann-col ann-col-out"><span class="ann-col-title">outputs</span><div id="outputs"></div></div>
   </aside>
@@ -423,14 +450,75 @@
   const hero = document.getElementById('hero');
   const canvas = document.getElementById('hero-canvas');
   const svg = document.getElementById('hero-leaders');
+  const wordmarkWrap = document.getElementById('wordmark-wrap');
   const wordmark = document.getElementById('wordmark');
-  const impHead = document.getElementById('imp-head');
+  const morphA = document.getElementById('morph-a');
+  const morphB = document.getElementById('morph-b');
   const selectedEl = document.getElementById('selected');
-  const selEyebrow = document.getElementById('sel-eyebrow');
-  const selTitle = document.getElementById('sel-title');
-  const selDoc = document.getElementById('sel-doc');
   const inCol = document.getElementById('inputs');
   const outCol = document.getElementById('outputs');
+
+  // Human-readable center title matching site/site.js acronym & joiner rules:
+  // e.g. meg_to_text -> "MEG-to-Text", eeg_to_image -> "EEG-to-Image",
+  //      speech_envelope -> "Speech Envelope", sleep_dynamics -> "Sleep Dynamics".
+  const ACRONYM = new Set(['av', 'eeg', 'meg', 'ecog', 'ieeg', 'lfp', 'csd', 'bci', 'tms',
+    'tes', 'bold', 'fmri', 'fnirs', 'emg', 'mep', 'ecg', 'qsm', 'dbs', 'ai', 'hrf', 'asl', 'tfus']);
+  const SPECIAL_CASE = { ieeg: 'iEEG', fmri: 'fMRI', fnirs: 'fNIRS', tfus: 'tFUS', tes: 'tES' };
+  const JOINER = new Set(['to', 'in', 'of', 'and', 'from', 'via']);
+  function formatModelLabel(id) {
+    const parts = String(id).split(/[_-]/);
+    const hasJoiner = parts.some((w, i) => i > 0 && JOINER.has(w));
+    const sep = hasJoiner ? '-' : ' ';
+    return parts.map((w, i) =>
+      SPECIAL_CASE[w] ? SPECIAL_CASE[w]
+        : ACRONYM.has(w) ? w.toUpperCase()
+        : (i > 0 && JOINER.has(w)) ? w
+        : w.charAt(0).toUpperCase() + w.slice(1)
+    ).join(sep);
+  }
+  const IMPLICIT_HTML = 'IBM<span class="wm-dash">-</span>1';
+
+  // Deterministic Exocortex-style blob-morph between two center labels:
+  // u in (0, 1) applies blur + power-law opacity under #hero-blob-morph feColorMatrix.
+  function renderMorphText(fromSpec, toSpec, u) {
+    if (u <= 0.0005) {
+      wordmark.classList.remove('morphing');
+      morphA.className = 'hero-morph-layer ' + fromSpec.cls;
+      morphA.innerHTML = fromSpec.html;
+      morphA.style.filter = '';
+      morphA.style.opacity = '';
+      morphB.className = 'hero-morph-layer';
+      morphB.innerHTML = '';
+      morphB.style.filter = '';
+      morphB.style.opacity = '';
+      return;
+    }
+    if (u >= 0.9995) {
+      wordmark.classList.remove('morphing');
+      morphA.className = 'hero-morph-layer ' + toSpec.cls;
+      morphA.innerHTML = toSpec.html;
+      morphA.style.filter = '';
+      morphA.style.opacity = '';
+      morphB.className = 'hero-morph-layer';
+      morphB.innerHTML = '';
+      morphB.style.filter = '';
+      morphB.style.opacity = '';
+      return;
+    }
+    const f = 0.5 - 0.5 * Math.cos(Math.PI * u);
+    const inv = 1 - f;
+    const blurIn = f > 0.001 ? Math.min(5.5 / f - 5.5, 24) : 24;
+    const blurOut = inv > 0.001 ? Math.min(5.5 / inv - 5.5, 24) : 24;
+    wordmark.classList.add('morphing');
+    morphA.className = 'hero-morph-layer ' + fromSpec.cls;
+    morphA.innerHTML = fromSpec.html;
+    morphA.style.filter = `blur(${blurOut.toFixed(2)}px)`;
+    morphA.style.opacity = String(Math.pow(inv, 0.36));
+    morphB.className = 'hero-morph-layer ' + toSpec.cls;
+    morphB.innerHTML = toSpec.html;
+    morphB.style.filter = `blur(${blurIn.toFixed(2)}px)`;
+    morphB.style.opacity = String(Math.pow(f, 0.36));
+  }
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -830,28 +918,11 @@
     return smootherstep(0.13, 0.30, s) * (1 - smootherstep(0.70, 0.86, s));
   }
 
-  // Pre-integrate smooth angular velocity per cycle so Δaz(0)=0, Δaz(1)=2π/K,
-  // and velocity is continuous across every cycle and across the 360° loop seam.
-  const AZ_SAMPLES = 2048;
-  const azCum = new Float64Array(AZ_SAMPLES + 1);
-  for (let i = 1; i <= AZ_SAMPLES; i++) {
-    const s = (i - 0.5) / AZ_SAMPLES;
-    const speed = lerp(1.0, 0.22, matEnvelope(s));
-    azCum[i] = azCum[i - 1] + speed;
-  }
-  const azTotal = azCum[AZ_SAMPLES];
-  for (let i = 0; i <= AZ_SAMPLES; i++) azCum[i] /= azTotal;
-
-  function cycleAzFraction(s) {
-    const x = clamp(s, 0, 1) * AZ_SAMPLES;
-    const i = Math.min(AZ_SAMPLES - 1, Math.floor(x));
-    return lerp(azCum[i], azCum[i + 1], x - i);
-  }
-
   const cycles = modelIds.map((id, idx) => {
     const m = byId[id];
     return {
       id,
+      label: formatModelLabel(id),
       m,
       wTarget: weightsFor(m),
       distNorm: distNormFor(m.focus_anchor || cx),
@@ -890,9 +961,6 @@
     inCol.innerHTML = '';
     outCol.innerHTML = '';
     const m = cycles[idx].m;
-    selEyebrow.textContent = `materialized · ${m.group_title || m.group}`;
-    selTitle.textContent = m.id.replace(/_/g, ' ');
-    selDoc.textContent = m.doc;
     const make = (colEl, item, kind) => {
       const el = document.createElement('div');
       el.className = 'ann ann-' + kind + (item.kind === 'intervention' ? ' ann-int' : '');
@@ -920,7 +988,7 @@
   }
 
   function placeCamera(az, el, dist) {
-    const lookY = -10;
+    const lookY = -14;
     camera.position.set(
       dist * Math.cos(el) * Math.sin(az),
       lookY + dist * Math.sin(el),
@@ -980,17 +1048,17 @@
 
     mountCycleDOM(cycleIdx);
 
-    // Camera: continuous 360° orbit + gentle breathing elevation + subtle zoom
-    const az = AZ0 + (2 * Math.PI / K) * (cycleIdx + cycleAzFraction(s));
+    // Camera: steady constant-speed 360° orbit + constant scale across implicit & materialized states
+    const az = AZ0 + 2 * Math.PI * u;
     const el = 0.24 + 0.045 * Math.sin(2 * Math.PI * u);
     const fit = Math.max(1, 1.12 / Math.min(1, W / H));
-    const dist = lerp(436, 486, env) * fit;
+    const dist = 442 * fit;
     placeCamera(az, el, dist);
     pivot.updateMatrixWorld();
 
     // Seamless looping nebula background
     bgU.phase.value = u;
-    bgU.zoom.value = (436 * fit) / dist;
+    bgU.zoom.value = 1.0;
     bgRenderer.render(bgScene, bgCam);
 
     // Brain weights, monochrome drain, and deterministic pulses
@@ -1001,16 +1069,24 @@
     syncBuffers(nodeLit, edgeLit, nodeU, edgeU);
     renderer.render(scene, camera);
 
-    // Non-overlapping typography & SVG leader crossfades
+    // Center blob-morph text: IBM-1 <-> Model Label (0.90s = 0.15 of a 6s cycle)
+    const impSpec = { cls: 'is-implicit', html: IMPLICIT_HTML };
+    const modSpec = { cls: 'is-model', html: c.label };
+    if (s < 0.15) {
+      renderMorphText(impSpec, modSpec, 0);
+    } else if (s < 0.30) {
+      renderMorphText(impSpec, modSpec, (s - 0.15) / 0.15);
+    } else if (s < 0.70) {
+      renderMorphText(impSpec, modSpec, 1);
+    } else if (s < 0.85) {
+      renderMorphText(modSpec, impSpec, (s - 0.70) / 0.15);
+    } else {
+      renderMorphText(modSpec, impSpec, 1);
+    }
+    wordmarkWrap.style.opacity = lerp(0.92, 0.86, env).toFixed(4);
+
+    // Input/output annotations & live-tracking SVG leaders
     const uiAlpha = smootherstep(0.21, 0.29, s) * (1 - smootherstep(0.69, 0.76, s));
-    const impAlpha = clamp(1 - smootherstep(0.13, 0.20, s) + smootherstep(0.77, 0.85, s), 0, 1);
-
-    wordmark.style.opacity = lerp(0.92, 0.10, env).toFixed(4);
-    wordmark.style.transform = `translate(-50%, -50%) scale(${lerp(1.0, 0.94, env).toFixed(4)})`;
-
-    impHead.style.opacity = impAlpha.toFixed(4);
-    impHead.style.transform = `translateY(${((1 - impAlpha) * -6).toFixed(2)}px)`;
-
     selectedEl.style.opacity = uiAlpha.toFixed(4);
     selectedEl.style.transform = `translateY(${((1 - uiAlpha) * 8).toFixed(2)}px)`;
 
