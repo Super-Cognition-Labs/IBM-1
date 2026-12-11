@@ -1503,3 +1503,36 @@ a.lin-ann-body:hover .lin-label { color: var(--accent); }
   padding: 7px 14px; text-decoration: none; transition: background 0.15s;
 }
 .nb-pdf-link:hover { background: var(--accent-soft); }
+
+/* Monochrome Task x Model NeuralBench Matrix */
+.nb-matrix-block { margin: 8px 0 18px; }
+.nb-matrix-block h3 { margin: 6px 0 10px; font-size: 1.15rem; font-weight: 600; }
+.nb-mx-wrap {
+  background: #ffffff; color: #111111; border: 1px solid var(--rule);
+  border-radius: 6px; padding: 14px 16px;
+}
+.nb-mx-table {
+  width: 100%; border-collapse: collapse;
+  font-family: var(--display, Georgia, serif); font-variant-numeric: tabular-nums;
+  font-size: 0.78rem; color: #111111;
+  border-top: 2px solid #111111; border-bottom: 2px solid #111111;
+}
+.nb-mx-table th, .nb-mx-table td {
+  padding: 4px 7px; text-align: right; white-space: nowrap; border: none;
+  text-transform: none; letter-spacing: 0; font-family: inherit;
+}
+.nb-mx-table th:first-child, .nb-mx-table td:first-child {
+  text-align: left; padding-left: 6px; padding-right: 12px;
+}
+.nb-mx-table thead th {
+  font-weight: 600; font-size: 0.74rem; color: #111111;
+  border-bottom: 1.2px solid #111111; padding-top: 6px; padding-bottom: 6px;
+}
+.nb-mx-table thead th.nb-mx-ibm { background: #dcdcdc; }
+.nb-mx-table tbody td.nb-mx-ibm { background: #ebebeb; }
+.nb-mx-table tbody tr.nb-mx-sep td { border-top: 1px solid #999999; }
+.nb-mx-table tbody tr.nb-mx-overall td {
+  border-top: 1.4px solid #111111; padding-top: 6px; padding-bottom: 6px;
+}
+.nb-mx-table td.nb-mx-best { font-weight: 700; color: #000000; }
+.nb-mx-table td.nb-mx-dash { color: #999999; }

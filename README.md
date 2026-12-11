@@ -95,16 +95,34 @@ python -m ibm.curriculum                                       # the training DA
   content).
 - **Five-modality NeuralBench stack-up vs. Meta FAIR's Universal Brain Model** ([`docs/NEURALBENCH.md`](docs/NEURALBENCH.md) · [LaTeX PDF report](paper/ibm1_neuralbench_report.pdf)). One shared 84-node MNI305 biophysical substrate (**17.06M** shared params; **22.76M** total across all 5 projections, pretrained jointly for 1,200 steps / 31.3 min on 1× GB10) materialized into all five NeuralBench v0.5.0 modalities (`neuralbench_{eeg,meg,ieeg,fmri,fnirs}`, 45 validated materializations) and evaluated head-to-head across 19 tasks (3 seeds `[33, 34, 35]`) on identical splits against Meta's released `UniversalBrain-Base` (85M encoder, 113.1k pretraining hours), rival single-modality FMs (`CBraMod`, `LaBraM`, `REVE`, `PopT`, `GeoNIRS`), and task-specific classics:
 
-  | Modality (tasks) | IBM-1 AP-FT | IBM-1 Frozen | IBM-1 No-Dyn | UBM-Base AP-FT | Best Rival FM | Best Classic |
-  |---|---:|---:|---:|---:|---:|---:|
-  | **EEG** (7) | 21.00 | 16.32 | 21.39 | **28.86** | 23.54 *(LaBraM)* | 25.44 *(SimpleConv)* |
-  | **MEG** (2) | 12.94 | 6.35 | 12.37 | **36.97** | 23.04 *(REVE)* | 15.16 *(EEGNet)* |
-  | **iEEG** (1) | 5.11 | **12.83** | 5.13 | **23.66** | 8.49 *(PopT)* | 16.67 *(EEGConformer)* |
-  | **fMRI** (5) | 40.99 | **44.59** | **45.60** | **49.42** | — | 39.47 *(FmriMlp)* |
-  | **fNIRS** (4) | 11.94 | 5.45 | **15.02** | 25.66 | 12.78 *(GeoNIRS)* | **27.16** *(fNIRS-T)* |
-  | **Macro Mean (19)** | **18.40** | **17.11** | **19.90** | **32.91** | — | **24.78** |
+  | Task | **IBM-1** | UBM-Base | CBraMod | LaBraM | REVE | PopT | GeoNIRS | SimpleConv | EEGNet | EEGConf. | CTNet | FmriMlp | FmriLin. | fNIRS-T | fNIRS-CNN | fNIRSNet |
+  |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+  | EEG / `mismatch_negativity` | 7.9 | **16.3** | 14.0 | 14.7 | — | — | — | 12.3 | 13.9 | 0.6 | — | — | — | — | — | — |
+  | EEG / `dementia_diagnosis` | 19.8 | 28.0 | 10.3 | 8.1 | — | — | — | **41.4** | 25.9 | 7.1 | — | — | — | — | — | — |
+  | EEG / `mental_arithmetic` | **47.2** | 36.3 | 35.1 | 31.8 | — | — | — | 12.7 | 0.2 | 18.3 | — | — | — | — | — | — |
+  | EEG / `p3` | 24.5 | **31.1** | 26.9 | 30.4 | — | — | — | 23.0 | 22.9 | 13.4 | — | — | — | — | — | — |
+  | EEG / `lrp` | 36.6 | 49.7 | 46.9 | **50.4** | — | — | — | 46.0 | 41.8 | 6.5 | — | — | — | — | — | — |
+  | EEG / `mental_imagery` | 2.8 | **11.0** | 0.7 | 1.4 | — | — | — | 3.9 | 9.0 | 8.4 | — | — | — | — | — | — |
+  | EEG / `n170` | 23.0 | 34.4 | 32.0 | **35.6** | — | — | — | 31.3 | 30.9 | 6.7 | — | — | — | — | — | — |
+  | *EEG Mean (6 categories)* | 21.0 | **28.9** | 22.5 | 23.5 | — | — | — | 25.4 | 22.2 | 7.5 | — | — | — | — | — | — |
+  | MEG / `go_nogo` | -0.5 | **25.4** | — | — | 20.4 | — | — | — | 4.2 | 1.8 | — | — | — | — | — | — |
+  | MEG / `p3` | 26.4 | **48.5** | — | — | 25.7 | — | — | — | 26.1 | 14.7 | — | — | — | — | — | — |
+  | *MEG Mean* | 12.9 | **37.0** | — | — | 23.0 | — | — | — | 15.2 | 8.2 | — | — | — | — | — | — |
+  | iEEG / `attention_direction` | 5.1 | **23.7** | — | — | — | 8.5 | — | — | 7.7 | 16.7 | 13.4 | — | — | — | — | — |
+  | fMRI / `adhd_diagnosis` | -6.7 | **6.7** | — | — | — | — | — | — | — | — | — | -6.7 | -13.3 | — | — | — |
+  | fMRI / `sex` | 0.0 | **4.2** | — | — | — | — | — | — | — | — | — | -16.7 | -4.2 | — | — | — |
+  | fMRI / `task_rest` | 96.3 | **97.6** | — | — | — | — | — | — | — | — | — | 96.0 | 95.7 | — | — | — |
+  | fMRI / `face_perception` | 84.4 | **92.8** | — | — | — | — | — | — | — | — | — | 90.2 | 87.2 | — | — | — |
+  | fMRI / `visual_category` | 78.5 | **88.6** | — | — | — | — | — | — | — | — | — | 80.6 | 80.1 | — | — | — |
+  | *fMRI Mean* | 41.0 | **49.4** | — | — | — | — | — | — | — | — | — | 39.5 | 38.7 | — | — | — |
+  | fNIRS / `audiovisual_stimulus` | 23.6 | **26.0** | — | — | — | — | 13.6 | — | — | — | — | — | — | 25.7 | 10.5 | 4.7 |
+  | fNIRS / `auditory_stimulus` | 10.2 | 18.5 | — | — | — | — | 0.0 | — | — | — | — | — | — | 12.9 | 5.8 | **19.8** |
+  | fNIRS / `stroke_diagnosis` | 16.1 | 34.3 | — | — | — | — | 28.5 | — | — | — | — | — | — | **37.3** | 15.0 | -1.0 |
+  | fNIRS / `motor_execution` | 2.8 | 20.4 | — | — | — | — | 3.0 | — | — | — | — | — | — | 24.8 | 24.6 | **28.5** |
+  | *fNIRS Mean* | 11.9 | 25.7 | — | — | — | — | 12.8 | — | — | — | — | — | — | **27.2** | 15.9 | 13.2 |
+  | **5-Modality Mean (19 tasks)** | 18.4 | **32.9** | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
-  Expanding EEG from 2 to 7 tasks across 6 of 7 NeuralBench categories (`Audition & language`, `Clinical`, `Executive function`, `Motor`, `States`, `Vision`) overturned the initial 2-task EEG lead over `UBM-Base AP-FT`: `IBM-1 AP-FT` (**21.00**) still wins `Executive function` (**35.87** vs **33.68**, including #1 on `mental_arithmetic` at **47.22**), while `IBM-1 (Scratch)` (**23.85**) edges past `LaBraM` (**23.54**), `CBraMod` (**22.48**), and `EEGNet` (**22.16**) — showing that 31 min of 5-modality pretraining is not yet enough to beat from-scratch initialization on short-latency ERPs (`n170`, `lrp`, `mmn`, `p3`). Across all 5 modalities (19 tasks), Meta's 113k-hour pretraining holds a clear macro lead (**32.91** vs **19.90** / **18.40**).
+  Normalized NeuralBench scores (`0 = Dummy`, `100 = Perfect`, 3 seeds `[33, 34, 35]`, highest per row bolded; interactive table & charts live at [super-cognition-labs.github.io/IBM-1/#neuralbench](https://super-cognition-labs.github.io/IBM-1/#neuralbench)). Expanding EEG from 2 to 7 tasks across 6 of 7 NeuralBench categories (`Audition & language`, `Clinical`, `Executive function`, `Motor`, `States`, `Vision`) overturned the initial 2-task EEG lead over `UBM-Base AP-FT`: `IBM-1 AP-FT` (**21.0**) still wins `Executive function` (**35.9** vs **33.7**, including #1 on `mental_arithmetic` at **47.2**), while `IBM-1 (Scratch)` (**23.9**) edges past `LaBraM` (**23.5**), `CBraMod` (**22.5**), and `EEGNet` (**22.2**) — showing that 31 min of 5-modality pretraining is not yet enough to beat from-scratch initialization on short-latency ERPs (`n170`, `lrp`, `mmn`, `p3`). Across all 5 modalities (19 tasks), Meta's 113k-hour pretraining holds a clear macro lead (**32.9** vs **19.9** `No-Dynamics` / **18.4** `Shared AP-FT`).
 - **Two claims we could not reproduce.** A shared-parameter fit across four EEG
   corpora was *falsified* under controlled placebos, and the obvious explanation —
   differing electrode montages — was eliminated: a deliberately scrambled montage

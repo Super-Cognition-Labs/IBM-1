@@ -291,6 +291,97 @@
     `;
   }
 
+  function renderMatrixTable() {
+    const MODEL_COLS = [
+      ['IBM-1', 'IBM-1 (Shared)|AP-FT', true],
+      ['UBM-Base', 'UniversalBrain-Base|AP-FT', false],
+      ['CBraMod', 'CBraMod|AP-FT', false],
+      ['LaBraM', 'LaBraM|AP-FT', false],
+      ['REVE', 'REVE|AP-FT', false],
+      ['PopT', 'PopT|AP-FT', false],
+      ['GeoNIRS', 'GeoNIRS|AP-FT', false],
+      ['SimpleConv', 'SimpleConv|task_specific', false],
+      ['EEGNet', 'EEGNet|task_specific', false],
+      ['EEGConf.', 'EEGConformer|task_specific', false],
+      ['CTNet', 'CTNet|task_specific', false],
+      ['FmriMlp', 'FmriMlp|task_specific', false],
+      ['FmriLin.', 'FmriLinear|task_specific', false],
+      ['fNIRS-T', 'fNIRS-T|task_specific', false],
+      ['fNIRS-CNN', 'fNIRS-CNN1D|task_specific', false],
+      ['fNIRSNet', 'fNIRSNet|task_specific', false],
+    ];
+    const modLb = {};
+    ORDER.forEach((mk) => {
+      (D.modalities[mk].leaderboard || []).forEach((r) => {
+        modLb[`${mk}|${r.model}|${r.mode}`] = Number(r.neuralbench_score);
+      });
+    });
+
+    const formatRow = (label, vals, rowCls = '') => {
+      let bestIdx = -1, bestVal = -Infinity;
+      vals.forEach((v, i) => {
+        if (v != null && Number.isFinite(v) && v > bestVal) {
+          bestVal = v;
+          bestIdx = i;
+        }
+      });
+      const tds = vals.map((v, i) => {
+        const cls = [];
+        if (MODEL_COLS[i][2]) cls.push('nb-mx-ibm');
+        if (v == null || !Number.isFinite(v)) {
+          cls.push('nb-mx-dash');
+          return `<td class="${cls.join(' ')}">&mdash;</td>`;
+        }
+        const sv = Math.abs(v) < 0.05 ? 0.0 : v;
+        if (i === bestIdx) cls.push('nb-mx-best');
+        return `<td class="${cls.join(' ')}">${sv.toFixed(1)}</td>`;
+      }).join('');
+      return `<tr class="${rowCls}"><td>${label}</td>${tds}</tr>`;
+    };
+
+    let rows = '';
+    ORDER.forEach((mk, mIdx) => {
+      const m = D.modalities[mk];
+      (m.tasks || []).forEach((t, tIdx) => {
+        const vals = MODEL_COLS.map(([, key]) => {
+          const rec = t.models && t.models[key];
+          return rec && rec.norm_score != null ? Number(rec.norm_score) : null;
+        });
+        rows += formatRow(`${esc(m.label)} / ${esc(t.task)}`, vals, (mIdx > 0 && tIdx === 0) ? 'nb-mx-sep' : '');
+      });
+      if ((m.tasks || []).length > 1) {
+        const mVals = MODEL_COLS.map(([, key]) => {
+          const v = modLb[`${mk}|${key}`];
+          return v != null ? v : null;
+        });
+        rows += formatRow(`<em>${esc(m.label)} Mean</em>`, mVals, 'nb-mx-mean');
+      }
+    });
+
+    const overallVals = MODEL_COLS.map(([, key]) => {
+      const perM = ORDER.map((mk) => modLb[`${mk}|${key}`]);
+      return perM.every((v) => v != null) ? perM.reduce((a, b) => a + b, 0) / perM.length : null;
+    });
+    rows += formatRow('<strong>5-Modality Mean</strong>', overallVals, 'nb-mx-overall');
+
+    const ths = '<th>Task</th>' + MODEL_COLS.map(([name, , isIbm]) =>
+      `<th class="${isIbm ? 'nb-mx-ibm' : ''}">${esc(name)}</th>`
+    ).join('');
+
+    return `
+      <div class="nb-matrix-block">
+        <h3>Full Task &times; Model NeuralBench Matrix (${(D.overall && D.overall.n_tasks_total) || 19} Tasks)</h3>
+        <div class="nb-table-wrap nb-mx-wrap">
+          <table class="nb-mx-table">
+            <thead><tr>${ths}</tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+        <p class="nb-table-note">Normalized NeuralBench scores (0 = Dummy predictor, 100 = Perfect; 3 seeds <code>[33, 34, 35]</code> on identical splits). Highest score in each row is bolded; <b>IBM-1</b> (Shared, AP-FT) column is highlighted.</p>
+      </div>
+    `;
+  }
+
   function render() {
     const ov = D.overall || {};
     const tabs = [
@@ -309,6 +400,7 @@
         <div class="nb-kpi"><b>${fmt(ov.meta_large_published_mean, 1)}</b><span>Meta UBM-Large Ref<br><small>published 132-task ceiling</small></span></div>
       </div>
       ${renderChart()}
+      ${renderMatrixTable()}
       ${renderModalityCards()}
       <div class="nb-tabs" role="tablist">${tabs}</div>
       ${renderTaskTable(active)}
