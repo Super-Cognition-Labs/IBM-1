@@ -93,18 +93,18 @@ python -m ibm.curriculum                                       # the training DA
   from IHM-1's physiology engine at fibre-class-resolved delays spanning 9.2 ms
   (vagal A-beta, gastric volume) to 507.8 ms (vagal C, the same meal's nutrient
   content).
-- **Five-modality NeuralBench stack-up vs. Meta FAIR's Universal Brain Model** ([`docs/NEURALBENCH.md`](docs/NEURALBENCH.md) · [LaTeX PDF report](paper/ibm1_neuralbench_report.pdf)). One shared 84-node MNI305 biophysical substrate (**17.06M** shared params; **22.76M** total across all 5 projections, pretrained jointly for 1,200 steps / 31.3 min on 1× GB10) materialized into all five NeuralBench v0.5.0 modalities (`neuralbench_{eeg,meg,ieeg,fmri,fnirs}`, 45 validated materializations) and evaluated head-to-head across 16 tasks (3 seeds `[33, 34, 35]`) on identical splits against Meta's released `UniversalBrain-Base` (85M encoder, 113.1k pretraining hours), rival single-modality FMs (`CBraMod`, `LaBraM`, `REVE`, `PopT`, `GeoNIRS`), and task-specific classics:
+- **Five-modality NeuralBench stack-up vs. Meta FAIR's Universal Brain Model** ([`docs/NEURALBENCH.md`](docs/NEURALBENCH.md) · [LaTeX PDF report](paper/ibm1_neuralbench_report.pdf)). One shared 84-node MNI305 biophysical substrate (**17.06M** shared params; **22.76M** total across all 5 projections, pretrained jointly for 1,200 steps / 31.3 min on 1× GB10) materialized into all five NeuralBench v0.5.0 modalities (`neuralbench_{eeg,meg,ieeg,fmri,fnirs}`, 45 validated materializations) and evaluated head-to-head across 19 tasks (3 seeds `[33, 34, 35]`) on identical splits against Meta's released `UniversalBrain-Base` (85M encoder, 113.1k pretraining hours), rival single-modality FMs (`CBraMod`, `LaBraM`, `REVE`, `PopT`, `GeoNIRS`), and task-specific classics:
 
   | Modality (tasks) | IBM-1 AP-FT | IBM-1 Frozen | IBM-1 No-Dyn | UBM-Base AP-FT | Best Rival FM | Best Classic |
   |---|---:|---:|---:|---:|---:|---:|
-  | **EEG** (4) | 23.21 | 24.70* | 25.21* | **27.43** | 19.53 *(CBraMod)* | 22.29 *(SimpleConv)* |
+  | **EEG** (7) | 21.00 | 16.32 | 21.39 | **28.86** | 23.54 *(LaBraM)* | 25.44 *(SimpleConv)* |
   | **MEG** (2) | 12.94 | 6.35 | 12.37 | **36.97** | 23.04 *(REVE)* | 15.16 *(EEGNet)* |
   | **iEEG** (1) | 5.11 | **12.83** | 5.13 | **23.66** | 8.49 *(PopT)* | 16.67 *(EEGConformer)* |
   | **fMRI** (5) | 40.99 | **44.59** | **45.60** | **49.42** | — | 39.47 *(FmriMlp)* |
   | **fNIRS** (4) | 11.94 | 5.45 | **15.02** | 25.66 | 12.78 *(GeoNIRS)* | **27.16** *(fNIRS-T)* |
-  | **Macro Mean (16)** | **18.84** | **18.78** | **20.67** | **32.63** | — | **24.15** |
+  | **Macro Mean (19)** | **18.40** | **17.11** | **19.90** | **32.91** | — | **24.78** |
 
-  Across 4 EEG categories (`Clinical`, `Executive function`, `States`, `Vision`), `IBM-1 AP-FT` (**23.21**) places #2 behind `UniversalBrain-Base` (**27.43**), outperforming dedicated EEG FMs `CBraMod` (**19.53**) and `LaBraM` (**19.21**) as well as all task-specific EEG baselines (`SimpleConv` **22.29**, `EEGNet` **16.48**, `EEGConformer` **10.11**), while winning `mental_arithmetic` outright (**47.22** vs **36.27**). IBM-1 also beats `UniversalBrain-Base Frozen-AP`, `FmriMlp`, and `FmriLinear` on fMRI; beats `PopT` on iEEG (Frozen-AP); and beats `fNIRSNet` and `GeoNIRS` on fNIRS (`No-Dynamics`). Across all 5 modalities, Meta's 113k-hour pretraining holds a clear macro lead (**32.63** vs **20.67** / **18.84**).
+  Expanding EEG from 2 to 7 tasks across 6 of 7 NeuralBench categories (`Audition & language`, `Clinical`, `Executive function`, `Motor`, `States`, `Vision`) overturned the initial 2-task EEG lead over `UBM-Base AP-FT`: `IBM-1 AP-FT` (**21.00**) still wins `Executive function` (**35.87** vs **33.68**, including #1 on `mental_arithmetic` at **47.22**), while `IBM-1 (Scratch)` (**23.85**) edges past `LaBraM` (**23.54**), `CBraMod` (**22.48**), and `EEGNet` (**22.16**) — showing that 31 min of 5-modality pretraining is not yet enough to beat from-scratch initialization on short-latency ERPs (`n170`, `lrp`, `mmn`, `p3`). Across all 5 modalities (19 tasks), Meta's 113k-hour pretraining holds a clear macro lead (**32.91** vs **19.90** / **18.40**).
 - **Two claims we could not reproduce.** A shared-parameter fit across four EEG
   corpora was *falsified* under controlled placebos, and the obvious explanation —
   differing electrode montages — was eliminated: a deliberately scrambled montage

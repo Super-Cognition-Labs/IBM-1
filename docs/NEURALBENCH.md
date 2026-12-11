@@ -52,17 +52,15 @@ All models below were evaluated on **identical splits, identical 3 seeds `[33, 3
 
 | Modality (tasks) | **IBM-1 Shared AP-FT** | **IBM-1 Frozen-AP** | **IBM-1 No-Dyn ($\Delta_{\text{dyn}}$)** | **IBM-1 Scratch** | **Meta UBM-Base AP-FT** | **Meta UBM-Base Frozen** | **Best Rival FM** *(same splits)* | **Best Classic** *(same splits)* | **Published Full-Suite Ref** *(UBM-Large / #2)* |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| **EEG** (4) | 23.21 | 24.70* | 25.21* | 24.45* | **27.43** | **30.66** | 19.53 *(CBraMod)* | 22.29 *(SimpleConv)* | 46.9 / 44.2 *(NeuroRVQ)* |
+| **EEG** (7) | 21.00 | 16.32 | 21.39 *(−0.39)* | **23.85** | **28.86** | **30.42** | 23.54 *(LaBraM)* | 25.44 *(SimpleConv)* | 46.9 / 44.2 *(NeuroRVQ)* |
 | **MEG** (2) | 12.94 | 6.35 | 12.37 *(+0.57)* | 7.54 | **36.97** | 16.33 | 23.04 *(REVE)* | 15.16 *(EEGNet)* | 38.5 / 36.7 *(REVE)* |
 | **iEEG** (1) | 5.11 | **12.83** | 5.13 *(−0.02)* | 5.80 | **23.66** | 14.90 | 8.49 *(PopT)* | 16.67 *(EEGConformer)* | 43.5 / 32.3 *(PopT)* |
 | **fMRI** (5) | 40.99 | **44.59** | **45.60** *(−4.61)* | 43.63 | **49.42** | 41.20 | — | 39.47 *(FmriMlp)* | 52.9 / 50.5 *(CortexMAE-F)* |
 | **fNIRS** (4) | 11.94 | 5.45 | **15.02** *(−3.08)* | 3.26 | 25.66 | 21.23 | 12.78 *(GeoNIRS)* | **27.16** *(fNIRS-T)* | 36.1 / 30.3 *(GeoNIRS)* |
-| **Macro Mean** (5 mod., 16 tasks) | **18.84** | **18.78** | **20.67** | **16.94** | **32.63** | **24.86** | — | **24.15** | **43.58** *(132 tasks)* |
-
-*\*On `eeg/n170`, all 7 primary comparison models (`IBM-1 Shared AP-FT`, `UBM-Base`, `CBraMod`, `LaBraM`, `SimpleConv`, `EEGNet`, `EEGConformer`) plus `UBM-Base Frozen-AP` and `Dummy` have complete 4/4 EEG task coverage (3 seeds each); the three auxiliary `IBM-1` ablation arms (`Frozen-AP`, `No-Dynamics`, `Scratch`) reflect 3/4 EEG tasks while their `n170` runs complete.*
+| **Macro Mean** (5 mod., 19 tasks) | **18.40** | **17.11** | **19.90** | **16.82** | **32.91** | **24.82** | — | **24.78** | **43.58** *(132 tasks)* |
 
 Raw per-modality machine-readable JSON artifacts:
-- [`out/neuralbench_eeg.json`](../out/neuralbench_eeg.json) (`dementia_diagnosis`, `mental_arithmetic`, `mental_imagery`, `n170`)
+- [`out/neuralbench_eeg.json`](../out/neuralbench_eeg.json) (`mismatch_negativity`, `dementia_diagnosis`, `mental_arithmetic`, `p3`, `lrp`, `mental_imagery`, `n170` — 6 of 7 NeuralBench-EEG categories, 84 complete records)
 - [`out/neuralbench_meg.json`](../out/neuralbench_meg.json) (`go_nogo`, `p3`)
 - [`out/neuralbench_ieeg.json`](../out/neuralbench_ieeg.json) (`attention_direction`)
 - [`out/neuralbench_fmri.json`](../out/neuralbench_fmri.json) (`visual_category`, `face_perception`, `task_rest`, `adhd_diagnosis`, `sex`)
@@ -74,7 +72,7 @@ Raw per-modality machine-readable JSON artifacts:
 ## 4. Honest Findings & Disclosures
 
 1. **Where IBM-1 wins head-to-head**:
-   - **EEG (4 tasks across 4 categories: Clinical, Executive function, States, Vision)**: `IBM-1 (Shared) AP-FT` (**23.21**) places **#2 among all AP-FT models**, outperforming both dedicated EEG foundation models (`CBraMod` **19.53**, `LaBraM` **19.21**) and every task-specific EEG baseline (`SimpleConv` **22.29**, `EEGNet` **16.48**, `EEGConformer` **10.11**), trailing only Meta's `UniversalBrain-Base` (**27.43** AP-FT / **30.66** Frozen-AP). On `eeg/mental_arithmetic`, `IBM-1 (Shared) AP-FT` wins outright (**47.22** vs `UBM-Base` **36.27**, `CBraMod` **35.15**, `LaBraM` **31.77**).
+   - **EEG (7 tasks across 6 of 7 NeuralBench categories: Audition & language, Clinical, Executive function, Motor, States, Vision)**: Expanding from 2 to 7 tasks overturned the initial 2-task EEG lead over `UBM-Base AP-FT`. Across all 6 categories, `IBM-1 (Shared) AP-FT` (**21.00**) still wins the **`Executive function`** category outright (**35.87** vs `UBM-Base AP-FT` **33.68**, `LaBraM` **31.06**, `CBraMod` **31.00**, driven by #1 on `mental_arithmetic` at **47.22**) and beats `CBraMod` / `LaBraM` on `dementia_diagnosis` and `mental_imagery`, while `IBM-1 (Scratch)` (**23.85**) edges past both dedicated EEG foundation models (`LaBraM` **23.54**, `CBraMod` **22.48**) and `EEGNet` (**22.16**). On short-latency ERP tasks (`n170`, `lrp`, `mmn`, `p3`), Meta's `UniversalBrain-Base` (**28.86** AP-FT / **30.42** Frozen-AP) and `SimpleConv` (**25.44**) lead clearly, and our 31-minute 5-modality pretraining underperforms from-scratch initialization (`21.00` vs `23.85`) even though continuous dynamics substantially helped `mismatch_negativity` (**7.92** vs `No-Dynamics` **2.74**, +5.18).
    - **fMRI (5 tasks)**: `IBM-1 (No-Dynamics)` (**45.60**) and `IBM-1 (Shared) Frozen-AP` (**44.59**) both beat `UniversalBrain-Base Frozen-AP` (**41.20**), `FmriMlp` (**39.47**), and `FmriLinear` (**38.71**), placing #2 and #3 behind `UBM-Base AP-FT` (**49.42**).
    - **iEEG (`attention_direction`)**: `IBM-1 (Shared) Frozen-AP` (**12.83**) beats `PopT` (**8.49**, NeuralBench's #2 published iEEG FM) and `EEGNet` (**7.72**).
    - **fNIRS (4 tasks)**: `IBM-1 (No-Dynamics)` (**15.02**) beats `fNIRSNet` (**13.24**) and `GeoNIRS` (**12.78**, NeuralBench's #2 published fNIRS FM), and `IBM-1 (Shared) AP-FT` beat `IBM-1 (Scratch)` on **4/4 tasks**.
@@ -84,7 +82,7 @@ Raw per-modality machine-readable JSON artifacts:
    - Continuous-time cortical E/I dynamics improved decoding on fast electrophysiological windows (`eeg/mental_arithmetic`: **47.22 vs 46.35**, +0.87; `MEG`: **12.94 vs 12.37**, +0.57), while bypassing fast dynamics improved slow hemodynamic modalities (`fMRI` 1 Hz: **45.60 vs 40.99**; `fNIRS` 5 Hz: **15.02 vs 11.94**) and `eeg/dementia_diagnosis` (resting-state slow power shifts). This is physically consistent: 1–5 Hz BOLD/HbO windows are already low-pass filtered by the neurovascular HRF, so fast sub-second E/I steps add variance without temporal leverage.
 
 3. **Compute & Data Scaling Gap**:
-   - Across all 5 modalities (16 tasks), Meta's `UniversalBrain-Base AP-FT` leads macro mean (**32.63** vs IBM-1 `No-Dynamics` **20.67** / `Shared AP-FT` **18.84**), reflecting the ~100×–1,000× pretraining scale difference (113,100 hours + multimodal stimulus alignment vs. our 31.3-minute 1,200-step single-node run).
+   - Across all 5 modalities (19 tasks), Meta's `UniversalBrain-Base AP-FT` leads macro mean (**32.91** vs IBM-1 `No-Dynamics` **19.90** / `Shared AP-FT` **18.40** / `Scratch` **16.82**), reflecting the ~100×–1,000× pretraining scale difference (113,100 hours + multimodal stimulus alignment vs. our 31.3-minute 1,200-step single-node run).
 
 4. **Compact Subset Disclosures**:
    - `MEG` (`go_nogo`, `p3`) evaluates a 6-subject held-out subset of `Nugent2022Nimh` (`ds005752`).
